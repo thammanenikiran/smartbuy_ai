@@ -6,14 +6,18 @@ import com.smartbuy.recommendation.dto.RecommendationFeedbackRequest;
 import com.smartbuy.recommendation.dto.RecommendationMetricsResponse;
 import com.smartbuy.recommendation.dto.RecommendationResponse;
 import com.smartbuy.recommendation.service.RecommendationService;
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 @RestController
 @RequestMapping("/api/recommendations")
@@ -22,8 +26,26 @@ public class RecommendationController {
 
     private final RecommendationService recommendationService;
 
+    @Autowired(required = false)
+    private MeterRegistry meterRegistry;
+
     public RecommendationController(RecommendationService recommendationService) {
         this.recommendationService = recommendationService;
+    }
+
+    private <T> T timedRecommendation(String endpoint, Supplier<T> action) {
+        if (meterRegistry == null) {
+            return action.get();
+        }
+        Timer.Sample sample = Timer.start(meterRegistry);
+        try {
+            return action.get();
+        } finally {
+            sample.stop(Timer.builder("smartbuy.recommendations.duration")
+                    .description("Recommendation API response latency")
+                    .tag("endpoint", endpoint)
+                    .register(meterRegistry));
+        }
     }
 
     @GetMapping("/personalized")
@@ -32,7 +54,7 @@ public class RecommendationController {
             Authentication authentication,
             @RequestParam(defaultValue = "10") int limit) {
         return ResponseEntity.ok(ApiResponse.ok(
-                recommendationService.getPersonalizedRecommendations(authentication.getName(), limit)
+                timedRecommendation("personalized", () -> recommendationService.getPersonalizedRecommendations(authentication.getName(), limit))
         ));
     }
 
@@ -42,7 +64,7 @@ public class RecommendationController {
             @PathVariable Long productId,
             @RequestParam(defaultValue = "6") int limit) {
         return ResponseEntity.ok(ApiResponse.ok(
-                recommendationService.getSimilarProducts(productId, limit)
+                timedRecommendation("similar", () -> recommendationService.getSimilarProducts(productId, limit))
         ));
     }
 
@@ -51,7 +73,7 @@ public class RecommendationController {
     public ResponseEntity<ApiResponse<List<RecommendationResponse>>> getTrendingRecommendations(
             @RequestParam(defaultValue = "10") int limit) {
         return ResponseEntity.ok(ApiResponse.ok(
-                recommendationService.getTrendingRecommendations(limit)
+                timedRecommendation("trending", () -> recommendationService.getTrendingRecommendations(limit))
         ));
     }
 
@@ -61,7 +83,7 @@ public class RecommendationController {
             @PathVariable Long productId,
             @RequestParam(defaultValue = "4") int limit) {
         return ResponseEntity.ok(ApiResponse.ok(
-                recommendationService.getFrequentlyBoughtTogether(productId, limit)
+                timedRecommendation("fbt", () -> recommendationService.getFrequentlyBoughtTogether(productId, limit))
         ));
     }
 

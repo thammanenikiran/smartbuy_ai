@@ -14,6 +14,8 @@ import com.smartbuy.security.JwtService;
 import com.smartbuy.security.LoginRateLimiter;
 import com.smartbuy.security.RefreshTokenService;
 import io.micrometer.core.instrument.MeterRegistry;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.env.Environment;
@@ -30,6 +32,8 @@ import java.util.Locale;
 
 @Service
 public class AuthService {
+
+    private static final Logger log = LoggerFactory.getLogger(AuthService.class);
 
     private final UserRepository userRepository;
     private final AuditLogRepository auditLogRepository;
@@ -93,12 +97,20 @@ public class AuthService {
                 && !environment.acceptsProfiles(Profiles.of("prod"));
     }
 
+    private void recordRegistrationFailure(String reason) {
+        if (meterRegistry != null) {
+            meterRegistry.counter("smartbuy.auth.registration.failure", "reason", reason).increment();
+        }
+    }
+
     @Transactional
     public RegisterResponse register(RegisterRequest request) {
         String email = request.getEmail().trim().toLowerCase(Locale.ROOT);
         String phoneNumber = request.getPhoneNumber().trim();
 
         if (request.getPassword().getBytes(StandardCharsets.UTF_8).length > 72) {
+            recordRegistrationFailure("invalid_password_length");
+            log.warn("Customer registration rejected: password exceeds byte limit");
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "Password must not exceed 72 UTF-8 bytes"
@@ -106,10 +118,14 @@ public class AuthService {
         }
 
         if (userRepository.existsByEmail(email)) {
+            recordRegistrationFailure("duplicate_email");
+            log.warn("Customer registration rejected: duplicate email");
             throw new DuplicateResourceException("Registration details already in use");
         }
 
         if (userRepository.existsByPhoneNumber(phoneNumber)) {
+            recordRegistrationFailure("duplicate_phone");
+            log.warn("Customer registration rejected: duplicate phone");
             throw new DuplicateResourceException("Registration details already in use");
         }
 
@@ -127,6 +143,10 @@ public class AuthService {
 
         try {
             User savedUser = userRepository.saveAndFlush(user);
+            if (meterRegistry != null) {
+                meterRegistry.counter("smartbuy.auth.registration.success").increment();
+            }
+            log.info("Customer registered [userId={}, active={}]", savedUser.getId(), activateImmediately);
             String message = activateImmediately
                     ? "Registration successful. You can now sign in."
                     : "Registration successful. Account activation required.";
@@ -138,6 +158,8 @@ public class AuthService {
                     activateImmediately
             );
         } catch (DataIntegrityViolationException ex) {
+            recordRegistrationFailure("data_integrity");
+            log.warn("Customer registration failed due to data integrity constraint");
             throw new DuplicateResourceException("Registration details could not be saved");
         }
     }
@@ -146,7 +168,15 @@ public class AuthService {
     public LoginResponse login(LoginRequest request) {
         String email = request.getEmail().trim().toLowerCase(Locale.ROOT);
 
-        loginRateLimiter.checkRateLimit(email);
+        try {
+            loginRateLimiter.checkRateLimit(email);
+        } catch (RuntimeException ex) {
+            if (meterRegistry != null) {
+                meterRegistry.counter("smartbuy.auth.login.failure").increment();
+            }
+            log.warn("Login blocked by rate limiter");
+            throw ex;
+        }
 
         User user = userRepository.findByEmail(email)
                 .orElse(null);
@@ -156,6 +186,7 @@ public class AuthService {
             if (meterRegistry != null) {
                 meterRegistry.counter("smartbuy.auth.login.failure").increment();
             }
+            log.warn("Login authentication failed [userFound={}]", user != null);
             throw new ResponseStatusException(
                     HttpStatus.UNAUTHORIZED,
                     "Invalid email or password"
@@ -163,6 +194,10 @@ public class AuthService {
         }
 
         if (!user.isActive()) {
+            if (meterRegistry != null) {
+                meterRegistry.counter("smartbuy.auth.login.failure").increment();
+            }
+            log.warn("Login rejected for inactive account [userId={}]", user.getId());
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Account is not activated"
@@ -173,6 +208,7 @@ public class AuthService {
         if (meterRegistry != null) {
             meterRegistry.counter("smartbuy.auth.login.success").increment();
         }
+        log.info("User authenticated [userId={}, role={}]", user.getId(), user.getRole());
 
         String accessToken = jwtService.generateToken(user);
         String refreshToken = refreshTokenService.createRefreshToken(user);

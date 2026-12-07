@@ -5,6 +5,9 @@ import com.smartbuy.dto.response.ApiErrorResponse;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
@@ -16,6 +19,8 @@ import java.util.UUID;
 
 @Component
 public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
+
+    private static final Logger log = LoggerFactory.getLogger(JwtAuthenticationEntryPoint.class);
 
     private final ObjectMapper objectMapper;
 
@@ -29,6 +34,11 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
             HttpServletResponse response,
             AuthenticationException authException) throws IOException, ServletException {
 
+        String cid = MDC.get(RequestCorrelationFilter.MDC_KEY);
+        String traceId = (cid != null && !cid.isBlank()) ? cid : UUID.randomUUID().toString();
+        log.warn("Unauthorized request [traceId={}, method={}, path={}]",
+                traceId, request.getMethod(), request.getRequestURI());
+
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
 
@@ -36,7 +46,7 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
                 "UNAUTHORIZED",
                 "Full authentication is required to access this resource",
                 List.of(authException.getMessage() != null ? authException.getMessage() : "Unauthorized"),
-                UUID.randomUUID().toString()
+                traceId
         );
 
         objectMapper.writeValue(response.getOutputStream(), error);

@@ -1,0 +1,148 @@
+{
+  "uid": "smartbuy-observability",
+  "title": "SmartBuy AI - Observability & SRE Overview",
+  "tags": ["smartbuy", "spring-boot", "prometheus", "sre"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    { "type": "row", "title": "1. Application Availability & Uptime", "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 }, "id": 100 },
+    {
+      "id": 1, "type": "stat", "title": "Backend Availability",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 1 },
+      "targets": [{ "expr": "up{job=\"smartbuy-backend\"}", "legendFormat": "backend" }],
+      "fieldConfig": { "defaults": { "mappings": [{ "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } }], "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] } } }
+    },
+    {
+      "id": 2, "type": "stat", "title": "Application Uptime",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 1 },
+      "targets": [{ "expr": "process_uptime_seconds{job=\"smartbuy-backend\"}", "legendFormat": "uptime" }],
+      "fieldConfig": { "defaults": { "unit": "s", "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }] } } }
+    },
+    {
+      "id": 3, "type": "stat", "title": "API Success Rate (2xx/3xx %)",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 1 },
+      "targets": [{ "expr": "100 * (sum(rate(http_server_requests_seconds_count{status!~\"5..\"}[5m])) / clamp_min(sum(rate(http_server_requests_seconds_count[5m])), 0.0001))", "legendFormat": "success %" }],
+      "fieldConfig": { "defaults": { "unit": "percent", "decimals": 2, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 95 }, { "color": "green", "value": 99 }] } } }
+    },
+    {
+      "id": 4, "type": "stat", "title": "JVM Live Threads",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 1 },
+      "targets": [{ "expr": "jvm_threads_live_threads{job=\"smartbuy-backend\"}", "legendFormat": "threads" }]
+    },
+
+    { "type": "row", "title": "2. API Performance & HTTP Error Rates", "gridPos": { "h": 1, "w": 24, "x": 0, "y": 5 }, "id": 101 },
+    {
+      "id": 5, "type": "timeseries", "title": "HTTP Request Rate by Method & Status",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 6 },
+      "targets": [{ "expr": "sum by (method, status) (rate(http_server_requests_seconds_count[1m]))", "legendFormat": "{{method}} {{status}}" }],
+      "fieldConfig": { "defaults": { "unit": "reqps" } }
+    },
+    {
+      "id": 6, "type": "timeseries", "title": "API Response Time (p50 / p95 / p99)",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 6 },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))", "legendFormat": "p50" },
+        { "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))", "legendFormat": "p95" },
+        { "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))", "legendFormat": "p99" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s" } }
+    },
+    {
+      "id": 7, "type": "timeseries", "title": "HTTP Error Rates (4xx vs 5xx)",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 6 },
+      "targets": [
+        { "expr": "sum(rate(http_server_requests_seconds_count{status=~\"4..\"}[1m]))", "legendFormat": "4xx Client Errors/s" },
+        { "expr": "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[1m]))", "legendFormat": "5xx Server Errors/s" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps" } }
+    },
+
+    { "type": "row", "title": "3. JVM Memory, CPU Utilization & Database Connection Pool", "gridPos": { "h": 1, "w": 24, "x": 0, "y": 13 }, "id": 102 },
+    {
+      "id": 8, "type": "timeseries", "title": "JVM Memory Usage (Heap vs Non-Heap)",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 14 },
+      "targets": [
+        { "expr": "sum(jvm_memory_used_bytes{area=\"heap\"})", "legendFormat": "Heap Used" },
+        { "expr": "sum(jvm_memory_max_bytes{area=\"heap\"})", "legendFormat": "Heap Max" },
+        { "expr": "sum(jvm_memory_used_bytes{area=\"nonheap\"})", "legendFormat": "Non-Heap Used" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "bytes" } }
+    },
+    {
+      "id": 9, "type": "timeseries", "title": "CPU Utilization (Process vs Host System)",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 14 },
+      "targets": [
+        { "expr": "process_cpu_usage{job=\"smartbuy-backend\"} * 100", "legendFormat": "Process CPU %" },
+        { "expr": "system_cpu_usage{job=\"smartbuy-backend\"} * 100", "legendFormat": "System CPU %" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 } }
+    },
+    {
+      "id": 10, "type": "timeseries", "title": "HikariCP Database Connection Pool",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 14 },
+      "targets": [
+        { "expr": "hikaricp_connections_active{job=\"smartbuy-backend\"}", "legendFormat": "Active" },
+        { "expr": "hikaricp_connections_idle{job=\"smartbuy-backend\"}", "legendFormat": "Idle" },
+        { "expr": "hikaricp_connections_pending{job=\"smartbuy-backend\"}", "legendFormat": "Pending" },
+        { "expr": "hikaricp_connections_max{job=\"smartbuy-backend\"}", "legendFormat": "Max" }
+      ]
+    },
+
+    { "type": "row", "title": "4. SmartBuy Business & Hybrid AI Metrics", "gridPos": { "h": 1, "w": 24, "x": 0, "y": 21 }, "id": 103 },
+    {
+      "id": 11, "type": "timeseries", "title": "Auth Events (Registrations & Logins)",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 7, "w": 6, "x": 0, "y": 22 },
+      "targets": [
+        { "expr": "smartbuy_auth_registration_success_total", "legendFormat": "Registrations OK" },
+        { "expr": "sum(smartbuy_auth_registration_failure_total)", "legendFormat": "Registrations Fail" },
+        { "expr": "smartbuy_auth_login_success_total", "legendFormat": "Logins OK" },
+        { "expr": "smartbuy_auth_login_failure_total", "legendFormat": "Logins Fail" }
+      ]
+    },
+    {
+      "id": 12, "type": "timeseries", "title": "Catalog & AI Recommendation Response Time (p95)",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 7, "w": 6, "x": 6, "y": 22 },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, sum by (le, endpoint) (rate(smartbuy_recommendations_duration_seconds_bucket[5m])))", "legendFormat": "AI p95 {{endpoint}}" },
+        { "expr": "sum by (endpoint) (rate(smartbuy_catalog_requests_total[1m]))", "legendFormat": "Catalog RPS {{endpoint}}" }
+      ]
+    },
+    {
+      "id": 13, "type": "timeseries", "title": "Orders, Inventory Failures & Delivery Updates",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 7, "w": 6, "x": 12, "y": 22 },
+      "targets": [
+        { "expr": "smartbuy_orders_placed_total", "legendFormat": "Orders Placed" },
+        { "expr": "sum(smartbuy_orders_failed_total)", "legendFormat": "Orders Failed" },
+        { "expr": "sum(smartbuy_inventory_update_failure_total)", "legendFormat": "Inventory Failures" },
+        { "expr": "sum by (status) (smartbuy_delivery_status_updates_total)", "legendFormat": "Delivery {{status}}" }
+      ]
+    },
+    {
+      "id": 14, "type": "timeseries", "title": "Container Resource Usage (Memory Working Set)",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 7, "w": 6, "x": 18, "y": 22 },
+      "targets": [
+        { "expr": "container_memory_working_set_bytes{name=~\"smartbuy.*\"}", "legendFormat": "{{name}}" },
+        { "expr": "container_memory_working_set_bytes{id=\"/docker\"}", "legendFormat": "Docker Engine Total" },
+        { "expr": "container_memory_working_set_bytes{id=\"/\"}", "legendFormat": "VM / Host Total" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "bytes" } }
+    }
+  ]
+}

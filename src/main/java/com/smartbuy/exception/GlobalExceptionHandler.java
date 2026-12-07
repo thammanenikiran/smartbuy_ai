@@ -57,7 +57,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handleResourceNotFound(
             ResourceNotFoundException ex, HttpServletRequest request) {
 
-        String traceId = UUID.randomUUID().toString();
+        String traceId = currentTraceId();
         ApiErrorResponse response = new ApiErrorResponse(
                 "NOT_FOUND",
                 ex.getMessage(),
@@ -71,7 +71,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handleDuplicateResource(
             DuplicateResourceException ex, HttpServletRequest request) {
 
-        String traceId = UUID.randomUUID().toString();
+        String traceId = currentTraceId();
+        log.warn("Duplicate resource conflict [traceId={}, path={}]", traceId, request.getRequestURI());
         ApiErrorResponse response = new ApiErrorResponse(
                 "CONFLICT",
                 ex.getMessage(),
@@ -85,7 +86,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handleInsufficientStock(
             InsufficientStockException ex, HttpServletRequest request) {
 
-        String traceId = UUID.randomUUID().toString();
+        String traceId = currentTraceId();
+        log.warn("Insufficient stock [traceId={}, path={}]", traceId, request.getRequestURI());
         ApiErrorResponse response = new ApiErrorResponse(
                 "INSUFFICIENT_STOCK",
                 ex.getMessage(),
@@ -99,7 +101,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handleInvalidOperation(
             InvalidOperationException ex, HttpServletRequest request) {
 
-        String traceId = UUID.randomUUID().toString();
+        String traceId = currentTraceId();
+        log.warn("Invalid operation [traceId={}, path={}]", traceId, request.getRequestURI());
         ApiErrorResponse response = new ApiErrorResponse(
                 "INVALID_OPERATION",
                 ex.getMessage(),
@@ -113,7 +116,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handlePaymentException(
             PaymentException ex, HttpServletRequest request) {
 
-        String traceId = UUID.randomUUID().toString();
+        String traceId = currentTraceId();
+        log.warn("Payment operation rejected [traceId={}, path={}]", traceId, request.getRequestURI());
         ApiErrorResponse response = new ApiErrorResponse(
                 "PAYMENT_ERROR",
                 ex.getMessage(),
@@ -127,7 +131,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handleRateLimit(
             RateLimitException ex, HttpServletRequest request) {
 
-        String traceId = UUID.randomUUID().toString();
+        String traceId = currentTraceId();
+        log.warn("Security rate limit triggered [traceId={}, path={}]", traceId, request.getRequestURI());
         ApiErrorResponse response = new ApiErrorResponse(
                 "RATE_LIMIT_EXCEEDED",
                 ex.getMessage(),
@@ -141,8 +146,16 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handleResponseStatus(
             ResponseStatusException ex, HttpServletRequest request) {
 
-        String traceId = UUID.randomUUID().toString();
+        String traceId = currentTraceId();
         String reason = ex.getReason() != null ? ex.getReason() : ex.getMessage();
+        if (ex.getStatusCode().is5xxServerError()) {
+            log.error("Server error response [traceId={}, status={}, path={}]",
+                    traceId, ex.getStatusCode().value(), request.getRequestURI());
+        } else if (ex.getStatusCode().value() == HttpStatus.UNAUTHORIZED.value()
+                || ex.getStatusCode().value() == HttpStatus.FORBIDDEN.value()) {
+            log.warn("Security response [traceId={}, status={}, path={}]",
+                    traceId, ex.getStatusCode().value(), request.getRequestURI());
+        }
         ApiErrorResponse response = new ApiErrorResponse(
                 ex.getStatusCode().toString(),
                 reason,
@@ -156,7 +169,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handleAccessDenied(
             AccessDeniedException ex, HttpServletRequest request) {
 
-        String traceId = UUID.randomUUID().toString();
+        String traceId = currentTraceId();
+        log.warn("Access denied [traceId={}, method={}, path={}]",
+                traceId, request.getMethod(), request.getRequestURI());
         ApiErrorResponse response = new ApiErrorResponse(
                 "ACCESS_DENIED",
                 "Access denied: you do not have permission to access this resource",
@@ -171,6 +186,8 @@ public class GlobalExceptionHandler {
             AuthenticationException ex, HttpServletRequest request) {
 
         String traceId = currentTraceId();
+        log.warn("Authentication error [traceId={}, method={}, path={}]",
+                traceId, request.getMethod(), request.getRequestURI());
         ApiErrorResponse response = new ApiErrorResponse(
                 "UNAUTHORIZED",
                 "Authentication failed: invalid or missing credentials",
@@ -184,7 +201,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handleUnreadableMessage(
             HttpMessageNotReadableException ex, HttpServletRequest request) {
 
-        String traceId = UUID.randomUUID().toString();
+        String traceId = currentTraceId();
         ApiErrorResponse response = new ApiErrorResponse(
                 "BAD_REQUEST",
                 "Malformed JSON request body or invalid field value",
@@ -203,7 +220,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiErrorResponse> handleBadRequestParams(
             Exception ex, HttpServletRequest request) {
 
-        String traceId = UUID.randomUUID().toString();
+        String traceId = currentTraceId();
         String safeMessage = (ex instanceof InvalidDataAccessApiUsageException || ex instanceof PropertyReferenceException)
                 ? "Invalid sort or query parameter"
                 : ex.getMessage();

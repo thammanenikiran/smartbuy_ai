@@ -22,6 +22,10 @@ import com.smartbuy.repository.ProductRepository;
 import com.smartbuy.repository.ShipmentRepository;
 import com.smartbuy.repository.UserRepository;
 import com.smartbuy.service.DeliveryService;
+import io.micrometer.core.instrument.MeterRegistry;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,12 +36,17 @@ import java.util.UUID;
 @Service
 public class DeliveryServiceImpl implements DeliveryService {
 
+    private static final Logger log = LoggerFactory.getLogger(DeliveryServiceImpl.class);
+
     private final ShipmentRepository shipmentRepository;
     private final OrderRepository orderRepository;
     private final UserRepository userRepository;
     private final PaymentRepository paymentRepository;
     private final ProductRepository productRepository;
     private final InventoryMovementRepository inventoryMovementRepository;
+
+    @Autowired(required = false)
+    private MeterRegistry meterRegistry;
 
     public DeliveryServiceImpl(
             ShipmentRepository shipmentRepository,
@@ -261,6 +270,12 @@ public class DeliveryServiceImpl implements DeliveryService {
             }
         }
 
-        return ShipmentResponse.fromEntity(shipmentRepository.save(shipment));
+        Shipment savedShipment = shipmentRepository.save(shipment);
+        if (meterRegistry != null) {
+            meterRegistry.counter("smartbuy.delivery.status.updates", "status", request.getStatus().name()).increment();
+        }
+        log.info("Shipment status updated [shipmentId={}, orderId={}, status={}]",
+                savedShipment.getId(), order.getId(), request.getStatus());
+        return ShipmentResponse.fromEntity(savedShipment);
     }
 }

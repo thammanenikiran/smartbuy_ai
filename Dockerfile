@@ -12,7 +12,8 @@ FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
 RUN apk update && apk upgrade --no-cache && \
-    addgroup -S smartbuy && adduser -S smartbuy -G smartbuy
+    addgroup -S smartbuy && adduser -S smartbuy -G smartbuy && \
+    mkdir -p /app/uploads/products && chown -R smartbuy:smartbuy /app/uploads
 
 COPY --from=builder /workspace/target/smartbuy-backend-*.jar app.jar
 RUN chown smartbuy:smartbuy app.jar

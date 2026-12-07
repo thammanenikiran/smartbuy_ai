@@ -22,6 +22,11 @@ services:
       options:
         max-size: "10m"
         max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: 1024M
+          cpus: "1.0"
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
       interval: 10s
@@ -55,11 +60,15 @@ services:
       OTP_ENABLED: "false"
       DEV_ACTIVATE_PENDING_CUSTOMERS: "false"
       FRONTEND_ALLOWED_ORIGINS: ${FRONTEND_ALLOWED_ORIGINS:?FRONTEND_ALLOWED_ORIGINS must be set to production HTTPS origin}
+      PROMETHEUS_SCRAPE_TOKEN: ${PROMETHEUS_SCRAPE_TOKEN:-}
+      PRODUCT_IMAGE_STORAGE_DIR: /app/uploads/products
       RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
       RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
       RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
     expose:
       - "8080"
+    volumes:
+      - product_images:/app/uploads/products
     networks:
       - smartbuy-net
     logging:
@@ -67,8 +76,13 @@ services:
       options:
         max-size: "10m"
         max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: 1024M
+          cpus: "1.0"
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/actuator/health"]
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/actuator/health/readiness"]
       interval: 15s
       timeout: 5s
       retries: 6
@@ -83,6 +97,8 @@ services:
         condition: service_healthy
     ports:
       - "${FRONTEND_PORT:-80}:8080"
+    volumes:
+      - product_images:/usr/share/nginx/html/uploads/products:ro
     networks:
       - smartbuy-net
     logging:
@@ -90,12 +106,138 @@ services:
       options:
         max-size: "10m"
         max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: "0.5"
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:8080/healthz"]
       interval: 15s
       timeout: 5s
       retries: 3
       start_period: 10s
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: smartbuy-prometheus
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      PROMETHEUS_SCRAPE_TOKEN: ${PROMETHEUS_SCRAPE_TOKEN:-}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        if [ -z "$$PROMETHEUS_SCRAPE_TOKEN" ]; then
+          echo "ERROR: PROMETHEUS_SCRAPE_TOKEN must be set when running the monitoring profile." >&2
+          exit 1
+        fi
+        umask 077
+        printf '%s' "$$PROMETHEUS_SCRAPE_TOKEN" > /tmp/prom-scrape-token
+        exec /bin/prometheus \
+          --config.file=/etc/prometheus/prometheus.yml \
+          --storage.tsdb.path=/prometheus \
+          --storage.tsdb.retention.time=15d
+    expose:
+      - "9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    networks:
+      - smartbuy-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:9090/-/healthy"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    container_name: smartbuy-cadvisor
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    expose:
+      - "8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+    networks:
+      - smartbuy-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: "0.25"
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    container_name: smartbuy-grafana
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-smartbuy_ops}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        if [ -z "$$GF_SECURITY_ADMIN_PASSWORD" ] || [ $${#GF_SECURITY_ADMIN_PASSWORD} -lt 12 ]; then
+          echo "ERROR: GRAFANA_ADMIN_PASSWORD (>= 12 chars) must be set when running the monitoring profile." >&2
+          exit 1
+        fi
+        exec /run.sh
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3001}:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    networks:
+      - smartbuy-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+          cpus: "0.5"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:3000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
 networks:
   smartbuy-net:
@@ -104,4 +246,11 @@ networks:
 volumes:
   mysql_data:
     name: ${MYSQL_VOLUME_NAME:-smartbuy_backend_mysql_data}
+    driver: local
+  product_images:
+    name: ${IMAGES_VOLUME_NAME:-smartbuy_backend_product_images}
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
     driver: local

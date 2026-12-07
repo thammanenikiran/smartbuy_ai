@@ -15,6 +15,8 @@ import com.smartbuy.repository.*;
 import com.smartbuy.service.OrderService;
 import com.smartbuy.service.OrderStateValidator;
 import io.micrometer.core.instrument.MeterRegistry;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.CacheEvict;
@@ -32,6 +34,8 @@ import java.util.UUID;
 
 @Service
 public class OrderServiceImpl implements OrderService {
+
+    private static final Logger log = LoggerFactory.getLogger(OrderServiceImpl.class);
 
     private final OrderRepository orderRepository;
     private final CartRepository cartRepository;
@@ -96,6 +100,13 @@ public class OrderServiceImpl implements OrderService {
                 .orElseThrow(() -> new ResourceNotFoundException("Customer not found"));
     }
 
+    private void recordOrderFailure(String reason, Long userId) {
+        if (meterRegistry != null) {
+            meterRegistry.counter("smartbuy.orders.failed", "reason", reason).increment();
+        }
+        log.warn("Order placement failed [reason={}, userId={}]", reason, userId);
+    }
+
     @Override
     @Transactional
     @CacheEvict(value = {"trendingProducts", "similarProducts"}, allEntries = true)
@@ -107,6 +118,7 @@ public class OrderServiceImpl implements OrderService {
             var existing = orderRepository.findByIdempotencyKey(request.getIdempotencyKey().trim());
             if (existing.isPresent()) {
                 if (!existing.get().getUser().getId().equals(user.getId())) {
+                    recordOrderFailure("duplicate_idempotency", user.getId());
                     throw new DuplicateResourceException("Idempotency key already in use");
                 }
                 return OrderResponse.fromEntity(existing.get());
@@ -119,17 +131,22 @@ public class OrderServiceImpl implements OrderService {
         if ("COD".equals(rawMethod) || "CASH_ON_DELIVERY".equals(rawMethod)) {
             normalizedPaymentMethod = "COD";
         } else if ("ONLINE_RAZORPAY".equals(rawMethod) || "RAZORPAY".equals(rawMethod)) {
+            recordOrderFailure("payment_method_disabled", user.getId());
             throw new PaymentException(
                     "Online payments via Razorpay are temporarily disabled until live Razorpay API integration is implemented. "
                             + "Please use Cash on Delivery (COD)."
             );
         } else {
+            recordOrderFailure("unsupported_payment_method", user.getId());
             throw new InvalidOperationException("Unsupported payment method: " + request.getPaymentMethod()
                     + ". Supported values: COD");
         }
 
         Address address = addressRepository.findByIdAndUser(request.getDeliveryAddressId(), user)
-                .orElseThrow(() -> new ResourceNotFoundException("Delivery address not found or does not belong to you"));
+                .orElseThrow(() -> {
+                    recordOrderFailure("address_not_found", user.getId());
+                    return new ResourceNotFoundException("Delivery address not found or does not belong to you");
+                });
 
         String addressSnapshot = String.format(
                 "Recipient: %s | Phone: %s | Address: %s%s, %s, %s - %s, %s",
@@ -144,10 +161,14 @@ public class OrderServiceImpl implements OrderService {
         );
 
         Cart cart = cartRepository.findByUser(user)
-                .orElseThrow(() -> new InvalidOperationException("Shopping cart is empty"));
+                .orElseThrow(() -> {
+                    recordOrderFailure("empty_cart", user.getId());
+                    return new InvalidOperationException("Shopping cart is empty");
+                });
 
         List<CartItem> cartItems = cartItemRepository.findByCartOrderByCreatedAtDesc(cart);
         if (cartItems.isEmpty()) {
+            recordOrderFailure("empty_cart", user.getId());
             throw new InvalidOperationException("Cannot checkout with an empty cart");
         }
 
@@ -155,13 +176,18 @@ public class OrderServiceImpl implements OrderService {
         java.util.Map<Long, Product> lockedProducts = new java.util.HashMap<>();
         for (CartItem item : cartItems) {
             Product p = productRepository.findByIdWithLock(item.getProduct().getId())
-                    .orElseThrow(() -> new ResourceNotFoundException("Product not found: " + item.getProduct().getId()));
+                    .orElseThrow(() -> {
+                        recordOrderFailure("product_not_found", user.getId());
+                        return new ResourceNotFoundException("Product not found: " + item.getProduct().getId());
+                    });
 
             if (!p.isActive() || p.isArchived()) {
+                recordOrderFailure("inactive_product", user.getId());
                 throw new InvalidOperationException("Product is no longer available: " + p.getName());
             }
 
             if (p.getAvailableStock() < item.getQuantity()) {
+                recordOrderFailure("insufficient_stock", user.getId());
                 throw new InsufficientStockException("Insufficient stock for product " + p.getName()
                         + ". Available: " + p.getAvailableStock() + ", in cart: " + item.getQuantity());
             }
@@ -308,6 +334,8 @@ public class OrderServiceImpl implements OrderService {
         if (meterRegistry != null) {
             meterRegistry.counter("smartbuy.orders.placed").increment();
         }
+        log.info("Order placed successfully [orderId={}, paymentMethod={}, itemCount={}]",
+                savedOrder.getId(), savedOrder.getPaymentMethod(), savedOrder.getItems().size());
 
         return OrderResponse.fromEntity(savedOrder);
     }

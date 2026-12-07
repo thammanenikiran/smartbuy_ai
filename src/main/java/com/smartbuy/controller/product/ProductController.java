@@ -7,9 +7,11 @@ import com.smartbuy.dto.response.ProductResponse;
 import com.smartbuy.dto.response.ReviewResponse;
 import com.smartbuy.service.ProductService;
 import com.smartbuy.service.ReviewService;
+import io.micrometer.core.instrument.MeterRegistry;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -29,9 +31,18 @@ public class ProductController {
     private final ProductService productService;
     private final ReviewService reviewService;
 
+    @Autowired(required = false)
+    private MeterRegistry meterRegistry;
+
     public ProductController(ProductService productService, ReviewService reviewService) {
         this.productService = productService;
         this.reviewService = reviewService;
+    }
+
+    private void recordCatalogRequest(String endpoint) {
+        if (meterRegistry != null) {
+            meterRegistry.counter("smartbuy.catalog.requests", "endpoint", endpoint).increment();
+        }
     }
 
     @GetMapping
@@ -45,6 +56,7 @@ public class ProductController {
             @RequestParam(defaultValue = "false") boolean inStockOnly,
             @PageableDefault(size = 20, sort = "createdAt") Pageable pageable) {
 
+        recordCatalogRequest("list");
         return ResponseEntity.ok(ApiResponse.ok(
                 productService.filterProducts(categoryId, brandId, minPrice, maxPrice, minRating, inStockOnly, pageable)
         ));
@@ -55,6 +67,7 @@ public class ProductController {
     public ResponseEntity<ApiResponse<Page<ProductResponse>>> searchProducts(
             @RequestParam String query,
             @PageableDefault(size = 20) Pageable pageable) {
+        recordCatalogRequest("search");
         return ResponseEntity.ok(ApiResponse.ok(productService.searchProducts(query, pageable)));
     }
 
@@ -63,6 +76,7 @@ public class ProductController {
     public ResponseEntity<ApiResponse<ProductDetailResponse>> getProductById(
             @PathVariable Long id,
             Authentication authentication) {
+        recordCatalogRequest("detail");
         String userEmail = authentication != null ? authentication.getName() : null;
         return ResponseEntity.ok(ApiResponse.ok(productService.getProductById(id, userEmail)));
     }
@@ -72,6 +86,7 @@ public class ProductController {
     public ResponseEntity<ApiResponse<List<ProductResponse>>> getRelatedProducts(
             @PathVariable Long id,
             @RequestParam(defaultValue = "6") int limit) {
+        recordCatalogRequest("related");
         return ResponseEntity.ok(ApiResponse.ok(productService.getRelatedProducts(id, limit)));
     }
 

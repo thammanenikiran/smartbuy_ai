@@ -11,6 +11,10 @@ import com.smartbuy.exception.InvalidOperationException;
 import com.smartbuy.exception.ResourceNotFoundException;
 import com.smartbuy.repository.*;
 import com.smartbuy.service.ProductService;
+import io.micrometer.core.instrument.MeterRegistry;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
@@ -27,12 +31,17 @@ import java.util.Locale;
 @Service
 public class ProductServiceImpl implements ProductService {
 
+    private static final Logger log = LoggerFactory.getLogger(ProductServiceImpl.class);
+
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
     private final BrandRepository brandRepository;
     private final InventoryMovementRepository inventoryMovementRepository;
     private final BrowsingHistoryRepository browsingHistoryRepository;
     private final UserRepository userRepository;
+
+    @Autowired(required = false)
+    private MeterRegistry meterRegistry;
 
     public ProductServiceImpl(
             ProductRepository productRepository,
@@ -244,16 +253,28 @@ public class ProductServiceImpl implements ProductService {
     @CacheEvict(value = {"trendingProducts", "similarProducts"}, allEntries = true)
     public ProductResponse updateStock(Long productId, StockUpdateRequest request, String actorEmail) {
         Product product = productRepository.findById(productId)
-                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + productId));
+                .orElseThrow(() -> {
+                    recordInventoryFailure("product_not_found");
+                    log.warn("Inventory update failed: product not found [productId={}]", productId);
+                    return new ResourceNotFoundException("Product not found with ID: " + productId);
+                });
 
         int newStock = product.getStockQuantity() + request.getQuantityChange();
         if (newStock < 0) {
+            recordInventoryFailure("negative_stock");
+            log.warn("Inventory update failed: negative stock rejected [productId={}, currentStock={}, change={}]",
+                    productId, product.getStockQuantity(), request.getQuantityChange());
             throw new InvalidOperationException("Insufficient stock. Resulting stock cannot be negative (current: "
                     + product.getStockQuantity() + ", change: " + request.getQuantityChange() + ")");
         }
 
         product.setStockQuantity(newStock);
         Product saved = productRepository.save(product);
+        if (meterRegistry != null) {
+            meterRegistry.counter("smartbuy.inventory.update.success").increment();
+        }
+        log.info("Inventory updated [productId={}, newStock={}, change={}]",
+                productId, newStock, request.getQuantityChange());
 
         InventoryMovement.MovementType movementType = request.getQuantityChange() >= 0
                 ? InventoryMovement.MovementType.RESTOCK
@@ -269,6 +290,12 @@ public class ProductServiceImpl implements ProductService {
         ));
 
         return ProductResponse.fromEntity(saved);
+    }
+
+    private void recordInventoryFailure(String reason) {
+        if (meterRegistry != null) {
+            meterRegistry.counter("smartbuy.inventory.update.failure", "reason", reason).increment();
+        }
     }
 
     @Override

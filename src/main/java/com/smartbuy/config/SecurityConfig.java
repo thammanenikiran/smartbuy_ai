@@ -4,14 +4,21 @@ import com.smartbuy.security.JwtAccessDeniedHandler;
 import com.smartbuy.security.JwtAuthenticationEntryPoint;
 import com.smartbuy.security.JwtAuthenticationFilter;
 import jakarta.servlet.DispatcherType;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.Profiles;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -23,7 +30,11 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.filter.OncePerRequestFilter;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.Arrays;
 import java.util.List;
 
@@ -39,6 +50,9 @@ public class SecurityConfig {
 
     @Value("${app.cors.allowed-origins:http://localhost:3000,http://localhost:5500,http://127.0.0.1:5500,http://localhost:8080}")
     private String allowedOrigins;
+
+    @Value("${app.monitoring.prometheus-scrape-token:}")
+    private String prometheusScrapeToken;
 
     public SecurityConfig(
             JwtAuthenticationFilter jwtAuthenticationFilter,
@@ -87,8 +101,14 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> {
                     auth.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll();
 
-                    // Health endpoints (public) vs sensitive actuator endpoints (ADMIN only)
-                    auth.requestMatchers("/actuator/health", "/api/v1/health").permitAll();
+                    // Health probes (public) vs Prometheus scrape (ADMIN or dedicated internal token) vs other actuator (ADMIN only)
+                    auth.requestMatchers(
+                            "/actuator/health",
+                            "/actuator/health/liveness",
+                            "/actuator/health/readiness",
+                            "/api/v1/health"
+                    ).permitAll();
+                    auth.requestMatchers(HttpMethod.GET, "/actuator/prometheus").hasAnyRole("ADMIN", "METRICS_SCRAPER");
                     auth.requestMatchers("/actuator/**").hasRole("ADMIN");
 
                     // Swagger / OpenAPI documentation (explicitly disabled in prod profile)
@@ -152,9 +172,47 @@ public class SecurityConfig {
 
                     auth.anyRequest().authenticated();
                 })
-                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(prometheusScrapeTokenFilter(), JwtAuthenticationFilter.class);
 
         return http.build();
+    }
+
+    /**
+     * Authenticates internal Prometheus scrapers exclusively for GET /actuator/prometheus
+     * using a constant-time bearer token comparison. Fails closed when unconfigured.
+     */
+    private OncePerRequestFilter prometheusScrapeTokenFilter() {
+        return new OncePerRequestFilter() {
+            @Override
+            protected void doFilterInternal(
+                    HttpServletRequest request,
+                    HttpServletResponse response,
+                    FilterChain filterChain) throws ServletException, IOException {
+
+                if (prometheusScrapeToken != null && !prometheusScrapeToken.isBlank()
+                        && HttpMethod.GET.matches(request.getMethod())
+                        && "/actuator/prometheus".equals(request.getRequestURI())
+                        && SecurityContextHolder.getContext().getAuthentication() == null) {
+                    String authHeader = request.getHeader("Authorization");
+                    if (authHeader != null && authHeader.startsWith("Bearer ")) {
+                        String candidate = authHeader.substring(7);
+                        if (MessageDigest.isEqual(
+                                candidate.getBytes(StandardCharsets.UTF_8),
+                                prometheusScrapeToken.getBytes(StandardCharsets.UTF_8))) {
+                            UsernamePasswordAuthenticationToken scraperAuth =
+                                    new UsernamePasswordAuthenticationToken(
+                                            "prometheus-scraper",
+                                            null,
+                                            List.of(new SimpleGrantedAuthority("ROLE_METRICS_SCRAPER"))
+                                    );
+                            SecurityContextHolder.getContext().setAuthentication(scraperAuth);
+                        }
+                    }
+                }
+                filterChain.doFilter(request, response);
+            }
+        };
     }
 
     @Bean
