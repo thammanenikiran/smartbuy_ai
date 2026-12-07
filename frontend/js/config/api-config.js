@@ -121,6 +121,7 @@ const API_CONFIG = Object.freeze({
       ANALYTICS_CUSTOMERS: "/api/admin/analytics/customers",
       ANALYTICS_DELIVERY: "/api/admin/analytics/delivery",
       ANALYTICS_RECOMMENDATIONS: "/api/admin/analytics/recommendations",
+      ANALYTICS_RECOMMENDATIONS_OFFLINE: "/api/admin/analytics/recommendations/offline",
       AUDIT_LOGS: "/api/admin/audit-logs",
 
       CREATE_PRODUCT: "/api/admin/products",

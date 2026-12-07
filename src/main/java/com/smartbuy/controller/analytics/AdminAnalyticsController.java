@@ -2,10 +2,13 @@ package com.smartbuy.controller.analytics;
 
 import com.smartbuy.dto.response.*;
 import com.smartbuy.recommendation.dto.RecommendationMetricsResponse;
+import com.smartbuy.recommendation.evaluation.OfflineEvaluationReport;
+import com.smartbuy.recommendation.evaluation.OfflineRecommendationEvaluator;
 import com.smartbuy.recommendation.service.RecommendationService;
 import com.smartbuy.service.AdminAnalyticsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -21,6 +24,9 @@ public class AdminAnalyticsController {
 
     private final AdminAnalyticsService analyticsService;
     private final RecommendationService recommendationService;
+
+    @Autowired(required = false)
+    private OfflineRecommendationEvaluator offlineEvaluator;
 
     public AdminAnalyticsController(
             AdminAnalyticsService analyticsService,
@@ -57,6 +63,18 @@ public class AdminAnalyticsController {
     @Operation(summary = "AI Recommendation engine performance & CTR analytics")
     public ResponseEntity<ApiResponse<RecommendationMetricsResponse>> getRecommendationAnalytics() {
         return ResponseEntity.ok(ApiResponse.ok(recommendationService.getEvaluationMetrics()));
+    }
+
+    @GetMapping("/analytics/recommendations/offline")
+    @Operation(summary = "Offline chronological algorithm evaluation report from real DB interactions")
+    public ResponseEntity<ApiResponse<OfflineEvaluationReport>> getOfflineRecommendationEvaluation() {
+        if (offlineEvaluator == null) {
+            return ResponseEntity.ok(ApiResponse.ok(new OfflineEvaluationReport(
+                    false, "REAL_DATABASE", 0, 0, 0, 0, null, java.util.List.of(),
+                    "Offline evaluator is unavailable in this configuration."
+            )));
+        }
+        return ResponseEntity.ok(ApiResponse.ok(offlineEvaluator.evaluateLiveDatabase()));
     }
 
     @GetMapping("/audit-logs")

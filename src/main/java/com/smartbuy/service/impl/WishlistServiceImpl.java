@@ -7,11 +7,13 @@ import com.smartbuy.entity.Wishlist;
 import com.smartbuy.entity.WishlistItem;
 import com.smartbuy.exception.DuplicateResourceException;
 import com.smartbuy.exception.ResourceNotFoundException;
+import com.smartbuy.recommendation.service.InteractionTrackingService;
 import com.smartbuy.repository.ProductRepository;
 import com.smartbuy.repository.UserRepository;
 import com.smartbuy.repository.WishlistItemRepository;
 import com.smartbuy.repository.WishlistRepository;
 import com.smartbuy.service.WishlistService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,6 +27,9 @@ public class WishlistServiceImpl implements WishlistService {
     private final WishlistItemRepository wishlistItemRepository;
     private final ProductRepository productRepository;
     private final UserRepository userRepository;
+
+    @Autowired(required = false)
+    private InteractionTrackingService interactionTrackingService;
 
     public WishlistServiceImpl(
             WishlistRepository wishlistRepository,
@@ -73,6 +78,9 @@ public class WishlistServiceImpl implements WishlistService {
 
         WishlistItem item = new WishlistItem(wishlist, product);
         WishlistItem saved = wishlistItemRepository.save(item);
+        if (interactionTrackingService != null) {
+            interactionTrackingService.recordWishlistAdd(user, product);
+        }
         return WishlistItemResponse.fromEntity(saved);
     }
 

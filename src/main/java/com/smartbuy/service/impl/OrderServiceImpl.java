@@ -11,6 +11,7 @@ import com.smartbuy.exception.InsufficientStockException;
 import com.smartbuy.exception.InvalidOperationException;
 import com.smartbuy.exception.PaymentException;
 import com.smartbuy.exception.ResourceNotFoundException;
+import com.smartbuy.recommendation.service.InteractionTrackingService;
 import com.smartbuy.repository.*;
 import com.smartbuy.service.OrderService;
 import com.smartbuy.service.OrderStateValidator;
@@ -54,6 +55,9 @@ public class OrderServiceImpl implements OrderService {
 
     @Autowired(required = false)
     private MeterRegistry meterRegistry;
+
+    @Autowired(required = false)
+    private InteractionTrackingService interactionTrackingService;
 
     @Value("${app.order.free-delivery-threshold:500.00}")
     private BigDecimal freeDeliveryThreshold = new BigDecimal("500.00");
@@ -244,13 +248,16 @@ public class OrderServiceImpl implements OrderService {
             );
             order.getItems().add(orderItem);
 
-            // Record PURCHASE behavior interaction for AI Recommendation engine
+            // Record PURCHASE behavior interaction for AI Recommendation engine + conversion attribution
             interactionRepository.save(new UserInteraction(
                     user,
                     p,
                     UserInteraction.InteractionType.PURCHASE,
                     "Order " + orderNumber
             ));
+            if (interactionTrackingService != null) {
+                interactionTrackingService.recordPurchaseAttribution(user, p);
+            }
         }
 
         subtotal = subtotal.setScale(2, RoundingMode.HALF_UP);

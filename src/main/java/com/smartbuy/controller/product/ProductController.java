@@ -5,6 +5,7 @@ import com.smartbuy.dto.response.ApiResponse;
 import com.smartbuy.dto.response.ProductDetailResponse;
 import com.smartbuy.dto.response.ProductResponse;
 import com.smartbuy.dto.response.ReviewResponse;
+import com.smartbuy.recommendation.service.InteractionTrackingService;
 import com.smartbuy.service.ProductService;
 import com.smartbuy.service.ReviewService;
 import io.micrometer.core.instrument.MeterRegistry;
@@ -33,6 +34,9 @@ public class ProductController {
 
     @Autowired(required = false)
     private MeterRegistry meterRegistry;
+
+    @Autowired(required = false)
+    private InteractionTrackingService interactionTrackingService;
 
     public ProductController(ProductService productService, ReviewService reviewService) {
         this.productService = productService;
@@ -66,9 +70,18 @@ public class ProductController {
     @Operation(summary = "Search Products by keyword (Paginated)")
     public ResponseEntity<ApiResponse<Page<ProductResponse>>> searchProducts(
             @RequestParam String query,
+            Authentication authentication,
             @PageableDefault(size = 20) Pageable pageable) {
         recordCatalogRequest("search");
-        return ResponseEntity.ok(ApiResponse.ok(productService.searchProducts(query, pageable)));
+        Page<ProductResponse> results = productService.searchProducts(query, pageable);
+        if (interactionTrackingService != null && authentication != null && results.hasContent()) {
+            interactionTrackingService.recordSearchAndTopMatch(
+                    authentication.getName(),
+                    query,
+                    results.getContent().stream().map(ProductResponse::id).limit(1).toList()
+            );
+        }
+        return ResponseEntity.ok(ApiResponse.ok(results));
     }
 
     @GetMapping("/{id}")

@@ -9,12 +9,32 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
 import java.util.List;
 
 @Repository
 public interface UserInteractionRepository extends JpaRepository<UserInteraction, Long> {
 
     List<UserInteraction> findByUserOrderByTimestampDesc(User user, Pageable pageable);
+
+    boolean existsByUserAndProductAndInteractionTypeAndTimestampAfter(
+            User user,
+            Product product,
+            UserInteraction.InteractionType interactionType,
+            Instant since
+    );
+
+    @Query("SELECT ui FROM UserInteraction ui JOIN FETCH ui.product WHERE ui.user = :user ORDER BY ui.timestamp DESC")
+    List<UserInteraction> findDetailedByUser(@Param("user") User user);
+
+    @Query("SELECT ui FROM UserInteraction ui JOIN FETCH ui.user JOIN FETCH ui.product WHERE ui.timestamp >= :since ORDER BY ui.timestamp ASC")
+    List<UserInteraction> findAllRecentWithUserAndProduct(@Param("since") Instant since);
+
+    @Query("SELECT ui FROM UserInteraction ui JOIN FETCH ui.user JOIN FETCH ui.product ORDER BY ui.timestamp ASC")
+    List<UserInteraction> findAllDetailedOrderByTimestampAsc();
+
+    @Query("SELECT COUNT(DISTINCT ui.user.id) FROM UserInteraction ui")
+    long countDistinctUsers();
 
     @Query("SELECT DISTINCT ui.product.id FROM UserInteraction ui WHERE ui.user = :user")
     List<Long> findInteractedProductIdsByUser(@Param("user") User user);

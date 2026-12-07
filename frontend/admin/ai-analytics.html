@@ -166,7 +166,7 @@
         </div>
 
         <div style="display: flex; align-items: center; gap: 1rem;">
-          <div class="backend-status-pill offline" title="FastAPI Recommendation Service">
+          <div class="backend-status-pill offline" title="Spring Boot Hybrid Recommendation Engine">
             <span class="status-dot"></span>
             <span>Checking AI API...</span>
           </div>
@@ -198,21 +198,55 @@
             <div class="admin-spec-box">
               <div class="admin-spec-line">
                 <span class="admin-spec-key">Inference Framework</span>
-                <span class="admin-spec-val">Java 21 / Spring Boot 3.5.8 Hybrid Engine</span>
+                <span class="admin-spec-val">Java 21 / Spring Boot 3.5 Hybrid Engine</span>
               </div>
               <div class="admin-spec-line">
                 <span class="admin-spec-key">Endpoint Protocol</span>
-                <span class="admin-spec-val">GET /api/recommendations/personalized, /similar/{id}, /trending</span>
+                <span class="admin-spec-val">GET /api/recommendations/personalized, /similar/{id}, /trending, /frequently-bought-together/{id}</span>
               </div>
               <div class="admin-spec-line">
                 <span class="admin-spec-key">Algorithmic Approach</span>
-                <span class="admin-spec-val">Hybrid Cosine Similarity + Matrix Factorization (ALS)</span>
+                <span class="admin-spec-val">Hybrid Content Cosine + User/Item Collaborative Filtering + Popularity + Recency + Category Diversity</span>
               </div>
               <div class="admin-spec-line">
                 <span class="admin-spec-key">Database Source</span>
-                <span class="admin-spec-val">MySQL Customer Interactions &amp; Order Tables</span>
+                <span class="admin-spec-val">MySQL Customer Interactions, Feedback &amp; Order Tables</span>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Online Recommendation Performance & Top Products -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+          <div class="admin-card-container">
+            <div class="admin-card-header">
+              <div class="admin-card-title">Most Recommended Products</div>
+              <span style="font-size: 0.8rem; color: #64748B;">Recorded Impressions</span>
+            </div>
+            <div id="ai-most-recommended" style="padding: 1.25rem;">
+              <div style="color:#64748B; font-size:0.88rem;">Loading recommendation impressions...</div>
+            </div>
+          </div>
+
+          <div class="admin-card-container">
+            <div class="admin-card-header">
+              <div class="admin-card-title">Most Clicked Recommended Products</div>
+              <span style="font-size: 0.8rem; color: #64748B;">Recorded Clicks</span>
+            </div>
+            <div id="ai-most-clicked" style="padding: 1.25rem;">
+              <div style="color:#64748B; font-size:0.88rem;">Loading recommendation clicks...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Offline Chronological Algorithm Comparison -->
+        <div class="admin-card-container" style="margin-top: 1.5rem;">
+          <div class="admin-card-header">
+            <div class="admin-card-title">Offline Chronological Algorithm Evaluation</div>
+            <span style="font-size: 0.8rem; color: #64748B;">Popularity vs Content vs Collaborative vs Hybrid</span>
+          </div>
+          <div id="ai-offline-comparison" style="padding: 1.25rem;">
+            <div style="color:#64748B; font-size:0.88rem;">Checking historical interaction eligibility...</div>
           </div>
         </div>
 

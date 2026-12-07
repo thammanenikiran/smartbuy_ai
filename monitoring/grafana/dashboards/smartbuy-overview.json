@@ -200,6 +200,45 @@
       "id": 22, "type": "alertlist", "title": "Live Grafana Alert States",
       "gridPos": { "h": 6, "w": 12, "x": 12, "y": 35 },
       "options": { "alertInstanceLabelFilter": "", "datasourceFilter": "-- All --", "folder": null, "groupBy": [], "groupMode": "default", "maxItems": 20, "sortOrder": 1, "stateFilter": { "error": true, "firing": true, "noData": true, "normal": true, "pending": true }, "viewMode": "list" }
+    },
+
+    { "type": "row", "title": "6. Hybrid AI Recommendation Engine Observability", "gridPos": { "h": 1, "w": 24, "x": 0, "y": 41 }, "id": 105 },
+    {
+      "id": 23, "type": "timeseries", "title": "Recommendation API Requests (by Endpoint & Outcome)",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 42 },
+      "targets": [
+        { "expr": "sum by (endpoint, outcome) (rate(smartbuy_recommendations_requests_total[1m]))", "legendFormat": "{{endpoint}} ({{outcome}})" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps" } }
+    },
+    {
+      "id": 24, "type": "timeseries", "title": "Recommendation Generation Latency (p50 & p95)",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 42 },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum by (le, endpoint) (rate(smartbuy_recommendations_duration_seconds_bucket[5m])))", "legendFormat": "p50 {{endpoint}}" },
+        { "expr": "histogram_quantile(0.95, sum by (le, endpoint) (rate(smartbuy_recommendations_duration_seconds_bucket[5m])))", "legendFormat": "p95 {{endpoint}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s" } }
+    },
+    {
+      "id": 25, "type": "stat", "title": "Feature Vector Cache Hit Rate %",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 6, "w": 4, "x": 16, "y": 42 },
+      "targets": [
+        { "expr": "100 * (sum(smartbuy_recommendations_cache_total{result=\"hit\"}) / clamp_min(sum(smartbuy_recommendations_cache_total), 1))", "legendFormat": "Cache Hit %" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "percent", "decimals": 1 } }
+    },
+    {
+      "id": 26, "type": "stat", "title": "Cold-Start Fallbacks & Failures",
+      "datasource": { "type": "prometheus", "uid": "smartbuy-prometheus" },
+      "gridPos": { "h": 6, "w": 4, "x": 20, "y": 42 },
+      "targets": [
+        { "expr": "sum(smartbuy_recommendations_cold_start_total) or vector(0)", "legendFormat": "Cold-Start Total" },
+        { "expr": "sum(smartbuy_recommendations_failures_total) or vector(0)", "legendFormat": "Failures Total" }
+      ]
     }
   ]
 }

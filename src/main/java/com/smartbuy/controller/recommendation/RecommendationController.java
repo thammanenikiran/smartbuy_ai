@@ -40,6 +40,13 @@ public class RecommendationController {
         Timer.Sample sample = Timer.start(meterRegistry);
         try {
             return action.get();
+        } catch (RuntimeException ex) {
+            meterRegistry.counter(
+                    "smartbuy.recommendations.failures",
+                    "endpoint", endpoint,
+                    "reason", ex.getClass().getSimpleName()
+            ).increment();
+            throw ex;
         } finally {
             sample.stop(Timer.builder("smartbuy.recommendations.duration")
                     .description("Recommendation API response latency")

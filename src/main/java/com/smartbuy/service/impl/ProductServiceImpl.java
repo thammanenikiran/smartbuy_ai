@@ -24,7 +24,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Locale;
 
@@ -42,6 +43,9 @@ public class ProductServiceImpl implements ProductService {
 
     @Autowired(required = false)
     private MeterRegistry meterRegistry;
+
+    @Autowired(required = false)
+    private UserInteractionRepository userInteractionRepository;
 
     public ProductServiceImpl(
             ProductRepository productRepository,
@@ -191,7 +195,26 @@ public class ProductServiceImpl implements ProductService {
 
         if (currentUserEmail != null && !currentUserEmail.isBlank()) {
             userRepository.findByEmail(currentUserEmail.trim().toLowerCase(Locale.ROOT))
-                    .ifPresent(user -> browsingHistoryRepository.save(new BrowsingHistory(user, product)));
+                    .ifPresent(user -> {
+                        browsingHistoryRepository.save(new BrowsingHistory(user, product));
+                        if (userInteractionRepository != null) {
+                            boolean recentlyViewed = userInteractionRepository
+                                    .existsByUserAndProductAndInteractionTypeAndTimestampAfter(
+                                            user,
+                                            product,
+                                            UserInteraction.InteractionType.VIEW,
+                                            Instant.now().minus(60, ChronoUnit.SECONDS)
+                                    );
+                            if (!recentlyViewed) {
+                                userInteractionRepository.save(new UserInteraction(
+                                        user,
+                                        product,
+                                        UserInteraction.InteractionType.VIEW,
+                                        "product_details"
+                                ));
+                            }
+                        }
+                    });
         }
 
         return ProductDetailResponse.fromEntity(product);

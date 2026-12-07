@@ -1633,15 +1633,25 @@ const AdminDashboard = {
   // =========================================================================
   async initAiAnalytics() {
     const kpiContainer = document.getElementById("ai-analytics-kpis");
+    const mostRecEl = document.getElementById("ai-most-recommended");
+    const mostClickEl = document.getElementById("ai-most-clicked");
+    const offlineEl = document.getElementById("ai-offline-comparison");
     if (!kpiContainer) return;
+
     try {
-      const m = await AdminService.getRecommendationAnalytics();
+      const [m, offline] = await Promise.all([
+        AdminService.getRecommendationAnalytics(),
+        AdminService.getOfflineRecommendationEvaluation().catch(() => null)
+      ]);
+
       const cards = [
         { label: "Total Impressions", val: Number(m.totalImpressions || 0) },
         { label: "Total Clicks", val: Number(m.totalClicks || 0) },
         { label: "Click-Through Rate", val: `${Number(m.clickThroughRate || 0).toFixed(2)}%` },
-        { label: "Attributed Purchases", val: Number(m.totalPurchases || 0) },
-        { label: "Conversion Rate", val: `${Number(m.conversionRate || 0).toFixed(2)}%` }
+        { label: "Rec-Driven Cart Adds", val: Number(m.totalCartAdditions || 0) },
+        { label: "Rec-Driven Purchases", val: Number(m.totalPurchases || 0) },
+        { label: "Click-to-Purchase Conv.", val: `${Number(m.conversionRate || 0).toFixed(2)}%` },
+        { label: "Engaged Customers", val: `${Number(m.engagedCustomers || 0)} (${Number(m.customerEngagementRate || 0).toFixed(1)}%)` }
       ];
       kpiContainer.innerHTML = cards.map(c => `
         <div class="admin-stat-card admin-kpi-card">
@@ -1651,10 +1661,103 @@ const AdminDashboard = {
           </div>
         </div>
       `).join("") + (m.message ? `
-        <div style="grid-column: 1 / -1; background:#EFF6FF; border:1px solid #BFDBFE; color:#1E40AF; padding:0.9rem 1rem; border-radius:6px; font-size:0.86rem;">
+        <div style="grid-column: 1 / -1; background:${m.insufficientData ? "#FEF3C7" : "#EFF6FF"}; border:1px solid ${m.insufficientData ? "#FCD34D" : "#BFDBFE"}; color:${m.insufficientData ? "#92400E" : "#1E40AF"}; padding:0.9rem 1rem; border-radius:6px; font-size:0.86rem;">
           <i class="bi bi-info-circle"></i> ${this.esc(m.message)}
         </div>
       ` : "");
+
+      const renderProductStatTable = (items, emptyMsg, countLabel) => {
+        if (!Array.isArray(items) || items.length === 0) {
+          return `<div style="color:#64748B; font-size:0.86rem;">${this.esc(emptyMsg)}</div>`;
+        }
+        return `
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead><tr><th>SKU</th><th>Product</th><th>${this.esc(countLabel)}</th></tr></thead>
+              <tbody>
+                ${items.map(it => `
+                  <tr>
+                    <td><code>${this.esc(it.sku || "-")}</code></td>
+                    <td>${this.esc(it.name || `Product #${it.productId}`)}</td>
+                    <td style="font-weight:600;">${Number(it.count || 0)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      };
+
+      if (mostRecEl) {
+        mostRecEl.innerHTML = renderProductStatTable(
+          m.mostRecommendedProducts,
+          "Insufficient data: no recommendation impressions recorded yet.",
+          "Impressions"
+        );
+      }
+      if (mostClickEl) {
+        mostClickEl.innerHTML = renderProductStatTable(
+          m.mostClickedProducts,
+          "Insufficient data: no recommendation clicks recorded yet.",
+          "Clicks"
+        );
+      }
+      if (offlineEl) {
+        if (!offline || !offline.sufficientData || !Array.isArray(offline.results) || offline.results.length === 0) {
+          const msg = offline && offline.message
+            ? offline.message
+            : "Insufficient historical interaction data for offline algorithm comparison.";
+          offlineEl.innerHTML = `
+            <div style="background:#FEF3C7; border:1px solid #FCD34D; color:#92400E; padding:0.9rem 1rem; border-radius:6px; font-size:0.86rem;">
+              <i class="bi bi-exclamation-triangle"></i> ${this.esc(msg)}
+            </div>
+          `;
+        } else {
+          offlineEl.innerHTML = `
+            <div style="font-size:0.84rem; color:#475569; margin-bottom:0.75rem;">
+              ${this.esc(offline.message)} Evaluated users: <strong>${Number(offline.evaluatedUsersCount || 0)}</strong>.
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Algorithm</th>
+                    <th>P@5</th>
+                    <th>P@10</th>
+                    <th>R@5</th>
+                    <th>R@10</th>
+                    <th>F1@10</th>
+                    <th>NDCG@10</th>
+                    <th>Hit@10</th>
+                    <th>MRR</th>
+                    <th>Coverage</th>
+                    <th>Diversity</th>
+                    <th>Latency (ms)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${offline.results.map(r => `
+                    <tr>
+                      <td style="font-weight:600;">${this.esc(r.algorithmName)}</td>
+                      <td>${Number(r.precisionAt5).toFixed(4)}</td>
+                      <td>${Number(r.precisionAt10).toFixed(4)}</td>
+                      <td>${Number(r.recallAt5).toFixed(4)}</td>
+                      <td>${Number(r.recallAt10).toFixed(4)}</td>
+                      <td>${Number(r.f1At10).toFixed(4)}</td>
+                      <td>${Number(r.ndcgAt10).toFixed(4)}</td>
+                      <td>${Number(r.hitRateAt10).toFixed(4)}</td>
+                      <td>${Number(r.mrr).toFixed(4)}</td>
+                      <td>${Number(r.catalogCoverage).toFixed(4)}</td>
+                      <td>${Number(r.diversity).toFixed(4)}</td>
+                      <td>${Number(r.meanLatencyMs).toFixed(2)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+      }
     } catch (err) {
       kpiContainer.innerHTML = `<div style="grid-column:1/-1; color:#DC2626;">Failed to load recommendation analytics: ${this.esc(err.message)}</div>`;
     }

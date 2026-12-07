@@ -30,6 +30,10 @@ const AdminService = {
     return await ApiService.get(API_CONFIG.ENDPOINTS.ADMIN.ANALYTICS_RECOMMENDATIONS);
   },
 
+  async getOfflineRecommendationEvaluation() {
+    return await ApiService.get(API_CONFIG.ENDPOINTS.ADMIN.ANALYTICS_RECOMMENDATIONS_OFFLINE);
+  },
+
   async getAuditLogs(page = 0, size = 20) {
     const res = await ApiService.get(API_CONFIG.ENDPOINTS.ADMIN.AUDIT_LOGS, { page, size });
     return ApiService.normalizePage(res);

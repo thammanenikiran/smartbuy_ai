@@ -5,11 +5,13 @@ import com.smartbuy.entity.*;
 import com.smartbuy.exception.ResourceNotFoundException;
 import com.smartbuy.recommendation.algorithm.ContentBasedRecommender;
 import com.smartbuy.recommendation.algorithm.CosineSimilarity;
+import com.smartbuy.recommendation.algorithm.HybridRecommendationCore;
 import com.smartbuy.recommendation.dto.InteractionEventRequest;
 import com.smartbuy.recommendation.dto.RecommendationFeedbackRequest;
 import com.smartbuy.recommendation.dto.RecommendationMetricsResponse;
 import com.smartbuy.recommendation.dto.RecommendationResponse;
 import com.smartbuy.recommendation.scoring.RecommendationScoringConfig;
+import com.smartbuy.recommendation.service.InteractionTrackingService;
 import com.smartbuy.recommendation.service.RecommendationService;
 import com.smartbuy.repository.*;
 import io.micrometer.core.instrument.MeterRegistry;
@@ -20,7 +22,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
@@ -29,6 +33,7 @@ import java.util.stream.Collectors;
 public class RecommendationServiceImpl implements RecommendationService {
 
     private static final int MAX_FEATURE_CACHE_SIZE = 5_000;
+    private static final Set<String> VALID_FEEDBACK_ACTIONS = Set.of("IMPRESSION", "CLICK", "DISMISS", "CART", "PURCHASE");
 
     private record CachedFeatureVector(LocalDateTime updatedAt, Map<String, Double> vector) {}
 
@@ -40,10 +45,14 @@ public class RecommendationServiceImpl implements RecommendationService {
     private final ContentBasedRecommender contentRecommender;
     private final CosineSimilarity cosineSimilarity;
     private final RecommendationScoringConfig scoringConfig;
+    private final HybridRecommendationCore hybridCore;
     private final ConcurrentHashMap<Long, CachedFeatureVector> featureVectorCache = new ConcurrentHashMap<>();
 
     @Autowired(required = false)
     private MeterRegistry meterRegistry;
+
+    @Autowired(required = false)
+    private InteractionTrackingService interactionTrackingService;
 
     public RecommendationServiceImpl(
             UserInteractionRepository interactionRepository,
@@ -54,6 +63,30 @@ public class RecommendationServiceImpl implements RecommendationService {
             ContentBasedRecommender contentRecommender,
             CosineSimilarity cosineSimilarity,
             RecommendationScoringConfig scoringConfig) {
+        this(
+                interactionRepository,
+                feedbackRepository,
+                productRepository,
+                userRepository,
+                preferenceRepository,
+                contentRecommender,
+                cosineSimilarity,
+                scoringConfig,
+                new HybridRecommendationCore(cosineSimilarity, scoringConfig)
+        );
+    }
+
+    @Autowired
+    public RecommendationServiceImpl(
+            UserInteractionRepository interactionRepository,
+            RecommendationFeedbackRepository feedbackRepository,
+            ProductRepository productRepository,
+            UserRepository userRepository,
+            CustomerPreferenceRepository preferenceRepository,
+            ContentBasedRecommender contentRecommender,
+            CosineSimilarity cosineSimilarity,
+            RecommendationScoringConfig scoringConfig,
+            HybridRecommendationCore hybridCore) {
         this.interactionRepository = interactionRepository;
         this.feedbackRepository = feedbackRepository;
         this.productRepository = productRepository;
@@ -62,6 +95,9 @@ public class RecommendationServiceImpl implements RecommendationService {
         this.contentRecommender = contentRecommender;
         this.cosineSimilarity = cosineSimilarity;
         this.scoringConfig = scoringConfig;
+        this.hybridCore = hybridCore != null
+                ? hybridCore
+                : new HybridRecommendationCore(cosineSimilarity, scoringConfig);
     }
 
     @Override
@@ -70,146 +106,228 @@ public class RecommendationServiceImpl implements RecommendationService {
         User user = userRepository.findByEmail(userEmail.trim().toLowerCase(Locale.ROOT))
                 .orElseThrow(() -> new ResourceNotFoundException("Customer not found"));
 
-        List<Object[]> userWeights = interactionRepository.findUserProductWeights(user);
+        int cappedLimit = Math.max(1, Math.min(limit, 50));
+        Instant now = Instant.now();
 
-        // Cold Start handling: customer with no interactions
-        if (userWeights.isEmpty()) {
-            return handleColdStartCustomer(user, limit);
+        Map<Long, Double> userItemWeights = new HashMap<>();
+        List<UserInteraction> detailedInteractions = interactionRepository.findDetailedByUser(user);
+        if (detailedInteractions != null && !detailedInteractions.isEmpty()) {
+            for (UserInteraction ui : detailedInteractions) {
+                if (ui.getProduct() != null && ui.getProduct().getId() != null) {
+                    double baseWeight = ui.getWeight() > 0 ? ui.getWeight() : scoringConfig.weightFor(ui.getInteractionType());
+                    double decayed = scoringConfig.recencyAdjustedWeight(baseWeight, ui.getTimestamp(), now);
+                    userItemWeights.merge(ui.getProduct().getId(), decayed, Double::sum);
+                }
+            }
+        } else {
+            List<Object[]> aggregatedWeights = interactionRepository.findUserProductWeights(user);
+            if (aggregatedWeights != null) {
+                for (Object[] row : aggregatedWeights) {
+                    Long pId = (Long) row[0];
+                    Double weight = ((Number) row[1]).doubleValue();
+                    userItemWeights.merge(pId, weight, Double::sum);
+                }
+            }
         }
 
-        // Build User Profile Vector from interacted products in one batch query
+        if (userItemWeights.isEmpty()) {
+            return handleColdStartCustomer(user, cappedLimit);
+        }
+
+        Set<Long> interactedProductIds = userItemWeights.keySet();
+        List<Product> interactedProducts = productRepository.findAllWithDetailsByIdIn(interactedProductIds);
+
         Map<String, Double> userProfileVector = new HashMap<>();
-        Set<Long> interactedProductIds = new HashSet<>();
-        Map<Long, Double> weightByProductId = new HashMap<>();
-
-        for (Object[] row : userWeights) {
-            Long pId = (Long) row[0];
-            Double weight = ((Number) row[1]).doubleValue();
-            interactedProductIds.add(pId);
-            weightByProductId.merge(pId, weight, Double::sum);
-        }
-
-        List<Product> interactedProducts = interactedProductIds.isEmpty()
-                ? List.of()
-                : productRepository.findAllWithDetailsByIdIn(interactedProductIds);
-
         for (Product p : interactedProducts) {
-            double weight = weightByProductId.getOrDefault(p.getId(), 0.0);
+            double weight = userItemWeights.getOrDefault(p.getId(), 0.0);
             Map<String, Double> pVec = getCachedFeatureVector(p);
             for (Map.Entry<String, Double> e : pVec.entrySet()) {
                 userProfileVector.merge(e.getKey(), e.getValue() * weight, Double::sum);
             }
         }
 
-        // Collaborative Candidates from co-interactions
-        Map<Long, Double> collabScores = new HashMap<>();
-        if (!interactedProductIds.isEmpty()) {
-            List<Object[]> coInteractions = interactionRepository.findCollaborativeCandidatesForProducts(
-                    new ArrayList<>(interactedProductIds),
-                    PageRequest.of(0, 50)
-            );
-            double maxCollab = 1.0;
+        // 1. Item-based collaborative co-interaction signal
+        Map<Long, Double> itemCfScores = new HashMap<>();
+        List<Object[]> coInteractions = interactionRepository.findCollaborativeCandidatesForProducts(
+                new ArrayList<>(interactedProductIds),
+                PageRequest.of(0, 50)
+        );
+        if (coInteractions != null && !coInteractions.isEmpty()) {
+            double maxItemCf = 0.0;
             for (Object[] row : coInteractions) {
                 Long pId = (Long) row[0];
                 double score = ((Number) row[1]).doubleValue();
-                collabScores.put(pId, score);
-                if (score > maxCollab) {
-                    maxCollab = score;
+                itemCfScores.put(pId, score);
+                if (score > maxItemCf) {
+                    maxItemCf = score;
                 }
             }
-            // Normalize collaborative scores to [0, 1]
-            final double finalMaxCollab = maxCollab;
-            collabScores.replaceAll((k, v) -> v / finalMaxCollab);
+            if (maxItemCf > 0.0) {
+                final double norm = maxItemCf;
+                itemCfScores.replaceAll((k, v) -> v / norm);
+            }
         }
 
-        // Candidate products: all active, non-archived, in-stock products not yet interacted with
+        // 2. User-based cosine collaborative filtering signal
+        Map<Long, Double> userCfScores = computePeerCollaborativeScores(user.getId(), userItemWeights, now);
+
+        // Blend User-Based CF and Item-Based CF
+        Map<Long, Double> blendedCollab = new HashMap<>();
+        Set<Long> collabKeys = new HashSet<>(itemCfScores.keySet());
+        collabKeys.addAll(userCfScores.keySet());
+        double uWeight = scoringConfig.getUserBasedCfWeight();
+        double iWeight = scoringConfig.getItemBasedCfWeight();
+        double totalCfW = Math.max(0.0001, uWeight + iWeight);
+        for (Long pid : collabKeys) {
+            double uScore = userCfScores.getOrDefault(pid, 0.0);
+            double iScore = itemCfScores.getOrDefault(pid, 0.0);
+            double blended = ((uWeight * uScore) + (iWeight * iScore)) / totalCfW;
+            blendedCollab.put(pid, blended);
+        }
+
+        // 3. Global interaction popularity signal
+        Map<Long, Double> interactionPopularity = fetchInteractionPopularityMap();
+
+        // 4. Candidate catalog excluding archived, inactive, OOS, and already interacted items
         List<Product> candidates = productRepository.findAvailableCatalogProducts().stream()
-                .filter(p -> p.isActive() && !p.isArchived() && p.getAvailableStock() > 0 && !interactedProductIds.contains(p.getId()))
+                .filter(p -> p.isActive() && !p.isArchived()
+                        && p.getAvailableStock() > 0
+                        && !interactedProductIds.contains(p.getId()))
                 .toList();
 
         if (candidates.isEmpty()) {
+            recordServedMetric("personalized", "empty");
             return List.of();
         }
 
-        // Popularity score normalization
-        double maxReviews = candidates.stream().mapToInt(Product::getReviewCount).max().orElse(1);
-        if (maxReviews == 0) maxReviews = 1.0;
+        List<RecommendationResponse> ranked = hybridCore.rankHybrid(
+                userProfileVector,
+                blendedCollab,
+                interactionPopularity,
+                candidates,
+                this::getCachedFeatureVector,
+                scoringConfig.getContentWeight(),
+                scoringConfig.getCollaborativeWeight(),
+                scoringConfig.getPopularityWeight(),
+                scoringConfig.getRecencyWeight(),
+                scoringConfig.getDiversityPenalty(),
+                cappedLimit
+        );
 
-        List<RecommendationResponse> scoredRecommendations = new ArrayList<>();
-        LocalDateTime now = LocalDateTime.now();
+        recordServedMetric("personalized", "success");
+        return ranked;
+    }
 
-        for (Product candidate : candidates) {
-            Map<String, Double> candidateVec = getCachedFeatureVector(candidate);
-            double contentSim = cosineSimilarity.calculate(userProfileVector, candidateVec);
-            double collabSim = collabScores.getOrDefault(candidate.getId(), 0.0);
-            double popScore = candidate.getReviewCount() / maxReviews;
-
-            // Recency decay: products created recently score higher
-            long daysOld = candidate.getCreatedAt() != null
-                    ? Duration.between(candidate.getCreatedAt(), now).toDays()
-                    : 0L;
-            double recencyScore = Math.exp(-0.01 * Math.max(0, daysOld));
-
-            double finalScore = scoringConfig.computeScore(contentSim, collabSim, popScore, recencyScore);
-
-            String explanation;
-            if (collabSim > contentSim && collabSim > 0.3) {
-                explanation = "Customers with similar interests also loved this";
-            } else if (contentSim > 0.4) {
-                explanation = "Similar to products you viewed";
-            } else if (popScore > 0.5) {
-                explanation = "Popular in category " + (candidate.getCategory() != null ? candidate.getCategory().getName() : "");
-            } else {
-                explanation = "Recommended based on your shopping behavior";
-            }
-
-            ProductResponse pr = ProductResponse.fromEntity(candidate);
-            scoredRecommendations.add(RecommendationResponse.of(pr, finalScore, explanation));
+    private Map<Long, Double> computePeerCollaborativeScores(
+            Long targetUserId,
+            Map<Long, Double> targetUserWeights,
+            Instant now) {
+        if (targetUserId == null || targetUserWeights.isEmpty()) {
+            return Map.of();
+        }
+        List<UserInteraction> recent = interactionRepository.findAllRecentWithUserAndProduct(
+                now.minus(180, ChronoUnit.DAYS)
+        );
+        if (recent == null || recent.isEmpty()) {
+            return Map.of();
         }
 
-        recordServedMetric("personalized");
-        return scoredRecommendations.stream()
-                .sorted(Comparator.comparingDouble(RecommendationResponse::score).reversed())
-                .limit(Math.min(limit, 50))
-                .toList();
+        Map<Long, Map<Long, Double>> peerVectors = new HashMap<>();
+        for (UserInteraction ui : recent) {
+            if (ui.getUser() == null || ui.getUser().getId() == null || ui.getProduct() == null) {
+                continue;
+            }
+            Long peerId = ui.getUser().getId();
+            if (peerId.equals(targetUserId)) {
+                continue;
+            }
+            double baseWeight = ui.getWeight() > 0 ? ui.getWeight() : scoringConfig.weightFor(ui.getInteractionType());
+            double decayed = scoringConfig.recencyAdjustedWeight(baseWeight, ui.getTimestamp(), now);
+            peerVectors.computeIfAbsent(peerId, id -> new HashMap<>())
+                    .merge(ui.getProduct().getId(), decayed, Double::sum);
+        }
+        return hybridCore.computeUserBasedCollaborativeScores(targetUserWeights, peerVectors);
+    }
+
+    private Map<Long, Double> fetchInteractionPopularityMap() {
+        List<Object[]> topPop = interactionRepository.findTopPopularProducts(PageRequest.of(0, 100));
+        if (topPop == null || topPop.isEmpty()) {
+            return Map.of();
+        }
+        Map<Long, Double> popMap = new HashMap<>();
+        for (Object[] row : topPop) {
+            if (row[0] != null && row[1] != null) {
+                popMap.put((Long) row[0], ((Number) row[1]).doubleValue());
+            }
+        }
+        return popMap;
     }
 
     private List<RecommendationResponse> handleColdStartCustomer(User user, int limit) {
-        Optional<CustomerPreference> preference = preferenceRepository.findByUser(user);
+        Optional<CustomerPreference> preferenceOpt = preferenceRepository.findByUser(user);
+        if (preferenceOpt.isPresent()) {
+            CustomerPreference pref = preferenceOpt.get();
+            Set<String> preferredCats = parseCsvLower(pref.getPreferredCategories());
+            Set<String> preferredBrands = parseCsvLower(pref.getPreferredBrands());
 
-        // 1. Try customer preference categories if defined (single catalog fetch)
-        List<Product> availableCatalog = null;
-        if (preference.isPresent() && preference.get().getPreferredCategories() != null) {
-            String[] preferredCategories = preference.get().getPreferredCategories().split("[,;]");
-            for (String catName : preferredCategories) {
-                String trimmed = catName.trim();
-                if (!trimmed.isBlank()) {
-                    if (availableCatalog == null) {
-                        availableCatalog = productRepository.findAvailableCatalogProducts();
-                    }
-                    List<Product> categoryProducts = availableCatalog.stream()
-                            .filter(p -> p.isActive() && !p.isArchived() && p.getAvailableStock() > 0
-                                    && p.getCategory() != null
-                                    && p.getCategory().getName().equalsIgnoreCase(trimmed))
+            if (!preferredCats.isEmpty() || !preferredBrands.isEmpty()) {
+                List<Product> available = productRepository.findAvailableCatalogProducts();
+                List<Product> matched = available.stream()
+                        .filter(p -> p.isActive() && !p.isArchived() && p.getAvailableStock() > 0)
+                        .filter(p -> {
+                            boolean catMatch = !preferredCats.isEmpty() && p.getCategory() != null
+                                    && preferredCats.contains(p.getCategory().getName().toLowerCase(Locale.ROOT));
+                            boolean brandMatch = !preferredBrands.isEmpty() && p.getBrand() != null
+                                    && preferredBrands.contains(p.getBrand().getName().toLowerCase(Locale.ROOT));
+                            return catMatch || brandMatch;
+                        })
+                        .toList();
+
+                if (!matched.isEmpty()) {
+                    recordColdStartMetric("preferences");
+                    recordServedMetric("cold_start", "cold_start");
+
+                    double maxReviews = matched.stream().mapToInt(Product::getReviewCount).max().orElse(1);
+                    if (maxReviews <= 0) maxReviews = 1.0;
+                    final double maxRev = maxReviews;
+
+                    return matched.stream()
+                            .map(p -> {
+                                boolean catMatch = p.getCategory() != null
+                                        && preferredCats.contains(p.getCategory().getName().toLowerCase(Locale.ROOT));
+                                boolean brandMatch = p.getBrand() != null
+                                        && preferredBrands.contains(p.getBrand().getName().toLowerCase(Locale.ROOT));
+                                double matchBoost = (catMatch ? 0.50 : 0.0) + (brandMatch ? 0.25 : 0.0);
+                                double quality = 0.15 * (p.getAverageRating() / 5.0)
+                                        + 0.10 * (Math.log1p(p.getReviewCount()) / Math.log1p(maxRev));
+                                double score = Math.min(1.0, matchBoost + quality);
+                                String targetLabel = catMatch ? p.getCategory().getName()
+                                        : (p.getBrand() != null ? p.getBrand().getName() : "Preferences");
+                                return RecommendationResponse.of(
+                                        ProductResponse.fromEntity(p),
+                                        score,
+                                        "Matched to your preferred " + targetLabel
+                                );
+                            })
+                            .sorted(Comparator.comparingDouble(RecommendationResponse::score).reversed())
                             .limit(limit)
                             .toList();
-
-                    if (!categoryProducts.isEmpty()) {
-                        recordServedMetric("cold_start");
-                        return categoryProducts.stream()
-                                .map(p -> RecommendationResponse.of(
-                                        ProductResponse.fromEntity(p),
-                                        0.85,
-                                        "Popular in your preferred category: " + trimmed
-                                ))
-                                .toList();
-                    }
                 }
             }
         }
 
-        // 2. Fall back to trending / popular products
+        recordColdStartMetric("trending");
         return getTrendingRecommendations(limit);
+    }
+
+    private Set<String> parseCsvLower(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return Set.of();
+        }
+        return Arrays.stream(raw.split("[,;]"))
+                .map(s -> s.trim().toLowerCase(Locale.ROOT))
+                .filter(s -> !s.isBlank())
+                .collect(Collectors.toSet());
     }
 
     @Override
@@ -221,8 +339,12 @@ public class RecommendationServiceImpl implements RecommendationService {
 
         Map<String, Double> targetVec = getCachedFeatureVector(target);
 
+        Set<Long> seenIds = new HashSet<>();
         List<Product> candidates = productRepository.findAvailableCatalogProducts().stream()
-                .filter(p -> p.isActive() && !p.isArchived() && p.getAvailableStock() > 0 && !Objects.equals(p.getId(), productId))
+                .filter(p -> p.isActive() && !p.isArchived()
+                        && p.getAvailableStock() > 0
+                        && !Objects.equals(p.getId(), productId)
+                        && seenIds.add(p.getId()))
                 .toList();
 
         List<RecommendationResponse> results = new ArrayList<>();
@@ -238,10 +360,10 @@ public class RecommendationServiceImpl implements RecommendationService {
             }
         }
 
-        recordServedMetric("similar");
+        recordServedMetric("similar", "success");
         return results.stream()
                 .sorted(Comparator.comparingDouble(RecommendationResponse::score).reversed())
-                .limit(Math.min(limit, 20))
+                .limit(Math.max(1, Math.min(limit, 20)))
                 .toList();
     }
 
@@ -249,52 +371,102 @@ public class RecommendationServiceImpl implements RecommendationService {
     @Transactional(readOnly = true)
     @Cacheable(value = "trendingProducts", key = "'rec_' + #limit")
     public List<RecommendationResponse> getTrendingRecommendations(int limit) {
-        List<Product> trending = productRepository.findTrendingProducts(PageRequest.of(0, Math.min(limit, 50)));
-        recordServedMetric("trending");
+        int cappedLimit = Math.max(1, Math.min(limit, 50));
+        List<Product> trending = productRepository.findTrendingProducts(PageRequest.of(0, cappedLimit));
+        if (trending.isEmpty()) {
+            recordServedMetric("trending", "empty");
+            return List.of();
+        }
 
-        return trending.stream()
-                .map(p -> RecommendationResponse.of(
-                        ProductResponse.fromEntity(p),
-                        0.90,
-                        "Trending popularity across SmartBuy AI"
-                ))
-                .toList();
+        Map<Long, Double> interactionPop = fetchInteractionPopularityMap();
+        double maxInteract = interactionPop.values().stream().mapToDouble(Double::doubleValue).max().orElse(1.0);
+        if (maxInteract <= 0) maxInteract = 1.0;
+
+        double maxReviews = trending.stream().mapToInt(Product::getReviewCount).max().orElse(1);
+        if (maxReviews <= 0) maxReviews = 1.0;
+
+        LocalDateTime now = LocalDateTime.now();
+        Set<Long> seen = new HashSet<>();
+        List<RecommendationResponse> results = new ArrayList<>();
+
+        for (Product p : trending) {
+            if (!p.isActive() || p.isArchived() || p.getAvailableStock() <= 0 || !seen.add(p.getId())) {
+                continue;
+            }
+            double revNorm = Math.log1p(p.getReviewCount()) / Math.log1p(maxReviews);
+            double ratNorm = Math.min(1.0, Math.max(0.0, p.getAverageRating() / 5.0));
+            double intNorm = Math.min(1.0, interactionPop.getOrDefault(p.getId(), 0.0) / maxInteract);
+            long daysOld = p.getCreatedAt() != null
+                    ? Math.max(0L, Duration.between(p.getCreatedAt(), now).toDays())
+                    : 0L;
+            double recency = Math.exp(-0.01 * daysOld);
+            double score = (0.40 * revNorm) + (0.25 * ratNorm) + (0.25 * intNorm) + (0.10 * recency);
+
+            results.add(RecommendationResponse.of(
+                    ProductResponse.fromEntity(p),
+                    score,
+                    "Trending popularity across SmartBuy AI"
+            ));
+        }
+
+        results.sort(Comparator.comparingDouble(RecommendationResponse::score).reversed());
+        recordServedMetric("trending", "success");
+        return results;
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<RecommendationResponse> getFrequentlyBoughtTogether(Long productId, int limit) {
-        productRepository.findByIdAndArchivedFalse(productId)
+        Product anchor = productRepository.findByIdAndArchivedFalse(productId)
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + productId));
 
         List<Object[]> coInteractions = interactionRepository.findCoInteractedProducts(
                 productId,
-                PageRequest.of(0, Math.min(limit, 10))
+                PageRequest.of(0, Math.max(1, Math.min(limit, 10)))
         );
 
         if (coInteractions.isEmpty()) {
-            // Fall back to category related products
             return getSimilarProducts(productId, limit);
         }
 
-        List<Long> coIds = coInteractions.stream()
-                .map(row -> (Long) row[0])
-                .toList();
+        List<Long> coIds = new ArrayList<>();
+        Map<Long, Double> rawCoScores = new HashMap<>();
+        double maxCo = 0.0;
+        for (Object[] row : coInteractions) {
+            Long coId = (Long) row[0];
+            double val = ((Number) row[1]).doubleValue();
+            coIds.add(coId);
+            rawCoScores.put(coId, val);
+            if (val > maxCo) {
+                maxCo = val;
+            }
+        }
+        final double normMaxCo = maxCo > 0.0 ? maxCo : 1.0;
+
         Map<Long, Product> productById = productRepository.findAllWithDetailsByIdIn(coIds).stream()
                 .collect(Collectors.toMap(Product::getId, p -> p));
+        Map<String, Double> anchorVec = getCachedFeatureVector(anchor);
 
+        Set<Long> seen = new HashSet<>();
         List<RecommendationResponse> results = new ArrayList<>();
         for (Long pId : coIds) {
+            if (!seen.add(pId)) {
+                continue;
+            }
             Product p = productById.get(pId);
             if (p != null && !p.isArchived() && p.isActive() && p.getAvailableStock() > 0) {
+                double coNorm = rawCoScores.getOrDefault(pId, 0.0) / normMaxCo;
+                double contentSim = cosineSimilarity.calculate(anchorVec, getCachedFeatureVector(p));
+                double score = (0.75 * coNorm) + (0.25 * contentSim);
                 results.add(RecommendationResponse.of(
                         ProductResponse.fromEntity(p),
-                        0.95,
+                        score,
                         "Frequently purchased together with this product"
                 ));
             }
         }
-        recordServedMetric("fbt");
+        results.sort(Comparator.comparingDouble(RecommendationResponse::score).reversed());
+        recordServedMetric("fbt", "success");
         return results;
     }
 
@@ -306,8 +478,10 @@ public class RecommendationServiceImpl implements RecommendationService {
         LocalDateTime updatedAt = product.getUpdatedAt();
         CachedFeatureVector cached = featureVectorCache.get(id);
         if (cached != null && Objects.equals(cached.updatedAt(), updatedAt)) {
+            recordCacheMetric("feature_vector", "hit");
             return cached.vector();
         }
+        recordCacheMetric("feature_vector", "miss");
         if (featureVectorCache.size() >= MAX_FEATURE_CACHE_SIZE) {
             featureVectorCache.clear();
         }
@@ -316,9 +490,22 @@ public class RecommendationServiceImpl implements RecommendationService {
         return extracted;
     }
 
-    private void recordServedMetric(String type) {
+    private void recordServedMetric(String type, String outcome) {
         if (meterRegistry != null) {
             meterRegistry.counter("smartbuy.recommendations.served", "type", type).increment();
+            meterRegistry.counter("smartbuy.recommendations.requests", "endpoint", type, "outcome", outcome).increment();
+        }
+    }
+
+    private void recordColdStartMetric(String strategy) {
+        if (meterRegistry != null) {
+            meterRegistry.counter("smartbuy.recommendations.cold_start", "strategy", strategy).increment();
+        }
+    }
+
+    private void recordCacheMetric(String cacheName, String result) {
+        if (meterRegistry != null) {
+            meterRegistry.counter("smartbuy.recommendations.cache", "cache", cacheName, "result", result).increment();
         }
     }
 
@@ -331,12 +518,23 @@ public class RecommendationServiceImpl implements RecommendationService {
         Product product = productRepository.findByIdAndArchivedFalse(request.getProductId())
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + request.getProductId()));
 
+        if (interactionTrackingService != null) {
+            interactionTrackingService.recordDedupedInteraction(
+                    user,
+                    product,
+                    request.getInteractionType(),
+                    request.getContext()
+            );
+            return;
+        }
+
         UserInteraction interaction = new UserInteraction(
                 user,
                 product,
                 request.getInteractionType(),
                 request.getContext()
         );
+        interaction.setWeight(scoringConfig.weightFor(request.getInteractionType()));
         interactionRepository.save(interaction);
     }
 
@@ -349,11 +547,16 @@ public class RecommendationServiceImpl implements RecommendationService {
         Product product = productRepository.findByIdAndArchivedFalse(request.getProductId())
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + request.getProductId()));
 
+        String action = request.getAction().trim().toUpperCase(Locale.ROOT);
+        if (!VALID_FEEDBACK_ACTIONS.contains(action)) {
+            throw new IllegalArgumentException("Unsupported recommendation feedback action: " + action);
+        }
+
         RecommendationFeedback feedback = new RecommendationFeedback(
                 user,
                 product,
-                request.getRecommendationType().toUpperCase(Locale.ROOT),
-                request.getAction().toUpperCase(Locale.ROOT)
+                request.getRecommendationType().trim().toUpperCase(Locale.ROOT),
+                action
         );
         feedbackRepository.save(feedback);
     }
@@ -363,26 +566,59 @@ public class RecommendationServiceImpl implements RecommendationService {
     public RecommendationMetricsResponse getEvaluationMetrics() {
         long impressions = feedbackRepository.countByAction("IMPRESSION");
         long clicks = feedbackRepository.countByAction("CLICK");
+        long cartAdds = feedbackRepository.countByAction("CART");
         long purchases = feedbackRepository.countByAction("PURCHASE");
+        long engagedUsers = feedbackRepository.countDistinctUsersByActionIn(List.of("CLICK", "CART", "PURCHASE"));
+        long totalCustomers = userRepository.count();
+        long interactionsCount = interactionRepository.count();
 
-        if (impressions == 0 && clicks == 0) {
-            return new RecommendationMetricsResponse(
-                    0, 0, 0.0, 0, 0.0, true,
-                    "Insufficient recommendation feedback data in the database. Metrics will be calculated as users interact with recommendations."
-            );
-        }
+        List<RecommendationMetricsResponse.ProductStatItem> mostRecommended = mapProductStats(
+                feedbackRepository.findTopProductsByAction("IMPRESSION", PageRequest.of(0, 5))
+        );
+        List<RecommendationMetricsResponse.ProductStatItem> mostClicked = mapProductStats(
+                feedbackRepository.findTopProductsByAction("CLICK", PageRequest.of(0, 5))
+        );
 
         double ctr = impressions > 0 ? ((double) clicks / impressions) * 100.0 : 0.0;
         double convRate = clicks > 0 ? ((double) purchases / clicks) * 100.0 : 0.0;
+        double engagementRate = totalCustomers > 0 ? ((double) engagedUsers / totalCustomers) * 100.0 : 0.0;
+
+        boolean insufficient = (impressions == 0 && clicks == 0);
+        String msg = insufficient
+                ? "Insufficient recommendation feedback data in the database. Metrics will populate automatically as customers view and click recommendations."
+                : "Online metrics computed from real MySQL recommendation feedback & interaction events (total interactions: " + interactionsCount + ").";
 
         return new RecommendationMetricsResponse(
                 impressions,
                 clicks,
-                Math.round(ctr * 100.0) / 100.0,
+                round2(ctr),
+                cartAdds,
                 purchases,
-                Math.round(convRate * 100.0) / 100.0,
-                false,
-                "Metrics computed from real interaction events"
+                round2(convRate),
+                engagedUsers,
+                round2(engagementRate),
+                mostRecommended,
+                mostClicked,
+                insufficient,
+                msg
         );
+    }
+
+    private List<RecommendationMetricsResponse.ProductStatItem> mapProductStats(List<Object[]> rows) {
+        if (rows == null || rows.isEmpty()) {
+            return List.of();
+        }
+        return rows.stream()
+                .map(r -> new RecommendationMetricsResponse.ProductStatItem(
+                        r[0] != null ? ((Number) r[0]).longValue() : null,
+                        r[1] != null ? r[1].toString() : "",
+                        r[2] != null ? r[2].toString() : "",
+                        r[3] != null ? ((Number) r[3]).longValue() : 0L
+                ))
+                .toList();
+    }
+
+    private double round2(double value) {
+        return Math.round(value * 100.0) / 100.0;
     }
 }

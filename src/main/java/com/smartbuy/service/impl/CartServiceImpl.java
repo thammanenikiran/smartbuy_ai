@@ -9,8 +9,10 @@ import com.smartbuy.entity.*;
 import com.smartbuy.exception.InsufficientStockException;
 import com.smartbuy.exception.InvalidOperationException;
 import com.smartbuy.exception.ResourceNotFoundException;
+import com.smartbuy.recommendation.service.InteractionTrackingService;
 import com.smartbuy.repository.*;
 import com.smartbuy.service.CartService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,6 +33,9 @@ public class CartServiceImpl implements CartService {
     private final UserRepository userRepository;
     private final CouponRepository couponRepository;
     private final CouponRedemptionRepository redemptionRepository;
+
+    @Autowired(required = false)
+    private InteractionTrackingService interactionTrackingService;
 
     @Value("${app.order.free-delivery-threshold:500.00}")
     private BigDecimal freeDeliveryThreshold = new BigDecimal("500.00");
@@ -105,6 +110,10 @@ public class CartServiceImpl implements CartService {
             CartItem newItem = new CartItem(cart, product, targetQuantity);
             cartItemRepository.save(newItem);
             cart.getItems().add(newItem);
+        }
+
+        if (interactionTrackingService != null) {
+            interactionTrackingService.recordCartAdd(user, product);
         }
 
         return calculateCart(cart, user);
