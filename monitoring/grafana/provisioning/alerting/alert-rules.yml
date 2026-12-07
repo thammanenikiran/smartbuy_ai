@@ -1,0 +1,466 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: smartbuy_critical_availability
+    folder: SmartBuy SRE Alerts
+    interval: 30s
+    rules:
+      - uid: sb-backend-down
+        title: Backend Service Unavailable
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: smartbuy-prometheus
+            model:
+              expr: up{job="smartbuy-backend"}
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: lt
+                    params: [1]
+              refId: C
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 30s
+        annotations:
+          summary: "SmartBuy Spring Boot backend is unreachable"
+          description: "Prometheus cannot scrape /actuator/prometheus on smartbuy-backend (up < 1 or missing telemetry for 30s)."
+          runbook: "DISASTER_RECOVERY_GUIDE.md#scenario-b--single-container-failure-or-host-reboot"
+        labels:
+          severity: critical
+          component: backend
+          team: sre
+
+      - uid: sb-mysql-down
+        title: MySQL Database Connectivity Failure
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: smartbuy-prometheus
+            model:
+              expr: smartbuy_db_connectivity_up{job="smartbuy-backend"}
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: lt
+                    params: [1]
+              refId: C
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 30s
+        annotations:
+          summary: "MySQL database connectivity check failed"
+          description: "smartbuy_db_connectivity_up reported 0 or missing metrics for 30s."
+          runbook: "DISASTER_RECOVERY_GUIDE.md#scenario-a--accidental-data-loss--corrupted-database-restore"
+        labels:
+          severity: critical
+          component: mysql
+          team: sre
+
+      - uid: sb-hikari-exhaustion
+        title: Database Connection Pool Exhaustion
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: smartbuy-prometheus
+            model:
+              expr: (hikaricp_connections_active{job="smartbuy-backend"} / clamp_min(hikaricp_connections_max{job="smartbuy-backend"}, 1)) * 100
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [85]
+              refId: C
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 1m
+        annotations:
+          summary: "HikariCP database connection pool saturation > 85%"
+          description: "Active HikariCP connections exceeded 85% of pool maximum (or pool metrics missing)."
+        labels:
+          severity: critical
+          component: hikari
+          team: sre
+
+      - uid: sb-backup-failed
+        title: Database Backup Failure
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: smartbuy-prometheus
+            model:
+              expr: min(smartbuy_backup_last_status)
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: lt
+                    params: [1]
+              refId: C
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 30s
+        annotations:
+          summary: "Automated database backup failed or exporter unavailable"
+          description: "smartbuy_backup_last_status dropped to 0 or backup metrics exporter became unreachable."
+          runbook: "DATABASE_BACKUP_GUIDE.md"
+        labels:
+          severity: critical
+          component: backup
+          team: sre
+
+      - uid: sb-http-5xx
+        title: High HTTP 5xx Error Rate
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: smartbuy-prometheus
+            model:
+              expr: ((sum(rate(http_server_requests_seconds_count{job="smartbuy-backend",status=~"5.."}[5m])) / clamp_min(sum(rate(http_server_requests_seconds_count{job="smartbuy-backend"}[5m])), 0.0001)) * 100 and on() (sum(rate(http_server_requests_seconds_count{job="smartbuy-backend"}[5m])) >= 0.05)) or on() ((up{job="smartbuy-backend"} == 1) * 0)
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [5]
+              refId: C
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 1m
+        annotations:
+          summary: "HTTP 5xx server error rate exceeded 5% (with >= 0.05 req/s volume)"
+          description: "Backend HTTP 5xx error ratio exceeded 5% across active request volume or telemetry is missing."
+        labels:
+          severity: critical
+          component: api
+          team: sre
+
+  - orgId: 1
+    name: smartbuy_performance_and_infra
+    folder: SmartBuy SRE Alerts
+    interval: 1m
+    rules:
+      - uid: sb-high-cpu
+        title: High Backend CPU Utilization
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: smartbuy-prometheus
+            model:
+              expr: process_cpu_usage{job="smartbuy-backend"} * 100
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [85]
+              refId: C
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 2m
+        annotations:
+          summary: "Backend JVM process CPU usage > 85%"
+          description: "process_cpu_usage remained above 85% for 2 minutes or telemetry is unavailable."
+        labels:
+          severity: warning
+          component: compute
+          team: sre
+
+      - uid: sb-high-jvm-mem
+        title: High JVM Heap Memory Utilization
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: smartbuy-prometheus
+            model:
+              expr: 100 * (sum(jvm_memory_used_bytes{job="smartbuy-backend",area="heap"}) / clamp_min(sum(jvm_memory_max_bytes{job="smartbuy-backend",area="heap"}), 1))
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [85]
+              refId: C
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 2m
+        annotations:
+          summary: "JVM heap memory utilization > 85%"
+          description: "SmartBuy JVM heap utilization exceeded 85% of MaxRAMPercentage budget."
+        labels:
+          severity: warning
+          component: jvm
+          team: sre
+
+      - uid: sb-high-container-mem
+        title: High Container Memory Utilization
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: smartbuy-prometheus
+            model:
+              expr: max((container_memory_working_set_bytes{name=~"smartbuy.*"} / clamp_min(container_spec_memory_limit_bytes{name=~"smartbuy.*"} > 0, 1)) * 100) or on() ((sum(container_memory_working_set_bytes{id="/docker"}) / clamp_min(sum(container_spec_memory_limit_bytes{id="/"}), 1)) * 100)
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [85]
+              refId: C
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 2m
+        annotations:
+          summary: "Container runtime memory utilization > 85%"
+          description: "cAdvisor container working-set memory exceeded 85% of configured memory limit."
+        labels:
+          severity: warning
+          component: docker
+          team: sre
+
+      - uid: sb-high-latency
+        title: High API Response Latency (p95)
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: smartbuy-prometheus
+            model:
+              expr: (histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="smartbuy-backend"}[5m]))) and on() (sum(rate(http_server_requests_seconds_count{job="smartbuy-backend"}[5m])) > 0)) or on() ((up{job="smartbuy-backend"} == 1) * 0)
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [1.5]
+              refId: C
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 2m
+        annotations:
+          summary: "API p95 response latency exceeded 1.5s"
+          description: "95th percentile HTTP request duration exceeded 1.5 seconds over the last 5m window."
+        labels:
+          severity: warning
+          component: api
+          team: sre
+
+      - uid: sb-low-disk
+        title: Low Host Disk Space
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: smartbuy-prometheus
+            model:
+              expr: 100 * (1 - (min(disk_free_bytes{job="smartbuy-backend"}) / clamp_min(min(disk_total_bytes{job="smartbuy-backend"}), 1)))
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [85]
+              refId: C
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 2m
+        annotations:
+          summary: "Disk utilization exceeded 85% (< 15% free)"
+          description: "Available filesystem space inside smartbuy-backend host volume dropped below 15%."
+        labels:
+          severity: warning
+          component: storage
+          team: sre
+
+      - uid: sb-monitoring-target-down
+        title: Monitoring Target Unavailable
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: smartbuy-prometheus
+            model:
+              expr: min(up{job=~"smartbuy-backend|cadvisor|prometheus|backup-metrics|grafana"})
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: lt
+                    params: [1]
+              refId: C
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 1m
+        annotations:
+          summary: "One or more Prometheus scrape targets are down"
+          description: "At least one monitored target (backend, cadvisor, prometheus, backup-metrics, grafana) reported up == 0."
+        labels:
+          severity: warning
+          component: monitoring
+          team: sre

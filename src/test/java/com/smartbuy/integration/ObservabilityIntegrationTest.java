@@ -140,7 +140,8 @@ class ObservabilityIntegrationTest {
         mockMvc.perform(get("/actuator/prometheus")
                         .header("Authorization", "Bearer " + adminToken))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("hikaricp_connections")));
+                .andExpect(content().string(containsString("hikaricp_connections")))
+                .andExpect(content().string(containsString("smartbuy_db_connectivity_up{application=\"smartbuy-backend\"} 1.0")));
     }
 
     @Test

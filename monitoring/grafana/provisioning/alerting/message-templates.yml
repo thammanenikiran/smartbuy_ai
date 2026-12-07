@@ -1,0 +1,17 @@
+apiVersion: 1
+
+templates:
+  - orgId: 1
+    name: smartbuy_alert_template
+    template: |
+      {{ define "smartbuy.title" }}[{{ .Status | toUpper }}][{{ .CommonLabels.severity | toUpper }}] {{ .CommonLabels.alertname }}{{ end }}
+      {{ define "smartbuy.message" }}
+      Service: SmartBuy AI
+      Status: {{ .Status | toUpper }}
+      {{ range .Alerts }}
+      - Alert: {{ .Labels.alertname }} ({{ .Labels.severity }})
+        Component: {{ .Labels.component }}
+        Summary: {{ .Annotations.summary }}
+        Details: {{ .Annotations.description }}
+      {{ end }}
+      {{ end }}

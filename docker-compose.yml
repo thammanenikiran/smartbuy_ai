@@ -179,6 +179,31 @@ services:
           memory: 256M
           cpus: "0.25"
 
+  backup-metrics:
+    image: nginxinc/nginx-unprivileged:alpine
+    container_name: smartbuy-backup-metrics
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    expose:
+      - "8080"
+    volumes:
+      - ./monitoring/metrics/nginx-metrics.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./monitoring/metrics:/usr/share/nginx/metrics:ro
+    networks:
+      - smartbuy-net
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          memory: 64M
+          cpus: "0.1"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
   grafana:
     image: grafana/grafana:11.4.0
     container_name: smartbuy-grafana
@@ -194,6 +219,19 @@ services:
       GF_ANALYTICS_REPORTING_ENABLED: "false"
       GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
       GF_SECURITY_COOKIE_SECURE: "false"
+      GF_UNIFIED_ALERTING_ENABLED: "true"
+      GF_ALERTING_ENABLED: "false"
+      GF_SMTP_ENABLED: ${GF_SMTP_ENABLED:-false}
+      GF_SMTP_HOST: ${GF_SMTP_HOST:-localhost:1025}
+      GF_SMTP_USER: ${GF_SMTP_USER:-}
+      GF_SMTP_PASSWORD: ${GF_SMTP_PASSWORD:-}
+      GF_SMTP_FROM_ADDRESS: ${GF_SMTP_FROM_ADDRESS:-alerts@smartbuy.local}
+      GF_SMTP_FROM_NAME: ${GF_SMTP_FROM_NAME:-SmartBuy AI SRE Alerts}
+      GF_SMTP_SKIP_VERIFY: ${GF_SMTP_SKIP_VERIFY:-false}
+      GF_SMTP_STARTTLS_POLICY: ${GF_SMTP_STARTTLS_POLICY:-OpportunisticStartTLS}
+      ALERT_EMAIL_RECIPIENTS: ${ALERT_EMAIL_RECIPIENTS:-alerts@smartbuy.local}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
     entrypoint:
       - /bin/sh
       - -c

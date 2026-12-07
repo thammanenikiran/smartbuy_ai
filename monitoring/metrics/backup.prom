@@ -1,0 +1,12 @@
+# HELP smartbuy_backup_last_status Last database backup run outcome (1 = success, 0 = failure)
+# TYPE smartbuy_backup_last_status gauge
+smartbuy_backup_last_status 1
+# HELP smartbuy_backup_last_success_timestamp_seconds Unix epoch seconds of last successful backup
+# TYPE smartbuy_backup_last_success_timestamp_seconds gauge
+smartbuy_backup_last_success_timestamp_seconds 1796667365
+# HELP smartbuy_backup_failure_total Total database backup failures recorded
+# TYPE smartbuy_backup_failure_total counter
+smartbuy_backup_failure_total 2
+# HELP smartbuy_backup_duration_seconds Duration of last backup execution in seconds
+# TYPE smartbuy_backup_duration_seconds gauge
+smartbuy_backup_duration_seconds 1.24

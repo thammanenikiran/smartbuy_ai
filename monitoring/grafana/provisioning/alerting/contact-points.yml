@@ -1,0 +1,24 @@
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: smartbuy-critical-email
+    receivers:
+      - uid: sb-email-critical
+        type: email
+        disableResolveMessage: false
+        settings:
+          addresses: "${ALERT_EMAIL_RECIPIENTS}"
+          singleEmail: true
+          subject: "[CRITICAL][{{ .Status | toUpper }}] SmartBuy AI: {{ .CommonLabels.alertname }}"
+
+  - orgId: 1
+    name: smartbuy-warning-email
+    receivers:
+      - uid: sb-email-warning
+        type: email
+        disableResolveMessage: false
+        settings:
+          addresses: "${ALERT_EMAIL_RECIPIENTS}"
+          singleEmail: true
+          subject: "[WARNING][{{ .Status | toUpper }}] SmartBuy AI: {{ .CommonLabels.alertname }}"

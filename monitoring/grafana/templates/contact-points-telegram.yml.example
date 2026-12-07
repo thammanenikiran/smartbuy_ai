@@ -1,0 +1,21 @@
+# Optional Telegram Contact Point Template (copy/rename to contact-points-telegram.yml after setting TELEGRAM_BOT_TOKEN & TELEGRAM_CHAT_ID in .env)
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: smartbuy-telegram-critical
+    receivers:
+      - uid: sb-telegram-critical
+        type: telegram
+        disableResolveMessage: false
+        settings:
+          bottoken: "${TELEGRAM_BOT_TOKEN}"
+          chatid: "${TELEGRAM_CHAT_ID}"
+          parse_mode: Markdown
+          message: |
+            *SmartBuy AI SRE Alert* ({{ .Status | toUpper }})
+            *Alert:* {{ .CommonLabels.alertname }}
+            *Severity:* {{ .CommonLabels.severity }}
+            *Component:* {{ .CommonLabels.component }}
+            {{ range .Alerts }}- {{ .Annotations.summary }}
+            {{ end }}

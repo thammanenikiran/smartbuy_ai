@@ -24,3 +24,19 @@ scrape_configs:
       - targets: ["cadvisor:8080"]
         labels:
           service: docker-containers
+
+  - job_name: backup-metrics
+    metrics_path: /metrics
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["backup-metrics:8080"]
+        labels:
+          service: smartbuy-backup
+
+  - job_name: grafana
+    metrics_path: /metrics
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["grafana:3000"]
+        labels:
+          service: smartbuy-grafana
