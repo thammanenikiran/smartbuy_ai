@@ -1,0 +1,5 @@
+# Documented Trivy exceptions (non-applicable Spring Framework 7.x-only CVEs on Spring Boot 3.5 REST JSON API)
+# CVE-2026-47884: Affects XsltViewResolver (unused; application serves REST JSON APIs only) exp:2027-06-01
+CVE-2026-47884
+# CVE-2026-47890: Affects Server-Sent Events (SSE) view rendering (unused) exp:2027-06-01
+CVE-2026-47890

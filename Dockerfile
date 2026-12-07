@@ -7,11 +7,12 @@ COPY pom.xml .
 COPY src src
 RUN mvn -B clean package -DskipTests
 
-# Stage 2: Minimal Non-Root Java 21 JRE Runtime
+# Stage 2: Minimal Non-Root Java 21 JRE Runtime (with latest Alpine security patches)
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
-RUN addgroup -S smartbuy && adduser -S smartbuy -G smartbuy
+RUN apk update && apk upgrade --no-cache && \
+    addgroup -S smartbuy && adduser -S smartbuy -G smartbuy
 
 COPY --from=builder /workspace/target/smartbuy-backend-*.jar app.jar
 RUN chown smartbuy:smartbuy app.jar

@@ -1,0 +1,156 @@
+name: SmartBuy AI Docker Build, Smoke Test & GHCR Publish
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  build-and-verify-stack:
+    name: Build Docker Images & Verify Isolated Compose Stack
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Validate Compose & start isolated production-profile stack
+        run: |
+          cat > .env << 'EOF'
+          SPRING_PROFILES_ACTIVE=prod
+          FRONTEND_PORT=80
+          PORT=8080
+          DB_HOST=mysql
+          DB_PORT=3306
+          DB_NAME=smartbuy_db
+          DB_USERNAME=smartbuy_app
+          DB_PASSWORD=ci_smoke_app_pass
+          MYSQL_ROOT_PASSWORD=ci_smoke_root_pass
+          JWT_SECRET=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YQ==
+          JWT_ACCESS_EXPIRATION=3600000
+          JWT_REFRESH_EXPIRATION=604800000
+          ADMIN_BOOTSTRAP_EMAIL=ci-admin@smartbuy.ai
+          ADMIN_BOOTSTRAP_PASSWORD=CiSmokeAdmin123!
+          ADMIN_BOOTSTRAP_FULL_NAME=CI Smoke Admin
+          ADMIN_BOOTSTRAP_PHONE=9800000001
+          AUTH_AUTO_ACTIVATE_ON_REGISTER=false
+          OTP_ENABLED=false
+          DEV_ACTIVATE_PENDING_CUSTOMERS=false
+          FRONTEND_ALLOWED_ORIGINS=http://localhost,http://127.0.0.1
+          EOF
+          docker compose config --quiet
+          docker compose -f docker-compose.prod.yml config --quiet
+          docker compose up -d --build
+          docker compose ps
+
+      - name: Verify container health, Flyway migrations & Nginx proxy routes
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS http://localhost/healthz && curl -fsS http://localhost/api/v1/health && curl -fsS http://localhost/actuator/health; then
+              break
+            fi
+            sleep 3
+          done
+          curl -fsS http://localhost/healthz
+          curl -fsS http://localhost/ | grep -qi "SmartBuy AI"
+          curl -fsS http://localhost/api/v1/health | grep -q '"RUNNING"'
+          curl -fsS http://localhost/actuator/health | grep -q '"UP"'
+          # Verify security enforcement in prod profile
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost/actuator/metrics)" = "404"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost/swagger-ui.html)" = "404"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost/api/auth/dev/activate)" = "401"
+          # Verify Flyway V1-V3 executed cleanly on MySQL 8
+          docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u"$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT installed_rank, version, success FROM flyway_schema_history ORDER BY installed_rank;"'
+          # Verify prod registration does NOT bypass verification
+          REG_CODE=$(curl -s -o /tmp/reg.json -w '%{http_code}' -X POST http://localhost/api/auth/register \
+            -H 'Content-Type: application/json' -H 'Origin: http://localhost' \
+            -d '{"fullName":"CI Prod Check","email":"ci-prod@example.com","phoneNumber":"9876509999","password":"ProdCheckPass123!"}')
+          test "$REG_CODE" = "201"
+          grep -q '"active":false' /tmp/reg.json
+          LOGIN_CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost/api/auth/login \
+            -H 'Content-Type: application/json' -H 'Origin: http://localhost' \
+            -d '{"email":"ci-prod@example.com","password":"ProdCheckPass123!"}')
+          test "$LOGIN_CODE" = "403"
+
+      - name: Cleanup isolated smoke stack & temporary .env
+        if: always()
+        run: |
+          if [ "${{ job.status }}" != "success" ]; then
+            docker compose logs || true
+          fi
+          docker compose down -v || true
+          rm -f .env /tmp/reg.json
+
+  publish-ghcr:
+    name: Publish Private Docker Images to GHCR
+    needs: build-and-verify-stack
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata & tags for backend image
+        id: meta-backend
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository_owner }}/smartbuy-backend
+          tags: |
+            type=sha,prefix=sha-,format=short
+            type=raw,value=1.0.0-sha-{{sha}}
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+
+      - name: Extract metadata & tags for frontend image
+        id: meta-frontend
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ github.repository_owner }}/smartbuy-frontend
+          tags: |
+            type=sha,prefix=sha-,format=short
+            type=raw,value=1.0.0-sha-{{sha}}
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+
+      - name: Build and push private backend image to GHCR
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ${{ steps.meta-backend.outputs.tags }}
+          labels: ${{ steps.meta-backend.outputs.labels }}
+
+      - name: Build and push private frontend image to GHCR
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          push: true
+          tags: ${{ steps.meta-frontend.outputs.tags }}
+          labels: ${{ steps.meta-frontend.outputs.labels }}

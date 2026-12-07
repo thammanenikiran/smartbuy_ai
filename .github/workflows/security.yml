@@ -1,0 +1,153 @@
+name: SmartBuy AI Security Scanning
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secret-and-git-hygiene:
+    name: Secret Scan, Git Exclusion & Compose Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full Git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify sensitive files are excluded from Git
+        run: |
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo "ERROR: .env must not be tracked in Git!"
+            exit 1
+          fi
+          if find . -path './.git' -prune -o \( -name '*.pem' -o -name '*.key' -o -name '*.p12' -o -name '*.jks' -o -name '*.pfx' \) -print | grep -q .; then
+            echo "ERROR: Private key or keystore files detected!"
+            exit 1
+          fi
+          if git grep -En "BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|rzp_live_[A-Za-z0-9]+" -- ':!.github/workflows/security.yml'; then
+            echo "ERROR: Potential credential leak in tracked files!"
+            exit 1
+          fi
+
+      - name: Trivy Secret & Misconfiguration Scan
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: secret,misconfig
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+
+      - name: Validate Docker Compose configurations (Dev & Prod)
+        run: |
+          cat > .env << 'EOF'
+          SPRING_PROFILES_ACTIVE=prod
+          FRONTEND_PORT=80
+          PORT=8080
+          DB_HOST=mysql
+          DB_PORT=3306
+          DB_NAME=smartbuy_db
+          DB_USERNAME=smartbuy_app
+          DB_PASSWORD=ci_validate_app_pass
+          MYSQL_ROOT_PASSWORD=ci_validate_root_pass
+          JWT_SECRET=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YQ==
+          JWT_ACCESS_EXPIRATION=3600000
+          JWT_REFRESH_EXPIRATION=604800000
+          ADMIN_BOOTSTRAP_EMAIL=ci-admin@smartbuy.ai
+          ADMIN_BOOTSTRAP_PASSWORD=CiValidatePass123!
+          ADMIN_BOOTSTRAP_FULL_NAME=CI Admin
+          ADMIN_BOOTSTRAP_PHONE=9800000001
+          AUTH_AUTO_ACTIVATE_ON_REGISTER=false
+          OTP_ENABLED=false
+          DEV_ACTIVATE_PENDING_CUSTOMERS=false
+          FRONTEND_ALLOWED_ORIGINS=http://localhost
+          EOF
+          docker compose config --quiet
+          docker compose -f docker-compose.yml -f docker-compose.dev.yml config --quiet
+          docker compose -f docker-compose.prod.yml config --quiet
+          rm -f .env
+
+  dependency-vulnerability-scan:
+    name: Maven & npm Dependency CVE Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21 & resolve Maven dependencies
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Package backend (for complete dependency & JAR SBOM scan)
+        run: mvn -B package -DskipTests
+
+      - name: Set up Node.js 20 & audit E2E dependencies
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: e2e-tests/package-lock.json
+
+      - name: Run npm audit in e2e-tests
+        working-directory: e2e-tests
+        run: npm audit --omit=dev
+
+      - name: Trivy Dependency Vulnerability Scan (CRITICAL & HIGH)
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          trivyignores: .trivyignore
+          exit-code: '1'
+
+  container-image-scan:
+    name: Docker Image Vulnerability Scan (Backend & Frontend)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build backend & frontend images locally for scanning
+        run: |
+          docker build -t smartbuy-backend:sec-scan .
+          docker build -t smartbuy-frontend:sec-scan ./frontend
+
+      - name: Scan backend Docker image with Trivy
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: smartbuy-backend:sec-scan
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          trivyignores: .trivyignore
+          exit-code: '1'
+
+      - name: Scan frontend Nginx Docker image with Trivy
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          image-ref: smartbuy-frontend:sec-scan
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '1'

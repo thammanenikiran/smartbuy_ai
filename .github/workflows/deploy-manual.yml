@@ -1,0 +1,116 @@
+name: SmartBuy AI Manual Deployment Template
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_environment:
+        description: Target GitHub Environment (staging or production)
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+        default: staging
+      image_tag:
+        description: Immutable GHCR image tag to deploy (e.g. sha-a444360 or 1.0.0-sha-a444360)
+        required: true
+        type: string
+      confirm_deploy:
+        description: Confirm deployment to target environment (requires OTP/HTTPS readiness for production)
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  deploy:
+    name: Manual Deploy (${{ inputs.target_environment }})
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target_environment }}
+    if: inputs.confirm_deploy == true
+    steps:
+      - name: Checkout deployment configuration
+        uses: actions/checkout@v4
+
+      - name: Validate release tag and required environment secrets
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_APP_DIR: ${{ secrets.DEPLOY_APP_DIR }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_ROOT_PASSWORD: ${{ secrets.MYSQL_ROOT_PASSWORD }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          if [ -z "${{ inputs.image_tag }}" ] || [ "${{ inputs.image_tag }}" = "latest" ] && [ "${{ inputs.target_environment }}" = "production" ]; then
+            echo "ERROR: Production deployments require an immutable image tag (e.g. sha-<commit>), not 'latest'."
+            exit 1
+          fi
+          for var in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_APP_DIR DB_PASSWORD MYSQL_ROOT_PASSWORD JWT_SECRET; do
+            if [ -z "${!var}" ]; then
+              echo "ERROR: Missing required secret '$var' in GitHub Environment '${{ inputs.target_environment }}'."
+              echo "Configure environment secrets before running manual deployment. See docs/CICD_SETUP.md."
+              exit 1
+            fi
+          done
+
+      - name: Deploy versioned GHCR images over SSH (preserving mysql_data volume)
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+          DEPLOY_APP_DIR: ${{ secrets.DEPLOY_APP_DIR }}
+          GHCR_READ_TOKEN: ${{ secrets.GHCR_READ_TOKEN || secrets.GITHUB_TOKEN }}
+          IMAGE_REGISTRY: ghcr.io/${{ github.repository_owner }}
+          IMAGE_TAG: ${{ inputs.image_tag }}
+          DB_NAME: ${{ vars.DB_NAME || 'smartbuy_db' }}
+          DB_USERNAME: ${{ vars.DB_USERNAME || 'smartbuy_app' }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_ROOT_PASSWORD: ${{ secrets.MYSQL_ROOT_PASSWORD }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          FRONTEND_ALLOWED_ORIGINS: ${{ vars.FRONTEND_ALLOWED_ORIGINS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$DEPLOY_PORT" -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+
+          scp -P "$DEPLOY_PORT" -i ~/.ssh/deploy_key docker-compose.prod.yml "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_APP_DIR/docker-compose.prod.yml"
+
+          ssh -p "$DEPLOY_PORT" -i ~/.ssh/deploy_key "$DEPLOY_USER@$DEPLOY_HOST" bash -s << REMOTE
+            set -euo pipefail
+            cd "$DEPLOY_APP_DIR"
+            trap 'rm -f .env.prod' EXIT
+            echo "$GHCR_READ_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+            umask 077
+            cat > .env.prod << ENVEOF
+          IMAGE_REGISTRY=$IMAGE_REGISTRY
+          IMAGE_TAG=$IMAGE_TAG
+          DB_NAME=$DB_NAME
+          DB_USERNAME=$DB_USERNAME
+          DB_PASSWORD=$DB_PASSWORD
+          MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD
+          JWT_SECRET=$JWT_SECRET
+          FRONTEND_ALLOWED_ORIGINS=$FRONTEND_ALLOWED_ORIGINS
+          ENVEOF
+
+            docker compose --env-file .env.prod -f docker-compose.prod.yml pull backend frontend
+            docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --remove-orphans
+            rm -f .env.prod
+
+            for i in \$(seq 1 20); do
+              if curl -fsS http://127.0.0.1/api/v1/health && curl -fsS http://127.0.0.1/actuator/health; then
+                echo "Deployment verified healthy at tag $IMAGE_TAG"
+                exit 0
+              fi
+              sleep 3
+            done
+            echo "Deployment healthcheck failed! Follow docs/ROLLBACK_GUIDE.md immediately."
+            exit 1
+          REMOTE
+          rm -f ~/.ssh/deploy_key

@@ -1,0 +1,107 @@
+# SmartBuy AI Production Docker Compose Configuration
+# Uses pre-built immutable GHCR images (IMAGE_REGISTRY / IMAGE_TAG) instead of local source builds.
+# Preserves MySQL persistent volume across image upgrades and rollbacks.
+services:
+  mysql:
+    image: mysql:8.0.46
+    container_name: smartbuy-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-smartbuy_db}
+      MYSQL_USER: ${DB_USERNAME:?DB_USERNAME environment variable is required}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD environment variable is required}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD environment variable is required}
+    expose:
+      - "3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - smartbuy-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
+
+  backend:
+    image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY e.g. ghcr.io/org}/smartbuy-backend:${IMAGE_TAG:?Set immutable IMAGE_TAG}
+    container_name: smartbuy-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PORT: ${PORT:-8080}
+      SPRING_PROFILES_ACTIVE: prod
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-smartbuy_db}
+      DB_USERNAME: ${DB_USERNAME:?DB_USERNAME environment variable is required}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD environment variable is required}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET environment variable is required}
+      JWT_ACCESS_EXPIRATION: ${JWT_ACCESS_EXPIRATION:-3600000}
+      JWT_REFRESH_EXPIRATION: ${JWT_REFRESH_EXPIRATION:-604800000}
+      ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-}
+      ADMIN_BOOTSTRAP_FULL_NAME: ${ADMIN_BOOTSTRAP_FULL_NAME:-SmartBuy Administrator}
+      ADMIN_BOOTSTRAP_PHONE: ${ADMIN_BOOTSTRAP_PHONE:-}
+      AUTH_AUTO_ACTIVATE_ON_REGISTER: "false"
+      OTP_ENABLED: "false"
+      DEV_ACTIVATE_PENDING_CUSTOMERS: "false"
+      FRONTEND_ALLOWED_ORIGINS: ${FRONTEND_ALLOWED_ORIGINS:?FRONTEND_ALLOWED_ORIGINS must be set to production HTTPS origin}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+    expose:
+      - "8080"
+    networks:
+      - smartbuy-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 45s
+
+  frontend:
+    image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY e.g. ghcr.io/org}/smartbuy-frontend:${IMAGE_TAG:?Set immutable IMAGE_TAG}
+    container_name: smartbuy-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-80}:8080"
+    networks:
+      - smartbuy-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  smartbuy-net:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    name: ${MYSQL_VOLUME_NAME:-smartbuy_backend_mysql_data}
+    driver: local
