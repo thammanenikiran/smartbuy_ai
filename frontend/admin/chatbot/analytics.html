@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot Analytics & Retrieval Quality | SmartBuy AI Operations</title>
+  
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/chatbot/chatbot-admin.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="admin-layout-wrapper">
+    
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="../dashboard.html" class="brand-logo" style="color: #fff; font-size: 1.15rem;">
+          <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <span>SmartBuy <span class="text-royal-blue">Admin</span></span>
+        </a>
+      </div>
+
+      <nav class="admin-sidebar-nav">
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Overview</div>
+          <a href="../dashboard.html" class="admin-nav-item"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+        </div>
+
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Chatbot & RAG</div>
+          <a href="overview.html" class="admin-nav-item"><i class="bi bi-robot"></i><span>Chatbot Overview</span></a>
+          <a href="conversations.html" class="admin-nav-item"><i class="bi bi-chat-dots"></i><span>Conversations</span></a>
+          <a href="knowledge-base.html" class="admin-nav-item"><i class="bi bi-journal-bookmark"></i><span>Knowledge Base</span></a>
+          <a href="support-inbox.html" class="admin-nav-item"><i class="bi bi-inbox"></i><span>Support Inbox</span></a>
+          <a href="analytics.html" class="admin-nav-item active"><i class="bi bi-graph-up"></i><span>Chatbot Analytics</span></a>
+          <a href="settings.html" class="admin-nav-item"><i class="bi bi-sliders"></i><span>Chatbot Settings</span></a>
+        </div>
+
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Operations</div>
+          <a href="../orders.html" class="admin-nav-item"><i class="bi bi-receipt"></i><span>Orders</span></a>
+          <a href="../customers.html" class="admin-nav-item"><i class="bi bi-people"></i><span>Customers</span></a>
+          <a href="../complaints.html" class="admin-nav-item"><i class="bi bi-headset"></i><span>Complaints</span></a>
+          <a href="../returns.html" class="admin-nav-item"><i class="bi bi-arrow-return-left"></i><span>Returns</span></a>
+        </div>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="../../index.html" style="color: #94A3B8; display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem;">
+          <i class="bi bi-arrow-left"></i>
+          <span>Storefront</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <div class="admin-main-viewport">
+      
+      <!-- Topbar -->
+      <header class="admin-topbar">
+        <div class="admin-topbar-title">
+          <i class="bi bi-graph-up text-royal-blue me-2"></i>
+          <span>Chatbot Telemetry & Retrieval Quality Analytics</span>
+        </div>
+        <div class="admin-topbar-actions">
+          <button type="button" class="btn btn-outline-primary btn-sm" id="btn-refresh-analytics">
+            <i class="bi bi-arrow-repeat"></i> Refresh Telemetry
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <main class="admin-content-area" style="padding: 2rem;">
+        
+        <!-- KPI Metrics -->
+        <div class="cb-kpi-grid">
+          <div class="cb-kpi-card">
+            <div class="cb-kpi-header">
+              <span>Total Inquiries Processed</span>
+              <div class="cb-kpi-icon blue"><i class="bi bi-chat-left-text"></i></div>
+            </div>
+            <div class="cb-kpi-value" id="stat-total-queries">0</div>
+            <div class="cb-kpi-meta"><i class="bi bi-info-circle"></i> User queries logged</div>
+          </div>
+
+          <div class="cb-kpi-card">
+            <div class="cb-kpi-header">
+              <span>Grounded Citation Score</span>
+              <div class="cb-kpi-icon green"><i class="bi bi-shield-check"></i></div>
+            </div>
+            <div class="cb-kpi-value" id="stat-citation-score">--</div>
+            <div class="cb-kpi-meta">Verified knowledge grounding</div>
+          </div>
+
+          <div class="cb-kpi-card">
+            <div class="cb-kpi-header">
+              <span>Median Query Latency</span>
+              <div class="cb-kpi-icon purple"><i class="bi bi-stopwatch"></i></div>
+            </div>
+            <div class="cb-kpi-value" id="stat-latency">--</div>
+            <div class="cb-kpi-meta">Vector search + LLM inference</div>
+          </div>
+
+          <div class="cb-kpi-card">
+            <div class="cb-kpi-header">
+              <span>Escalation Handover Rate</span>
+              <div class="cb-kpi-icon amber"><i class="bi bi-person-up"></i></div>
+            </div>
+            <div class="cb-kpi-value" id="stat-escalation-rate">0%</div>
+            <div class="cb-kpi-meta">Transfers to human queue</div>
+          </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+          
+          <!-- Chart 1: Intent Distribution -->
+          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem;">
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem;">Customer Intent Breakdown</h3>
+            <div style="height: 280px; position: relative;">
+              <canvas id="chart-intent-breakdown"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Volume Trend -->
+          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem;">
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem;">Daily Interaction Volume</h3>
+            <div style="height: 280px; position: relative;">
+              <canvas id="chart-volume-trend"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Unresolved Query Log Table -->
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+            <div>
+              <h3 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">Unresolved & Low-Confidence Queries</h3>
+              <div style="font-size: 0.8125rem; color: #64748b; margin-top: 2px;">
+                Customer questions where RAG similarity score fell below threshold
+              </div>
+            </div>
+            <a href="knowledge-base.html" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-plus-circle"></i> Add Knowledge Document
+            </a>
+          </div>
+
+          <div id="unresolved-log-container">
+            <div class="cb-empty-state">
+              <div class="cb-empty-icon"><i class="bi bi-shield-check text-success"></i></div>
+              <div class="cb-empty-title">No unresolved queries logged</div>
+              <div class="cb-empty-desc">
+                When queries cannot be answered by the knowledge base with sufficient confidence, they will appear here for knowledge authoring.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../js/services/api-service.js"></script>
+  <script src="../../js/chatbot/chatbot-history.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const statTotalQueries = document.getElementById('stat-total-queries');
+      const statEscalationRate = document.getElementById('stat-escalation-rate');
+      const btnRefresh = document.getElementById('btn-refresh-analytics');
+
+      let intentChart = null;
+      let volumeChart = null;
+
+      function renderAnalytics() {
+        const sessions = ChatbotHistory.getAllSessions();
+        let totalMsgs = 0;
+        let orderCount = 0;
+        let returnCount = 0;
+        let paymentCount = 0;
+        let productCount = 0;
+        let generalCount = 0;
+
+        sessions.forEach(s => {
+          (s.messages || []).forEach(m => {
+            if (m.sender === 'user') {
+              totalMsgs++;
+              const t = (m.text || '').toLowerCase();
+              if (t.includes('order') || t.includes('track')) orderCount++;
+              else if (t.includes('return') || t.includes('refund') || t.includes('cancel')) returnCount++;
+              else if (t.includes('payment') || t.includes('card') || t.includes('charge')) paymentCount++;
+              else if (t.includes('product') || t.includes('recommend') || t.includes('buy')) productCount++;
+              else generalCount++;
+            }
+          });
+        });
+
+        statTotalQueries.textContent = totalMsgs;
+        const escalated = sessions.filter(s => s.status === 'escalated').length;
+        statEscalationRate.textContent = sessions.length > 0 ? Math.round((escalated / sessions.length) * 100) + '%' : '0%';
+
+        // Chart 1: Intent Breakdown
+        const ctxIntent = document.getElementById('chart-intent-breakdown').getContext('2d');
+        if (intentChart) intentChart.destroy();
+
+        const hasData = totalMsgs > 0;
+        const intentData = hasData ? [orderCount, returnCount, paymentCount, productCount, generalCount] : [1, 1, 1, 1, 1];
+
+        intentChart = new Chart(ctxIntent, {
+          type: 'doughnut',
+          data: {
+            labels: ['Order Status & Tracking', 'Returns & Refunds', 'Payments & Billing', 'Product Discovery', 'General Customer Support'],
+            datasets: [{
+              data: intentData,
+              backgroundColor: ['#2563EB', '#10B981', '#F59E0B', '#8B5CF6', '#64748B'],
+              borderWidth: 2,
+              borderColor: '#ffffff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { boxWidth: 12, font: { size: 11, family: 'Plus Jakarta Sans' } }
+              }
+            }
+          }
+        });
+
+        // Chart 2: Volume Trend
+        const ctxVolume = document.getElementById('chart-volume-trend').getContext('2d');
+        if (volumeChart) volumeChart.destroy();
+
+        volumeChart = new Chart(ctxVolume, {
+          type: 'bar',
+          data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+              label: 'Customer Queries',
+              data: [0, 0, 0, 0, 0, 0, totalMsgs],
+              backgroundColor: '#2563EB',
+              borderRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+              x: { grid: { display: false } }
+            },
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      }
+
+      btnRefresh.addEventListener('click', () => renderAnalytics());
+      renderAnalytics();
+    });
+  </script>
+</body>
+</html>

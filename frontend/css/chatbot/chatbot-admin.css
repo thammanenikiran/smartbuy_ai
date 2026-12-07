@@ -1,0 +1,481 @@
+/**
+ * SmartBuy AI - Admin Chatbot & RAG Management Stylesheet
+ * Enterprise flat 2D design system matching admin dashboard
+ */
+
+/* ==========================================================================
+   Admin Chatbot KPI Cards & Grid
+   ========================================================================== */
+.cb-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.cb-kpi-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: border-color 0.15s ease;
+}
+
+.cb-kpi-card:hover {
+  border-color: #cbd5e1;
+}
+
+.cb-kpi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #64748b;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cb-kpi-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.cb-kpi-icon.blue { background: #eff6ff; color: #2563eb; }
+.cb-kpi-icon.green { background: #f0fdf4; color: #16a34a; }
+.cb-kpi-icon.amber { background: #fffbeb; color: #d97706; }
+.cb-kpi-icon.purple { background: #faf5ff; color: #9333ea; }
+.cb-kpi-icon.rose { background: #fff1f2; color: #e11d48; }
+
+.cb-kpi-value {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.cb-kpi-meta {
+  font-size: 0.8125rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* ==========================================================================
+   Service Status Banner & Connectivity Card
+   ========================================================================== */
+.cb-status-banner {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.cb-status-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cb-status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.cb-status-indicator.online { background: #16a34a; }
+.cb-status-indicator.offline { background: #94a3b8; }
+.cb-status-indicator.syncing { background: #f59e0b; }
+
+.cb-status-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.cb-status-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   Conversations Split Inspector (Two-Pane)
+   ========================================================================== */
+.cb-conversations-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 1.5rem;
+  min-height: 640px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cb-conv-list-pane {
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+}
+
+.cb-conv-list-header {
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.cb-conv-list-items {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 700px;
+}
+
+.cb-conv-item {
+  padding: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  background: #ffffff;
+  transition: background-color 0.15s ease;
+}
+
+.cb-conv-item:hover {
+  background: #f8fafc;
+}
+
+.cb-conv-item.active {
+  background: #eff6ff;
+  border-left: 3px solid #2563eb;
+}
+
+.cb-conv-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.375rem;
+}
+
+.cb-conv-customer {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.cb-conv-time {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.cb-conv-snippet {
+  font-size: 0.8125rem;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0.5rem;
+}
+
+.cb-conv-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.cb-badge.active { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+.cb-badge.escalated { background: #fff1f2; color: #e11d48; border: 1px solid #fecdd3; }
+.cb-badge.resolved { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+.cb-badge.closed { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
+/* Right Pane: Transcript Detail */
+.cb-conv-detail-pane {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.cb-conv-detail-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+}
+
+.cb-conv-transcript-area {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  max-height: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #f8fafc;
+}
+
+/* ==========================================================================
+   Knowledge Base (RAG) Management
+   ========================================================================== */
+.cb-kb-upload-zone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 2.5rem;
+  text-align: center;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 2rem;
+}
+
+.cb-kb-upload-zone:hover {
+  border-color: #2563eb;
+  background: #f8fafc;
+}
+
+.cb-kb-icon-upload {
+  font-size: 2.5rem;
+  color: #2563eb;
+  margin-bottom: 0.75rem;
+}
+
+.cb-kb-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.cb-kb-table th {
+  background: #f8fafc;
+  padding: 0.875rem 1rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cb-kb-table td {
+  padding: 1rem;
+  font-size: 0.875rem;
+  color: #1e293b;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.cb-kb-table tr:last-child td {
+  border-bottom: none;
+}
+
+.cb-kb-table tr:hover td {
+  background: #fbfcfe;
+}
+
+/* ==========================================================================
+   Support Inbox (Escalation Queue)
+   ========================================================================== */
+.cb-inbox-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr 280px;
+  gap: 1.25rem;
+  min-height: 680px;
+}
+
+@media (max-width: 1200px) {
+  .cb-inbox-layout {
+    grid-template-columns: 320px 1fr;
+  }
+  .cb-inbox-meta-sidebar {
+    display: none;
+  }
+}
+
+.cb-inbox-list-pane {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cb-inbox-chat-pane {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cb-inbox-meta-sidebar {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cb-agent-reply-box {
+  padding: 1rem;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.cb-agent-textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+  outline: none;
+}
+
+.cb-agent-textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ==========================================================================
+   Settings Forms & Configuration Cards
+   ========================================================================== */
+.cb-settings-section {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.cb-settings-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.cb-settings-desc {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+
+.cb-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.cb-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.cb-form-group label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.cb-form-input,
+.cb-form-select,
+.cb-form-textarea {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.cb-form-input:focus,
+.cb-form-select:focus,
+.cb-form-textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.cb-form-hint {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+/* ==========================================================================
+   Empty State & Honest Disconnected State
+   ========================================================================== */
+.cb-empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.cb-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+}
+
+.cb-empty-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.cb-empty-desc {
+  font-size: 0.875rem;
+  color: #64748b;
+  max-width: 420px;
+  line-height: 1.5;
+}

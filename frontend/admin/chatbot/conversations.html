@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Conversations | SmartBuy AI Operations</title>
+  
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/chatbot/chatbot-admin.css">
+  <link rel="stylesheet" href="../../css/chatbot/chatbot-messages.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+
+  <div class="admin-layout-wrapper">
+    
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="../dashboard.html" class="brand-logo" style="color: #fff; font-size: 1.15rem;">
+          <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <span>SmartBuy <span class="text-royal-blue">Admin</span></span>
+        </a>
+      </div>
+
+      <nav class="admin-sidebar-nav">
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Overview</div>
+          <a href="../dashboard.html" class="admin-nav-item"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+        </div>
+
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Chatbot & RAG</div>
+          <a href="overview.html" class="admin-nav-item"><i class="bi bi-robot"></i><span>Chatbot Overview</span></a>
+          <a href="conversations.html" class="admin-nav-item active"><i class="bi bi-chat-dots"></i><span>Conversations</span></a>
+          <a href="knowledge-base.html" class="admin-nav-item"><i class="bi bi-journal-bookmark"></i><span>Knowledge Base</span></a>
+          <a href="support-inbox.html" class="admin-nav-item"><i class="bi bi-inbox"></i><span>Support Inbox</span></a>
+          <a href="analytics.html" class="admin-nav-item"><i class="bi bi-graph-up"></i><span>Chatbot Analytics</span></a>
+          <a href="settings.html" class="admin-nav-item"><i class="bi bi-sliders"></i><span>Chatbot Settings</span></a>
+        </div>
+
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Operations</div>
+          <a href="../orders.html" class="admin-nav-item"><i class="bi bi-receipt"></i><span>Orders</span></a>
+          <a href="../customers.html" class="admin-nav-item"><i class="bi bi-people"></i><span>Customers</span></a>
+          <a href="../complaints.html" class="admin-nav-item"><i class="bi bi-headset"></i><span>Complaints</span></a>
+          <a href="../returns.html" class="admin-nav-item"><i class="bi bi-arrow-return-left"></i><span>Returns</span></a>
+        </div>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="../../index.html" style="color: #94A3B8; display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem;">
+          <i class="bi bi-arrow-left"></i>
+          <span>Storefront</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <div class="admin-main-viewport">
+      
+      <!-- Topbar -->
+      <header class="admin-topbar">
+        <div class="admin-topbar-title">
+          <i class="bi bi-chat-dots text-royal-blue me-2"></i>
+          <span>Conversation Inspector & Audit Log</span>
+        </div>
+        <div class="admin-topbar-actions" style="display: flex; align-items: center; gap: 1rem;">
+          <button type="button" class="btn btn-outline-danger btn-sm" id="btn-clear-all-convs">
+            <i class="bi bi-trash"></i> Clear All History
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <main class="admin-content-area" style="padding: 2rem;">
+        
+        <!-- Filter Toolbar -->
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 240px;">
+            <input type="text" id="admin-conv-search" class="cb-form-input" placeholder="Search customer messages or session titles..." style="width: 100%;">
+          </div>
+          <div style="width: 180px;">
+            <select id="admin-conv-status-filter" class="cb-form-select" style="width: 100%;">
+              <option value="all">All Statuses</option>
+              <option value="active">Active</option>
+              <option value="escalated">Escalated</option>
+              <option value="resolved">Resolved</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Two-Pane Split Layout -->
+        <div class="cb-conversations-layout">
+          
+          <!-- Left Pane: Conversation List -->
+          <div class="cb-conv-list-pane">
+            <div class="cb-conv-list-header">
+              <strong style="font-size: 0.875rem; color: #1e293b;">Sessions (<span id="conv-count-badge">0</span>)</strong>
+            </div>
+            <div class="cb-conv-list-items" id="conv-list-items">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Right Pane: Transcript Detail -->
+          <div class="cb-conv-detail-pane">
+            <div class="cb-conv-detail-header" id="conv-detail-header" style="display: none;">
+              <div>
+                <h3 id="active-conv-title" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">Session Title</h3>
+                <div id="active-conv-meta" style="font-size: 0.75rem; color: #64748b; margin-top: 2px;">ID: ... &bull; Started: ...</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <select id="active-conv-status-select" class="cb-form-select" style="padding: 0.35rem 0.6rem; font-size: 0.75rem;">
+                  <option value="active">Active</option>
+                  <option value="escalated">Escalated</option>
+                  <option value="resolved">Resolved</option>
+                  <option value="closed">Closed</option>
+                </select>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-export-transcript" title="Export transcript as text">
+                  <i class="bi bi-download"></i> Export
+                </button>
+              </div>
+            </div>
+
+            <div class="cb-conv-transcript-area" id="conv-transcript-area">
+              <div class="cb-empty-state">
+                <div class="cb-empty-icon"><i class="bi bi-chat-square-text"></i></div>
+                <div class="cb-empty-title">Select a conversation</div>
+                <div class="cb-empty-desc">Choose a session on the left to inspect the message transcript, user queries, RAG citations, and feedback.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../js/services/api-service.js"></script>
+  <script src="../../js/services/chatbot-api.js"></script>
+  <script src="../../js/chatbot/chatbot-config.js"></script>
+  <script src="../../js/chatbot/chatbot-validation.js"></script>
+  <script src="../../js/chatbot/chatbot-history.js"></script>
+  <script src="../../js/chatbot/chatbot-feedback.js"></script>
+  <script src="../../js/chatbot/chatbot-ui.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const listEl = document.getElementById('conv-list-items');
+      const countBadge = document.getElementById('conv-count-badge');
+      const detailHeader = document.getElementById('conv-detail-header');
+      const transcriptArea = document.getElementById('conv-transcript-area');
+      const searchInput = document.getElementById('admin-conv-search');
+      const statusFilter = document.getElementById('admin-conv-status-filter');
+      const titleEl = document.getElementById('active-conv-title');
+      const metaEl = document.getElementById('active-conv-meta');
+      const statusSelect = document.getElementById('active-conv-status-select');
+      const btnExport = document.getElementById('btn-export-transcript');
+      const btnClearAll = document.getElementById('btn-clear-all-convs');
+
+      let selectedConvId = null;
+
+      function renderList() {
+        const query = searchInput.value.trim().toLowerCase();
+        const status = statusFilter.value;
+
+        let sessions = ChatbotHistory.getAllSessions();
+
+        if (status !== 'all') {
+          sessions = sessions.filter(s => s.status === status);
+        }
+
+        if (query) {
+          sessions = sessions.filter(s => {
+            if (s.title && s.title.toLowerCase().includes(query)) return true;
+            if (s.messages && s.messages.some(m => m.text && m.text.toLowerCase().includes(query))) return true;
+            return false;
+          });
+        }
+
+        countBadge.textContent = sessions.length;
+        listEl.innerHTML = '';
+
+        if (sessions.length === 0) {
+          listEl.innerHTML = `
+            <div class="cb-empty-state" style="padding: 2rem 1rem;">
+              <div class="cb-empty-icon" style="width: 42px; height: 42px; font-size: 1.25rem;"><i class="bi bi-inbox"></i></div>
+              <div class="cb-empty-title" style="font-size: 0.875rem;">No conversations</div>
+              <div class="cb-empty-desc" style="font-size: 0.75rem;">No sessions match the selected filters.</div>
+            </div>
+          `;
+          return;
+        }
+
+        sessions.forEach(sess => {
+          const item = document.createElement('div');
+          item.className = `cb-conv-item ${sess.id === selectedConvId ? 'active' : ''}`;
+          item.innerHTML = `
+            <div class="cb-conv-item-top">
+              <span class="cb-conv-customer">${ChatbotValidation.sanitizeHtml(sess.title)}</span>
+              <span class="cb-conv-time">${new Date(sess.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+            </div>
+            <div class="cb-conv-snippet">${sess.messages && sess.messages.length > 0 ? ChatbotValidation.sanitizeHtml(sess.messages[sess.messages.length - 1].text) : 'Empty session'}</div>
+            <div class="cb-conv-tags">
+              <span class="cb-badge ${sess.status || 'active'}">${sess.status || 'active'}</span>
+              <span class="text-muted" style="font-size: 0.6875rem;">${sess.messages ? sess.messages.length : 0} messages</span>
+            </div>
+          `;
+
+          item.addEventListener('click', () => {
+            selectedConvId = sess.id;
+            renderList();
+            renderTranscript(sess);
+          });
+
+          listEl.appendChild(item);
+        });
+      }
+
+      function renderTranscript(sess) {
+        if (!sess) return;
+        detailHeader.style.display = 'flex';
+        titleEl.textContent = sess.title;
+        metaEl.textContent = `Session ID: ${sess.id} • Created: ${new Date(sess.createdAt).toLocaleString()} • Updated: ${new Date(sess.updatedAt).toLocaleString()}`;
+        statusSelect.value = sess.status || 'active';
+
+        transcriptArea.innerHTML = '';
+
+        if (!sess.messages || sess.messages.length === 0) {
+          transcriptArea.innerHTML = `
+            <div class="cb-empty-state">
+              <div class="cb-empty-icon"><i class="bi bi-chat"></i></div>
+              <div class="cb-empty-title">Empty Conversation</div>
+              <div class="cb-empty-desc">This session has no recorded messages yet.</div>
+            </div>
+          `;
+          return;
+        }
+
+        sess.messages.forEach(msg => {
+          const row = ChatbotUI.createMessageElement(msg, sess.id);
+          transcriptArea.appendChild(row);
+        });
+
+        transcriptArea.scrollTop = transcriptArea.scrollHeight;
+      }
+
+      // Status change
+      statusSelect.addEventListener('change', () => {
+        if (!selectedConvId) return;
+        const sessions = ChatbotHistory.getAllSessions();
+        const s = sessions.find(x => x.id === selectedConvId);
+        if (s) {
+          s.status = statusSelect.value;
+          localStorage.setItem('smartbuy_chatbot_sessions', JSON.stringify(sessions));
+          renderList();
+        }
+      });
+
+      // Export transcript
+      btnExport.addEventListener('click', () => {
+        if (!selectedConvId) return;
+        const sessions = ChatbotHistory.getAllSessions();
+        const s = sessions.find(x => x.id === selectedConvId);
+        if (!s) return;
+
+        let output = `SMARTBUY AI ASSISTANT - TRANSCRIPT AUDIT\n`;
+        output += `Session ID: ${s.id}\nTitle: ${s.title}\nStatus: ${s.status}\nDate: ${s.createdAt}\n`;
+        output += `--------------------------------------------------\n\n`;
+
+        (s.messages || []).forEach(m => {
+          output += `[${m.timestamp}] ${m.sender.toUpperCase()}:\n${m.text}\n\n`;
+        });
+
+        const blob = new Blob([output], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `transcript-${s.id}.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Clear all
+      btnClearAll.addEventListener('click', () => {
+        if (confirm('Are you sure you want to permanently clear all conversation history?')) {
+          ChatbotHistory.clearAll();
+          selectedConvId = null;
+          detailHeader.style.display = 'none';
+          transcriptArea.innerHTML = `
+            <div class="cb-empty-state">
+              <div class="cb-empty-icon"><i class="bi bi-chat-square-text"></i></div>
+              <div class="cb-empty-title">All history cleared</div>
+              <div class="cb-empty-desc">Conversation store has been wiped.</div>
+            </div>
+          `;
+          renderList();
+        }
+      });
+
+      searchInput.addEventListener('input', () => renderList());
+      statusFilter.addEventListener('change', () => renderList());
+
+      // Auto-select session from URL query param if present
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlId = urlParams.get('id');
+      const allSess = ChatbotHistory.getAllSessions();
+      if (urlId && allSess.some(s => s.id === urlId)) {
+        selectedConvId = urlId;
+      } else if (allSess.length > 0) {
+        selectedConvId = allSess[0].id;
+      }
+
+      renderList();
+      if (selectedConvId) {
+        const found = allSess.find(s => s.id === selectedConvId);
+        if (found) renderTranscript(found);
+      }
+    });
+  </script>
+</body>
+</html>

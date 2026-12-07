@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Support & Resolution | SmartBuy AI</title>
+  <meta name="description" content="Access SmartBuy AI customer support, file complaints, initiate returns and refund requests, or read policy terms.">
+  
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Chatbot Widget Stylesheets -->
+  <link rel="stylesheet" href="css/chatbot/chatbot-widget.css">
+  <link rel="stylesheet" href="css/chatbot/chatbot-window.css">
+  <link rel="stylesheet" href="css/chatbot/chatbot-messages.css">
+  <link rel="stylesheet" href="css/chatbot/chatbot-responsive.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="smart-navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo" title="SmartBuy AI Home">
+        <img src="assets/images/logo.svg" alt="SmartBuy AI" class="brand-logo-img">
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="recommendations.html" class="nav-link">
+          <i class="bi bi-stars text-royal-blue"></i> AI Recommendations
+        </a>
+        <a href="compare.html" class="nav-link">Compare</a>
+        <a href="wishlist.html" class="nav-link">Wishlist</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Live Search Bar -->
+        <div class="nav-search-wrapper">
+          <div class="nav-search-bar">
+            <i class="bi bi-search search-icon"></i>
+            <input type="text" class="nav-search-input" placeholder="Search catalog..." autocomplete="off">
+          </div>
+          <div class="search-results-dropdown"></div>
+        </div>
+
+        <div class="notification-wrapper">
+          <button class="nav-action-btn" id="btn-notifications-trigger" title="Notifications" aria-label="Notifications">
+            <i class="bi bi-bell"></i>
+            <span class="action-count-pill notification-count-pill" style="display: none;">0</span>
+          </button>
+          <div class="notification-dropdown" id="notification-dropdown">
+            <div class="notification-dropdown-header">
+              <div class="notification-dropdown-title">
+                <i class="bi bi-bell-fill text-royal-blue"></i>
+                <span>Notifications</span>
+              </div>
+            </div>
+            <div class="notification-list"></div>
+          </div>
+        </div>
+
+        <button class="nav-action-btn btn-cart-trigger" title="Shopping Cart" aria-label="Shopping Cart">
+          <i class="bi bi-bag"></i>
+          <span class="action-count-pill cart-count-pill" style="display: none;">0</span>
+        </button>
+
+        <div id="nav-auth-container">
+          <a href="login.html" class="btn-primary" style="text-decoration: none; padding: 0.5rem 1rem; font-size: 0.88rem; white-space: nowrap;">
+            <i class="bi bi-person"></i>
+            <span>Sign In</span>
+          </a>
+        </div>
+
+        <button class="mobile-toggle-btn" aria-label="Toggle navigation">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Support Banner -->
+  <section style="background: #111827; color: #FFFFFF; padding: 4rem 0 3rem; text-align: center;">
+    <div class="container" style="max-width: 760px;">
+      <span class="section-pill" style="background: rgba(37, 99, 235, 0.2); color: #60A5FA; border-color: rgba(96, 165, 250, 0.3); margin-bottom: 0.75rem;">
+        <i class="bi bi-headset"></i> Customer Service & Resolution Desk
+      </span>
+      <h1 style="font-family: 'Outfit'; font-size: 2.4rem; font-weight: 800; margin-bottom: 0.75rem;">
+        How Can We Help You Today?
+      </h1>
+      <p style="color: #94A3B8; font-size: 1rem; line-height: 1.6;">
+        Submit complaints, request returns or refunds, inspect delivery tracking, or get in touch with our operations desk.
+      </p>
+    </div>
+  </section>
+
+  <!-- Navigation Anchor Tabs -->
+  <div style="background: #FFFFFF; border-bottom: 1px solid var(--border-color); sticky; top: 72px; z-index: 100;">
+    <div class="container" style="display: flex; gap: 1rem; overflow-x: auto; padding: 0.75rem 1rem;">
+      <a href="chat.html" class="btn-primary" style="font-size: 0.85rem; padding: 0.45rem 1rem;"><i class="bi bi-chat-dots-fill"></i> Live Support Chat</a>
+      <a href="#help" class="btn-secondary" style="font-size: 0.85rem; padding: 0.45rem 1rem;"><i class="bi bi-question-circle"></i> Help & FAQs</a>
+      <a href="#complaints" class="btn-secondary" style="font-size: 0.85rem; padding: 0.45rem 1rem;"><i class="bi bi-exclamation-octagon"></i> File a Complaint</a>
+      <a href="#returns" class="btn-secondary" style="font-size: 0.85rem; padding: 0.45rem 1rem;"><i class="bi bi-arrow-return-left"></i> Returns & Refunds</a>
+      <a href="#contact" class="btn-secondary" style="font-size: 0.85rem; padding: 0.45rem 1rem;"><i class="bi bi-envelope"></i> Contact Us</a>
+    </div>
+  </div>
+
+  <!-- Main Content Sections -->
+  <main style="padding: 3.5rem 0 5rem; background: var(--bg-light);">
+    <div class="container" style="max-width: 900px; display: flex; flex-direction: column; gap: 3.5rem;">
+      
+      <!-- 1. Help & FAQs Section -->
+      <section id="help">
+        <div style="margin-bottom: 1.5rem;">
+          <h2 style="font-family: 'Outfit'; font-size: 1.6rem; font-weight: 800; color: #111827; margin-bottom: 0.25rem;">
+            Frequently Asked Questions
+          </h2>
+          <p style="color: #64748B; font-size: 0.9rem;">Quick answers regarding orders, shipments, and recommendation criteria.</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem;">
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: #111827; margin-bottom: 0.4rem;">How does AI product recommendation work?</h3>
+            <p style="font-size: 0.88rem; color: #475569; line-height: 1.6;">SmartBuy AI computes recommendations through a Python FastAPI microservice. The engine evaluates your category browsing history, budget specifications, and items added to your wishlist to suggest items that match your technical profile.</p>
+          </div>
+
+          <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem;">
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: #111827; margin-bottom: 0.4rem;">What is the estimated delivery timeframe?</h3>
+            <p style="font-size: 0.88rem; color: #475569; line-height: 1.6;">Orders placed on SmartBuy AI are fulfilled through verified logistics partners with express routing within 48 to 72 hours. You can inspect live courier checkpoints anytime on our <a href="tracking.html" style="color: var(--primary); font-weight: 600;">Order Tracking</a> page.</p>
+          </div>
+
+          <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem;">
+            <h3 style="font-size: 1.05rem; font-weight: 700; color: #111827; margin-bottom: 0.4rem;">What is our return and refund policy?</h3>
+            <p style="font-size: 0.88rem; color: #475569; line-height: 1.6;">Items eligible for return can be submitted within 7 days of verified delivery. Once received and audited at our warehouse hub, approved refunds are returned through your original payment method.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Complaint Submission Form -->
+      <section id="complaints">
+        <div style="margin-bottom: 1.5rem;">
+          <h2 style="font-family: 'Outfit'; font-size: 1.6rem; font-weight: 800; color: #111827; margin-bottom: 0.25rem;">
+            File a Customer Complaint
+          </h2>
+          <p style="color: #64748B; font-size: 0.9rem;">Submit an issue for resolution by our administration team. Logged directly into Spring Boot support queue.</p>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-sm);">
+          <form id="customer-complaint-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div class="responsive-form-grid-2">
+              <div>
+                <label style="font-size: 0.85rem; font-weight: 600; color: #111827; display: block; margin-bottom: 0.35rem;">Order ID (Optional Numeric ID)</label>
+                <input type="number" id="comp-order-id" placeholder="e.g. 1" style="width: 100%; padding: 0.6rem; border: 1px solid #CBD5E1; border-radius: 4px; font-size: 0.9rem;">
+              </div>
+              <div>
+                <label style="font-size: 0.85rem; font-weight: 600; color: #111827; display: block; margin-bottom: 0.35rem;">Issue Category *</label>
+                <select id="comp-category" required style="width: 100%; padding: 0.6rem; border: 1px solid #CBD5E1; border-radius: 4px; font-size: 0.9rem;">
+                  <option value="ORDER_ISSUE">Order Issue</option>
+                  <option value="DELIVERY_DELAY">Delivery Delay</option>
+                  <option value="DEFECTIVE_PRODUCT">Defective Product</option>
+                  <option value="REFUND_ISSUE">Refund Issue</option>
+                  <option value="GENERAL">General Inquiry</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="responsive-form-grid-asym">
+              <div>
+                <label style="font-size: 0.85rem; font-weight: 600; color: #111827; display: block; margin-bottom: 0.35rem;">Subject / Title (min 5 chars) *</label>
+                <input type="text" id="comp-subject" required minlength="5" placeholder="e.g. Damaged packaging on delivery" style="width: 100%; padding: 0.6rem; border: 1px solid #CBD5E1; border-radius: 4px; font-size: 0.9rem;">
+              </div>
+              <div>
+                <label style="font-size: 0.85rem; font-weight: 600; color: #111827; display: block; margin-bottom: 0.35rem;">Priority</label>
+                <select id="comp-priority" style="width: 100%; padding: 0.6rem; border: 1px solid #CBD5E1; border-radius: 4px; font-size: 0.9rem;">
+                  <option value="MEDIUM">MEDIUM</option>
+                  <option value="HIGH">HIGH</option>
+                  <option value="LOW">LOW</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label style="font-size: 0.85rem; font-weight: 600; color: #111827; display: block; margin-bottom: 0.35rem;">Detailed Description (min 10 chars) *</label>
+              <textarea id="comp-desc" rows="4" required minlength="10" placeholder="Provide all relevant details to help our team resolve your issue promptly..." style="width: 100%; padding: 0.6rem; border: 1px solid #CBD5E1; border-radius: 4px; font-size: 0.88rem; line-height: 1.5;"></textarea>
+            </div>
+
+            <div>
+              <button type="submit" id="btn-submit-complaint" class="btn-primary" style="padding: 0.65rem 1.5rem;">
+                <i class="bi bi-send"></i> Submit Ticket for Resolution
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Customer Complaints History & Admin Replies -->
+        <div style="margin-top: 2rem; background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-sm);">
+          <h3 style="font-family: 'Outfit'; font-size: 1.25rem; font-weight: 700; color: #111827; margin-bottom: 1rem;">
+            My Submitted Complaints &amp; Support Replies
+          </h3>
+          <div id="customer-complaints-list"></div>
+        </div>
+      </section>
+
+      <!-- 3. Return & Refund Request -->
+      <section id="returns">
+        <div style="margin-bottom: 1.5rem;">
+          <h2 style="font-family: 'Outfit'; font-size: 1.6rem; font-weight: 800; color: #111827; margin-bottom: 0.25rem;">
+            Initiate a Return / Refund
+          </h2>
+          <p style="color: #64748B; font-size: 0.9rem;">Submit a return request for a delivered order via <code>POST /api/orders/{id}/returns</code>.</p>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-sm);">
+          <form id="customer-return-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div class="responsive-form-grid-2">
+              <div>
+                <label style="font-size: 0.85rem; font-weight: 600; color: #111827; display: block; margin-bottom: 0.35rem;">Order ID (Numeric) *</label>
+                <input type="number" id="ret-order-id" required placeholder="e.g. 1" style="width: 100%; padding: 0.6rem; border: 1px solid #CBD5E1; border-radius: 4px; font-size: 0.9rem;">
+              </div>
+              <div>
+                <label style="font-size: 0.85rem; font-weight: 600; color: #111827; display: block; margin-bottom: 0.35rem;">Reason for Return *</label>
+                <select id="ret-reason" required style="width: 100%; padding: 0.6rem; border: 1px solid #CBD5E1; border-radius: 4px; font-size: 0.9rem;">
+                  <option value="Defective or non-functional hardware">Defective / Non-functional Hardware</option>
+                  <option value="Package damaged during transit">Package Damaged During Transit</option>
+                  <option value="Different specifications than listed">Different Specifications than Listed</option>
+                  <option value="Unopened item - changed requirement">Unopened / Changed Requirement</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label style="font-size: 0.85rem; font-weight: 600; color: #111827; display: block; margin-bottom: 0.35rem;">Additional Return Details</label>
+              <textarea id="ret-notes" rows="3" placeholder="Condition of original box, accessories included, etc." style="width: 100%; padding: 0.6rem; border: 1px solid #CBD5E1; border-radius: 4px; font-size: 0.88rem;"></textarea>
+            </div>
+
+            <div>
+              <button type="submit" class="btn-primary" style="padding: 0.65rem 1.5rem;">
+                <i class="bi bi-arrow-return-left"></i> Submit Return Request
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. Contact Information -->
+      <section id="contact">
+        <div style="margin-bottom: 1.5rem;">
+          <h2 style="font-family: 'Outfit'; font-size: 1.6rem; font-weight: 800; color: #111827; margin-bottom: 0.25rem;">
+            Contact Support Operations
+          </h2>
+          <p style="color: #64748B; font-size: 0.9rem;">Direct customer support channels for technical or order inquiries.</p>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+          <div>
+            <div style="font-size: 0.85rem; color: #64748B; margin-bottom: 0.25rem;">Official Support Inquiries</div>
+            <div style="font-size: 1.25rem; font-weight: 700; color: #111827; font-family: monospace;">support@smartbuy.ai</div>
+            <div style="font-size: 0.85rem; color: #64748B; margin-top: 0.4rem;">Mon - Sat, 9:00 AM - 6:00 PM IST</div>
+          </div>
+          <div>
+            <a href="mailto:support@smartbuy.ai" class="btn-primary" style="padding: 0.65rem 1.5rem;">
+              <i class="bi bi-envelope-fill"></i> Email Support
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Policies & Terms -->
+      <section id="about" style="border-top: 1px solid #E2E8F0; padding-top: 2rem;">
+        <h3 style="font-family: 'Outfit'; font-size: 1.3rem; font-weight: 700; color: #111827; margin-bottom: 0.75rem;">About SmartBuy AI</h3>
+        <p style="font-size: 0.9rem; color: #475569; line-height: 1.6; margin-bottom: 1.5rem;">
+          SmartBuy AI is an academic and commercial engineering project designed to provide an intelligent, 2D e-commerce platform that connects high-dimensional cosine similarity recommendations with Spring Boot order management and PostgreSQL transactional reliability.
+        </p>
+
+        <div id="privacy" style="margin-bottom: 1.5rem;">
+          <h4 style="font-size: 1.05rem; font-weight: 700; color: #111827; margin-bottom: 0.35rem;">Privacy Policy</h4>
+          <p style="font-size: 0.88rem; color: #475569; line-height: 1.6;">
+            We respect your privacy. Customer interaction data is exclusively utilized to generate preference vectors for recommendation scoring. We do not sell user information or share telemetry with third-party tracking brokers.
+          </p>
+        </div>
+
+        <div id="terms">
+          <h4 style="font-size: 1.05rem; font-weight: 700; color: #111827; margin-bottom: 0.35rem;">Terms and Conditions</h4>
+          <p style="font-size: 0.88rem; color: #475569; line-height: 1.6;">
+            All transactions and return authorisations are governed by standard e-commerce fair usage policies. Verified orders are dispatched via tracked logistics.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="smart-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand-logo" style="margin-bottom: 1rem;">
+            <img src="assets/images/logo-white.svg" alt="SmartBuy AI" class="brand-logo-img">
+          </a>
+          <p>
+            An AI-driven e-commerce recommendation and order management system engineered with clean, high-performance interfaces and real-time behavioral neural matching.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Customer Services</h4>
+          <ul class="footer-links-list">
+            <li><a href="support.html#help">Help & Support</a></li>
+            <li><a href="support.html#contact">Contact Us</a></li>
+            <li><a href="support.html#returns">Returns & Refunds</a></li>
+            <li><a href="tracking.html">Order Tracking</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Shopping</h4>
+          <ul class="footer-links-list">
+            <li><a href="products.html">Products</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="compare.html">Compare</a></li>
+            <li><a href="recommendations.html">AI Recommendations</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Account</h4>
+          <ul class="footer-links-list">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="profile.html">My Profile</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Information</h4>
+          <ul class="footer-links-list">
+            <li><a href="support.html#about">About SmartBuy AI</a></li>
+            <li><a href="support.html#privacy">Privacy Policy</a></li>
+            <li><a href="support.html#terms">Terms and Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 SmartBuy AI Systems Inc. All rights reserved.</div>
+        <div class="footer-tech-stack-badge">
+          <span>HTML5 • CSS3 • Vanilla JS • Spring Boot + FastAPI Ready</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config/api-config.js"></script>
+  <script src="js/services/api-service.js"></script>
+  <script src="js/ui-state.js"></script>
+  <script src="js/services/auth-service.js"></script>
+  <script src="js/services/cart-service.js"></script>
+  <script src="js/services/order-service.js"></script>
+  <script src="js/services/customer-service.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (window.AuthService && !AuthService._sessionChecked) {
+        await AuthService.checkSession();
+      }
+
+      const complaintsListEl = document.getElementById("customer-complaints-list");
+
+      async function loadMyComplaints() {
+        if (!complaintsListEl) return;
+        if (!AuthService.isAuthenticated()) {
+          complaintsListEl.innerHTML = `<p style="color:#64748B; font-size:0.9rem;">Sign in to view your submitted complaints and administrator responses.</p>`;
+          return;
+        }
+        try {
+          const pageData = await CustomerService.getComplaints(0, 20);
+          const list = pageData.items || [];
+          if (list.length === 0) {
+            complaintsListEl.innerHTML = `<p style="color:#64748B; font-size:0.9rem;">No complaints submitted yet.</p>`;
+            return;
+          }
+          complaintsListEl.innerHTML = list.map(c => `
+            <div style="border:1px solid #E2E8F0; border-radius:8px; padding:1.25rem; margin-bottom:1rem; background:#F8FAFC;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+                <div>
+                  <strong>${UIState.escapeHTML(c.referenceNumber)}</strong> — ${UIState.escapeHTML(c.title)}
+                </div>
+                <span class="status-pill ${c.status === "RESOLVED" || c.status === "CLOSED" ? "resolved" : "open"}">${UIState.escapeHTML(c.status)}</span>
+              </div>
+              <div style="font-size:0.82rem; color:#64748B; margin-bottom:0.75rem;">
+                Category: ${UIState.escapeHTML(c.category)} • Priority: ${UIState.escapeHTML(c.priority)} ${c.orderNumber ? `• Order: ${UIState.escapeHTML(c.orderNumber)}` : ""}
+              </div>
+              <div style="display:flex; flex-direction:column; gap:0.45rem; margin-bottom:0.75rem;">
+                ${(c.messages || []).map(m => `
+                  <div style="padding:0.55rem 0.75rem; border-radius:6px; background:${m.senderRole === "ADMIN" ? "#EFF6FF" : "#FFFFFF"}; border:1px solid #E2E8F0; font-size:0.85rem;">
+                    <strong>${UIState.escapeHTML(m.senderRole)}:</strong> ${UIState.escapeHTML(m.message)}
+                  </div>
+                `).join("")}
+              </div>
+              <form class="complaint-reply-form" data-id="${UIState.escapeHTML(c.id)}" style="display:flex; gap:0.5rem;">
+                <input type="text" class="auth-input" placeholder="Reply to support thread..." required style="padding-left:0.8rem; font-size:0.85rem;">
+                <button type="submit" class="btn-secondary" style="padding:0.45rem 0.9rem; font-size:0.82rem; white-space:nowrap;">Send Reply</button>
+              </form>
+            </div>
+          `).join("");
+
+          complaintsListEl.querySelectorAll(".complaint-reply-form").forEach(f => {
+            f.addEventListener("submit", async (e) => {
+              e.preventDefault();
+              const id = f.getAttribute("data-id");
+              const input = f.querySelector("input");
+              const submitBtn = f.querySelector('button[type="submit"]');
+              if (submitBtn && submitBtn.disabled) return;
+              if (submitBtn) submitBtn.disabled = true;
+              try {
+                await CustomerService.replyToComplaint(id, input.value);
+                UIState.showToast("Reply added to complaint.", "success");
+                loadMyComplaints();
+              } catch (err) {
+                UIState.showToast(err.message || "Failed to send reply", "error");
+              } finally {
+                if (submitBtn) submitBtn.disabled = false;
+              }
+            });
+          });
+        } catch (err) {
+          complaintsListEl.innerHTML = `<p style="color:#EF4444;">Unable to load complaints: ${UIState.escapeHTML(err.message)}</p>`;
+        }
+      }
+
+      const compForm = document.getElementById("customer-complaint-form");
+      if (compForm) {
+        compForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!AuthService.isAuthenticated()) {
+            UIState.showToast("Please sign in to submit a complaint.", "warning");
+            setTimeout(() => { window.location.href = "login.html?redirect=support.html"; }, 900);
+            return;
+          }
+          const submitBtn = compForm.querySelector('button[type="submit"]');
+          if (submitBtn && submitBtn.disabled) return;
+          if (submitBtn) submitBtn.disabled = true;
+
+          const orderVal = document.getElementById("comp-order-id").value.trim();
+          const payload = {
+            orderId: orderVal ? Number(orderVal) : null,
+            category: document.getElementById("comp-category").value,
+            priority: document.getElementById("comp-priority").value,
+            title: document.getElementById("comp-subject").value.trim(),
+            description: document.getElementById("comp-desc").value.trim()
+          };
+
+          try {
+            await CustomerService.createComplaint(payload);
+            UIState.showToast("Your complaint ticket has been submitted.", "success");
+            compForm.reset();
+            loadMyComplaints();
+          } catch (err) {
+            UIState.showToast(err.message || "Failed to submit complaint.", "error");
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+          }
+        });
+      }
+
+      const retForm = document.getElementById("customer-return-form");
+      if (retForm) {
+        retForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!AuthService.isAuthenticated()) {
+            UIState.showToast("Please sign in to request a return.", "warning");
+            setTimeout(() => { window.location.href = "login.html?redirect=support.html"; }, 900);
+            return;
+          }
+          const submitBtn = retForm.querySelector('button[type="submit"]');
+          if (submitBtn && submitBtn.disabled) return;
+          if (submitBtn) submitBtn.disabled = true;
+
+          const orderId = document.getElementById("ret-order-id").value.trim();
+          const reason = document.getElementById("ret-reason").value;
+          const notes = document.getElementById("ret-notes").value.trim();
+          const fullReason = notes ? `${reason} - ${notes}` : reason;
+
+          try {
+            await OrderService.requestReturn(orderId, fullReason);
+            UIState.showToast("Return request submitted successfully.", "success");
+            retForm.reset();
+          } catch (err) {
+            UIState.showToast(err.message || "Failed to submit return request.", "error");
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+          }
+        });
+      }
+
+      loadMyComplaints();
+    });
+  </script>
+
+  <!-- Chatbot Services & Modules -->
+  <script src="js/services/chatbot-api.js"></script>
+  <script src="js/services/support-api.js"></script>
+  <script src="js/services/knowledge-base-api.js"></script>
+  <script src="js/chatbot/chatbot-config.js"></script>
+  <script src="js/chatbot/chatbot-validation.js"></script>
+  <script src="js/chatbot/chatbot-history.js"></script>
+  <script src="js/chatbot/chatbot-feedback.js"></script>
+  <script src="js/chatbot/chatbot-ui.js"></script>
+  <script src="js/chatbot/chatbot-messages.js"></script>
+  <script src="js/chatbot/chatbot-widget.js"></script>
+</body>
+</html>

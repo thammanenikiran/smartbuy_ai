@@ -1,0 +1,14 @@
+{
+  "name": "smartbuy-e2e-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright Full-Stack E2E, Security, Responsive & Performance QA Suite for SmartBuy AI",
+  "scripts": {
+    "test": "playwright test",
+    "test:perf": "node helpers/perf-benchmark.js",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1"
+  }
+}

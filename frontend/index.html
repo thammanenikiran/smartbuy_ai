@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBuy AI | Discover Smarter. Shop Better.</title>
+  <meta name="description" content="Shop your favourite products and discover recommendations tailored to your interests.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Chatbot Widget Stylesheets -->
+  <link rel="stylesheet" href="css/chatbot/chatbot-widget.css">
+  <link rel="stylesheet" href="css/chatbot/chatbot-window.css">
+  <link rel="stylesheet" href="css/chatbot/chatbot-messages.css">
+  <link rel="stylesheet" href="css/chatbot/chatbot-responsive.css">
+</head>
+<body>
+  <header class="smart-navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo" title="SmartBuy AI Home">
+        <img src="assets/images/logo.svg" alt="SmartBuy AI" class="brand-logo-img">
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="recommendations.html" class="nav-link">AI Recommendations</a>
+        <a href="compare.html" class="nav-link">Compare</a>
+        <a href="wishlist.html" class="nav-link">Wishlist</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-search-wrapper">
+          <div class="nav-search-bar">
+            <i class="bi bi-search search-icon" aria-hidden="true"></i>
+            <input type="search" class="nav-search-input" placeholder="Search products..." aria-label="Search products" autocomplete="off">
+          </div>
+          <div class="search-results-dropdown"></div>
+        </div>
+
+        <button class="nav-action-btn btn-cart-trigger" type="button" title="Open Shopping Cart" aria-label="Shopping Cart">
+          <i class="bi bi-bag" aria-hidden="true"></i>
+          <span class="action-count-pill cart-count-pill" style="display: none;">0</span>
+        </button>
+
+        <div id="nav-auth-container">
+          <a href="login.html" class="btn-primary nav-sign-in">
+            <i class="bi bi-person" aria-hidden="true"></i>
+            <span>Sign In</span>
+          </a>
+        </div>
+
+        <button class="mobile-toggle-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">Discover Smarter. <span class="text-royal-blue">Shop Better.</span></h1>
+          <p class="hero-subtitle">Shop your favourite products and discover recommendations tailored to your interests.</p>
+          <div class="hero-cta-group">
+            <a href="products.html" class="btn-hero-primary">
+              <span>Explore Products</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="recommendations.html" class="btn-hero-secondary">
+              <span>Discover AI Picks</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories-section" id="categories-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Shop by Category</h2>
+        </div>
+        <div class="category-grid home-category-grid" id="categories-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="products-section home-products-section" id="ai-recommendations-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Personalised Recommendations</h2>
+        </div>
+        <div class="products-grid" id="ai-recommendations-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="products-section home-products-section" id="recently-viewed-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Recently Viewed Products</h2>
+        </div>
+        <div class="products-grid" id="recently-viewed-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="customer-services-section" id="customer-services">
+      <div class="container">
+        <h2 class="section-title">Customer Services</h2>
+        <nav class="customer-services-links" aria-label="Customer services">
+          <a href="orders.html">My Orders</a>
+          <a href="tracking.html">Track Orders</a>
+          <a href="wishlist.html">My Wishlist</a>
+          <a href="profile.html#preferences">My Preferences</a>
+          <a href="support.html#returns">Returns and Refunds</a>
+          <a href="support.html#help">Help and Support</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="smart-footer">
+    <div class="container">
+      <div class="footer-grid home-footer-grid">
+        <a href="support.html#about">About SmartBuy AI</a>
+        <a href="support.html#contact">Contact Us</a>
+        <a href="support.html#privacy">Privacy Policy</a>
+        <a href="support.html#terms">Terms and Conditions</a>
+        <a href="support.html#help">Help and Support</a>
+        <a href="support.html#returns">Returns and Refunds</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SmartBuy AI</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-drawer-overlay"></div>
+  <aside class="cart-drawer" aria-label="Shopping cart">
+    <div class="cart-drawer-header">
+      <div class="cart-drawer-title">
+        <i class="bi bi-bag-check-fill text-royal-blue" aria-hidden="true"></i>
+        <span>Shopping Cart</span>
+      </div>
+      <button class="btn-close-drawer" type="button" title="Close Cart" aria-label="Close cart">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="cart-drawer-body"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-line">
+        <span>Subtotal</span>
+        <span class="cart-subtotal-val">₹0</span>
+      </div>
+      <div class="cart-summary-line">
+        <span>Delivery</span>
+        <span>Calculated at checkout</span>
+      </div>
+      <div class="cart-summary-total">
+        <span>Total Amount</span>
+        <span class="cart-total-val text-royal-blue">₹0</span>
+      </div>
+      <a href="checkout.html" class="btn-cart-checkout">
+        <span>Proceed to Checkout</span>
+        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
+      <div class="cart-full-link">
+        <a href="cart.html">View Full Cart Details</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="modal-overlay">
+    <div class="quick-view-card"></div>
+  </div>
+
+  <aside class="mobile-nav-drawer" aria-label="Mobile navigation">
+    <div class="mobile-drawer-header">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/images/logo.svg" alt="SmartBuy AI" class="brand-logo-img">
+      </a>
+      <button class="btn-close-mobile-drawer" type="button" aria-label="Close navigation">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+    <nav class="mobile-nav-links" aria-label="Mobile main navigation">
+      <a href="index.html" class="mobile-nav-item active">Home</a>
+      <a href="products.html" class="mobile-nav-item">Products</a>
+      <a href="recommendations.html" class="mobile-nav-item">AI Recommendations</a>
+      <a href="compare.html" class="mobile-nav-item">Compare</a>
+      <a href="wishlist.html" class="mobile-nav-item">Wishlist</a>
+      <a href="cart.html" class="mobile-nav-item">Shopping Cart</a>
+      <a href="profile.html" class="mobile-nav-item">Customer Profile</a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <a href="login.html" class="btn-primary mobile-sign-in" id="mobile-auth-link">Sign In</a>
+    </div>
+  </aside>
+
+  <div class="toast-container"></div>
+
+  <script src="js/config/api-config.js"></script>
+  <script src="js/services/api-service.js"></script>
+  <script src="js/ui-state.js"></script>
+  <script src="js/services/auth-service.js"></script>
+  <script src="js/services/product-service.js"></script>
+  <script src="js/services/recommendation-service.js"></script>
+  <script src="js/services/cart-service.js"></script>
+  <script src="js/services/order-service.js"></script>
+  <script src="js/services/customer-service.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Chatbot Services & Modules -->
+  <script src="js/services/chatbot-api.js"></script>
+  <script src="js/services/support-api.js"></script>
+  <script src="js/services/knowledge-base-api.js"></script>
+  <script src="js/chatbot/chatbot-config.js"></script>
+  <script src="js/chatbot/chatbot-validation.js"></script>
+  <script src="js/chatbot/chatbot-history.js"></script>
+  <script src="js/chatbot/chatbot-feedback.js"></script>
+  <script src="js/chatbot/chatbot-ui.js"></script>
+  <script src="js/chatbot/chatbot-messages.js"></script>
+  <script src="js/chatbot/chatbot-widget.js"></script>
+</body>
+</html>

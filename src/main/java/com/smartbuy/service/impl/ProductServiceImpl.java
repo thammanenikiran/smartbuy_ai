@@ -1,0 +1,282 @@
+package com.smartbuy.service.impl;
+
+import com.smartbuy.dto.request.ProductCreateRequest;
+import com.smartbuy.dto.request.ProductUpdateRequest;
+import com.smartbuy.dto.request.StockUpdateRequest;
+import com.smartbuy.dto.response.ProductDetailResponse;
+import com.smartbuy.dto.response.ProductResponse;
+import com.smartbuy.entity.*;
+import com.smartbuy.exception.DuplicateResourceException;
+import com.smartbuy.exception.InvalidOperationException;
+import com.smartbuy.exception.ResourceNotFoundException;
+import com.smartbuy.repository.*;
+import com.smartbuy.service.ProductService;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+@Service
+public class ProductServiceImpl implements ProductService {
+
+    private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
+    private final BrandRepository brandRepository;
+    private final InventoryMovementRepository inventoryMovementRepository;
+    private final BrowsingHistoryRepository browsingHistoryRepository;
+    private final UserRepository userRepository;
+
+    public ProductServiceImpl(
+            ProductRepository productRepository,
+            CategoryRepository categoryRepository,
+            BrandRepository brandRepository,
+            InventoryMovementRepository inventoryMovementRepository,
+            BrowsingHistoryRepository browsingHistoryRepository,
+            UserRepository userRepository) {
+        this.productRepository = productRepository;
+        this.categoryRepository = categoryRepository;
+        this.brandRepository = brandRepository;
+        this.inventoryMovementRepository = inventoryMovementRepository;
+        this.browsingHistoryRepository = browsingHistoryRepository;
+        this.userRepository = userRepository;
+    }
+
+    @Override
+    @Transactional
+    @CacheEvict(value = {"trendingProducts", "similarProducts"}, allEntries = true)
+    public ProductDetailResponse createProduct(ProductCreateRequest request) {
+        String sku = request.getSku().trim().toUpperCase(Locale.ROOT);
+        if (productRepository.existsBySku(sku)) {
+            throw new DuplicateResourceException("Product with SKU already exists: " + sku);
+        }
+
+        Category category = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found with ID: " + request.getCategoryId()));
+
+        Brand brand = null;
+        if (request.getBrandId() != null) {
+            brand = brandRepository.findById(request.getBrandId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Brand not found with ID: " + request.getBrandId()));
+        }
+
+        Product product = new Product();
+        product.setSku(sku);
+        product.setName(request.getName().trim());
+        product.setDescription(request.getDescription() != null ? request.getDescription().trim() : null);
+        product.setCategory(category);
+        product.setBrand(brand);
+        product.setPrice(request.getPrice());
+        product.setDiscountPercentage(request.getDiscountPercentage() != null ? request.getDiscountPercentage() : BigDecimal.ZERO);
+        product.setStockQuantity(request.getInitialStock());
+        product.setReservedStock(0);
+        product.setActive(true);
+        product.setArchived(false);
+        product.setTags(request.getTags());
+        product.setAttributesJson(request.getAttributesJson());
+
+        if (request.getImageUrls() != null) {
+            int order = 0;
+            for (String url : request.getImageUrls()) {
+                if (url != null && !url.isBlank()) {
+                    ProductImage img = new ProductImage(product, url.trim(), order == 0, order);
+                    product.getImages().add(img);
+                    order++;
+                }
+            }
+        }
+
+        Product saved = productRepository.save(product);
+
+        if (request.getInitialStock() > 0) {
+            inventoryMovementRepository.save(new InventoryMovement(
+                    saved,
+                    request.getInitialStock(),
+                    InventoryMovement.MovementType.RESTOCK,
+                    "INITIAL_STOCK",
+                    "Initial product stock",
+                    "SYSTEM"
+            ));
+        }
+
+        return ProductDetailResponse.fromEntity(saved);
+    }
+
+    @Override
+    @Transactional
+    @CacheEvict(value = {"trendingProducts", "similarProducts"}, allEntries = true)
+    public ProductDetailResponse updateProduct(Long id, ProductUpdateRequest request) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + id));
+
+        Category category = categoryRepository.findById(request.getCategoryId())
+                .orElseThrow(() -> new ResourceNotFoundException("Category not found with ID: " + request.getCategoryId()));
+
+        Brand brand = null;
+        if (request.getBrandId() != null) {
+            brand = brandRepository.findById(request.getBrandId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Brand not found with ID: " + request.getBrandId()));
+        }
+
+        product.setName(request.getName().trim());
+        product.setDescription(request.getDescription() != null ? request.getDescription().trim() : null);
+        product.setCategory(category);
+        product.setBrand(brand);
+        product.setPrice(request.getPrice());
+        product.setDiscountPercentage(request.getDiscountPercentage() != null ? request.getDiscountPercentage() : BigDecimal.ZERO);
+        if (request.getActive() != null) {
+            product.setActive(request.getActive());
+        }
+        product.setTags(request.getTags());
+        product.setAttributesJson(request.getAttributesJson());
+
+        if (request.getImageUrls() != null) {
+            product.getImages().clear();
+            int order = 0;
+            for (String url : request.getImageUrls()) {
+                if (url != null && !url.isBlank()) {
+                    ProductImage img = new ProductImage(product, url.trim(), order == 0, order);
+                    product.getImages().add(img);
+                    order++;
+                }
+            }
+        }
+
+        return ProductDetailResponse.fromEntity(productRepository.save(product));
+    }
+
+    @Override
+    @Transactional
+    @CacheEvict(value = {"trendingProducts", "similarProducts"}, allEntries = true)
+    public void archiveProduct(Long id) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + id));
+        product.setArchived(true);
+        product.setActive(false);
+        productRepository.save(product);
+    }
+
+    @Override
+    @Transactional
+    @CacheEvict(value = {"trendingProducts", "similarProducts"}, allEntries = true)
+    public void restoreProduct(Long id) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + id));
+        product.setArchived(false);
+        product.setActive(true);
+        productRepository.save(product);
+    }
+
+    @Override
+    @Transactional
+    public ProductDetailResponse getProductById(Long id, String currentUserEmail) {
+        Product product = productRepository.findByIdAndArchivedFalse(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + id));
+
+        if (currentUserEmail != null && !currentUserEmail.isBlank()) {
+            userRepository.findByEmail(currentUserEmail.trim().toLowerCase(Locale.ROOT))
+                    .ifPresent(user -> browsingHistoryRepository.save(new BrowsingHistory(user, product)));
+        }
+
+        return ProductDetailResponse.fromEntity(product);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<ProductResponse> filterProducts(
+            Long categoryId,
+            Long brandId,
+            BigDecimal minPrice,
+            BigDecimal maxPrice,
+            Double minRating,
+            boolean inStockOnly,
+            Pageable pageable) {
+
+        return productRepository.filterProducts(categoryId, brandId, minPrice, maxPrice, minRating, inStockOnly, pageable)
+                .map(ProductResponse::fromEntity);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<ProductResponse> searchProducts(String query, Pageable pageable) {
+        if (query == null || query.trim().isBlank()) {
+            return filterProducts(null, null, null, null, null, false, pageable);
+        }
+        return productRepository.searchProducts(query.trim(), pageable)
+                .map(ProductResponse::fromEntity);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    @Cacheable(value = "trendingProducts", key = "'catalog_' + #limit")
+    public List<ProductResponse> getTrendingProducts(int limit) {
+        return productRepository.findTrendingProducts(PageRequest.of(0, Math.min(limit, 50)))
+                .stream()
+                .map(ProductResponse::fromEntity)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getRelatedProducts(Long productId, int limit) {
+        Product product = productRepository.findByIdAndArchivedFalse(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + productId));
+
+        if (product.getCategory() == null) {
+            return List.of();
+        }
+
+        return productRepository.findRelatedProducts(product.getCategory().getId(), productId, PageRequest.of(0, Math.min(limit, 20)))
+                .stream()
+                .map(ProductResponse::fromEntity)
+                .toList();
+    }
+
+    @Override
+    @Transactional
+    @CacheEvict(value = {"trendingProducts", "similarProducts"}, allEntries = true)
+    public ProductResponse updateStock(Long productId, StockUpdateRequest request, String actorEmail) {
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + productId));
+
+        int newStock = product.getStockQuantity() + request.getQuantityChange();
+        if (newStock < 0) {
+            throw new InvalidOperationException("Insufficient stock. Resulting stock cannot be negative (current: "
+                    + product.getStockQuantity() + ", change: " + request.getQuantityChange() + ")");
+        }
+
+        product.setStockQuantity(newStock);
+        Product saved = productRepository.save(product);
+
+        InventoryMovement.MovementType movementType = request.getQuantityChange() >= 0
+                ? InventoryMovement.MovementType.RESTOCK
+                : InventoryMovement.MovementType.ADJUSTMENT;
+
+        inventoryMovementRepository.save(new InventoryMovement(
+                saved,
+                request.getQuantityChange(),
+                movementType,
+                "MANUAL_ADJUSTMENT",
+                request.getReason(),
+                actorEmail
+        ));
+
+        return ProductResponse.fromEntity(saved);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getLowStockProducts(int threshold, Pageable pageable) {
+        return productRepository.findLowStockProducts(threshold, pageable)
+                .stream()
+                .map(ProductResponse::fromEntity)
+                .toList();
+    }
+}

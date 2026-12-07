@@ -1,0 +1,15 @@
+target/
+.git/
+.github/
+.idea/
+.vscode/
+.mvn/
+e2e-tests/
+scripts/
+docs/
+*.md
+*.log
+.env
+.env.*
+docker-compose*.yml
+Dockerfile

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Express Checkout | SmartBuy AI - Verified Ordering</title>
+  <meta name="description" content="Securely complete your tech hardware purchase with Spring Boot backend order verification.">
+  
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+    .checkout-section-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2rem;
+    }
+    .checkout-section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .step-number-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .payment-methods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .payment-method-card {
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      background: #F8FAFC;
+    }
+    .payment-method-card:hover, .payment-method-card.active {
+      border-color: var(--primary);
+      background: #EFF6FF;
+    }
+    @media (max-width: 1024px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="smart-navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo" title="SmartBuy AI Home">
+        <img src="assets/images/logo.svg" alt="SmartBuy AI Logo" class="brand-logo-img">
+      </a>
+
+      <div style="font-size: 0.88rem; color: #94A3B8; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="bi bi-shield-lock-fill text-emerald-400"></i>
+        <span>Bank-Grade 256-Bit SSL Encryption</span>
+      </div>
+
+      <div class="nav-actions">
+        <a href="cart.html" style="font-size: 0.88rem; color: #fff; display: flex; align-items: center; gap: 0.4rem;">
+          <i class="bi bi-arrow-left"></i> Return to Cart
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main style="padding: 3.5rem 0 6rem; background: var(--bg-light);">
+    <div class="container">
+      
+      <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
+        <span class="section-pill"><i class="bi bi-credit-card"></i> Order Placement</span>
+        <h1 class="section-title">Express Checkout</h1>
+        <p class="section-subtitle" style="margin: 0;">Specify delivery coordinates and select your payment configuration.</p>
+      </div>
+
+      <form id="checkout-form" novalidate>
+        <div class="checkout-grid">
+          
+          <!-- Left Forms Column -->
+          <div>
+            
+            <!-- Step 1: Shipping Coordinates -->
+            <div class="checkout-section-card">
+              <div class="checkout-section-header">
+                <span class="step-number-badge">1</span>
+                <h3 style="font-family: 'Outfit'; font-size: 1.25rem; font-weight: 700; color: #101B36; margin: 0;">
+                  Shipping Destination
+                </h3>
+              </div>
+
+              <div id="saved-addresses-list"></div>
+
+              <div id="new-address-fields">
+                <div class="responsive-form-grid-2" style="margin-bottom: 1rem;">
+                  <div class="form-group">
+                    <label for="ship-name" class="form-label">Recipient Full Name *</label>
+                    <input type="text" id="ship-name" class="auth-input" placeholder="e.g. Rahul Verma" style="padding-left: 1rem;">
+                  </div>
+                  <div class="form-group">
+                    <label for="ship-phone" class="form-label">Contact Phone (10-digit Indian) *</label>
+                    <input type="tel" id="ship-phone" class="auth-input" placeholder="e.g. 9876543210" style="padding-left: 1rem;">
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label for="ship-address" class="form-label">Street Address *</label>
+                  <input type="text" id="ship-address" class="auth-input" placeholder="House/Flat number, Street, Landmark" style="padding-left: 1rem;">
+                </div>
+
+                <div class="responsive-form-grid-3">
+                  <div class="form-group">
+                    <label for="ship-city" class="form-label">City *</label>
+                    <input type="text" id="ship-city" class="auth-input" placeholder="e.g. Bengaluru" style="padding-left: 1rem;">
+                  </div>
+                  <div class="form-group">
+                    <label for="ship-state" class="form-label">State *</label>
+                    <input type="text" id="ship-state" class="auth-input" placeholder="e.g. Karnataka" style="padding-left: 1rem;">
+                  </div>
+                  <div class="form-group">
+                    <label for="ship-pincode" class="form-label">PIN Code *</label>
+                    <input type="text" id="ship-pincode" class="auth-input" placeholder="6 Digits" maxlength="6" style="padding-left: 1rem;">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem;">
+                <label for="ship-notes" class="form-label">Delivery Notes (Optional)</label>
+                <input type="text" id="ship-notes" class="auth-input" placeholder="e.g. Call on arrival" style="padding-left: 1rem;">
+              </div>
+            </div>
+
+            <!-- Step 2: Payment Method -->
+            <div class="checkout-section-card">
+              <div class="checkout-section-header">
+                <span class="step-number-badge">2</span>
+                <h3 style="font-family: 'Outfit'; font-size: 1.25rem; font-weight: 700; color: #101B36; margin: 0;">
+                  Payment Method Selection
+                </h3>
+              </div>
+
+              <div class="payment-methods-grid">
+                <label class="payment-method-card active">
+                  <input type="radio" name="payment-method" value="COD" checked style="accent-color: var(--primary);">
+                  <div>
+                    <div style="font-weight: 700; font-size: 0.95rem; color: #101B36;"><i class="bi bi-cash-stack"></i> Cash on Delivery (COD)</div>
+                    <div style="font-size: 0.75rem; color: #059669;">Active • Pay upon delivery</div>
+                  </div>
+                </label>
+
+                <label class="payment-method-card" style="opacity: 0.6; cursor: not-allowed;" title="Online Razorpay payments disabled until gateway configured">
+                  <input type="radio" name="payment-method" value="ONLINE_RAZORPAY" disabled style="accent-color: var(--primary);">
+                  <div>
+                    <div style="font-weight: 700; font-size: 0.95rem; color: #64748B;"><i class="bi bi-credit-card"></i> Online Payment (Razorpay)</div>
+                    <div style="font-size: 0.75rem; color: #94A3B8;">Unavailable — gateway not configured</div>
+                  </div>
+                </label>
+              </div>
+
+              <div style="margin-top: 1.25rem; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: var(--radius-sm); padding: 0.85rem 1rem; font-size: 0.82rem; color: #1E3A8A; display: flex; align-items: flex-start; gap: 0.6rem;">
+                <i class="bi bi-info-circle-fill" style="margin-top: 2px;"></i>
+                <div>
+                  <strong>Payment Status:</strong> Cash on Delivery (COD) is enabled end-to-end. Online Razorpay card/UPI payments remain disabled until live gateway credentials are configured.
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Order Summary Column -->
+          <div style="background: #FFFFFF; border-radius: var(--radius-lg); border: 1px solid #E2E8F0; padding: 2rem; box-shadow: var(--shadow-sm); position: sticky; top: calc(var(--header-height) + 20px);">
+            <h3 style="font-family: 'Outfit'; font-size: 1.25rem; font-weight: 700; color: #101B36; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #E2E8F0;">
+              Order Summary
+            </h3>
+
+            <!-- Verified Backend Items -->
+            <div id="checkout-summary-items" style="max-height: 280px; overflow-y: auto; margin-bottom: 1.5rem;">
+              <!-- Loaded via CheckoutPage.loadCheckoutSummary() -->
+            </div>
+
+            <!-- Price Breakdown -->
+            <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: #64748B;">
+                <span>Subtotal</span>
+                <span id="checkout-subtotal" style="font-weight: 600; color: #101B36;">₹0</span>
+              </div>
+              <div id="checkout-discount-row" style="display: none; justify-content: space-between; font-size: 0.9rem; color: #059669;">
+                <span>Coupon Discount</span>
+                <span id="checkout-discount" style="font-weight: 600;">-₹0</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: #64748B;">
+                <span>Delivery</span>
+                <span id="checkout-delivery" style="font-weight: 600; color: #059669;">FREE</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 800; color: #101B36; font-family: 'Outfit'; padding-top: 1rem; border-top: 1px solid #E2E8F0;">
+                <span>Total Amount</span>
+                <span id="checkout-total" style="color: #4569E8;">₹0</span>
+              </div>
+            </div>
+
+            <button type="submit" id="btn-place-order" class="btn-cart-checkout" style="width: 100%; justify-content: center; padding: 1rem;">
+              <i class="bi bi-lock-fill"></i>
+              <span>Place Verified Order</span>
+            </button>
+
+            <div style="margin-top: 1rem; font-size: 0.75rem; color: #94A3B8; text-align: center;">
+              By placing your order, you agree to SmartBuy AI's Terms and Conditions.
+            </div>
+          </div>
+
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="smart-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand-logo" style="margin-bottom: 1rem;">
+            <img src="assets/images/logo-white.svg" alt="SmartBuy AI" class="brand-logo-img">
+          </a>
+          <p>
+            An AI-driven e-commerce recommendation and order management system engineered with clean, high-performance interfaces and real-time behavioral neural matching.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Customer Services</h4>
+          <ul class="footer-links-list">
+            <li><a href="support.html#help">Help & Support</a></li>
+            <li><a href="support.html#contact">Contact Us</a></li>
+            <li><a href="support.html#returns">Returns & Refunds</a></li>
+            <li><a href="tracking.html">Order Tracking</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Shopping</h4>
+          <ul class="footer-links-list">
+            <li><a href="products.html">Products</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="compare.html">Compare</a></li>
+            <li><a href="recommendations.html">AI Recommendations</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Account</h4>
+          <ul class="footer-links-list">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="profile.html">My Profile</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Information</h4>
+          <ul class="footer-links-list">
+            <li><a href="support.html#about">About SmartBuy AI</a></li>
+            <li><a href="support.html#privacy">Privacy Policy</a></li>
+            <li><a href="support.html#terms">Terms and Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 SmartBuy AI Systems Inc. All rights reserved.</div>
+        <div class="footer-tech-stack-badge">
+          <span>HTML5 • CSS3 • Vanilla JS • Spring Boot + FastAPI Ready</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config/api-config.js"></script>
+  <script src="js/services/api-service.js"></script>
+  <script src="js/ui-state.js"></script>
+  <script src="js/services/auth-service.js"></script>
+  <script src="js/services/product-service.js"></script>
+  <script src="js/services/cart-service.js"></script>
+  <script src="js/services/customer-service.js"></script>
+  <script src="js/services/recommendation-service.js"></script>
+  <script src="js/services/order-service.js"></script>
+  <script src="js/pages/checkout.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      CheckoutPage.init();
+    });
+  </script>
+</body>
+</html>

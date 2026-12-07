@@ -1,0 +1,10 @@
+.git/
+.vscode/
+.idea/
+node_modules/
+.env
+.env.*
+*.md
+*.log
+Dockerfile
+docker-compose*.yml

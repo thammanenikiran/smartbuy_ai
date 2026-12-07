@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot & RAG Overview | SmartBuy AI Operations</title>
+  
+  <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/chatbot/chatbot-admin.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="admin-layout-wrapper">
+    
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="../dashboard.html" class="brand-logo" style="color: #fff; font-size: 1.15rem;">
+          <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <span>SmartBuy <span class="text-royal-blue">Admin</span></span>
+        </a>
+      </div>
+
+      <nav class="admin-sidebar-nav">
+        <!-- OVERVIEW -->
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Overview</div>
+          <a href="../dashboard.html" class="admin-nav-item" title="Dashboard Overview">
+            <i class="bi bi-grid-1x2"></i>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <!-- AI CHATBOT & RAG (ACTIVE GROUP) -->
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Chatbot & RAG</div>
+          <a href="overview.html" class="admin-nav-item active" title="Chatbot Overview">
+            <i class="bi bi-robot"></i>
+            <span>Chatbot Overview</span>
+          </a>
+          <a href="conversations.html" class="admin-nav-item" title="Customer Conversations">
+            <i class="bi bi-chat-dots"></i>
+            <span>Conversations</span>
+          </a>
+          <a href="knowledge-base.html" class="admin-nav-item" title="RAG Knowledge Base">
+            <i class="bi bi-journal-bookmark"></i>
+            <span>Knowledge Base</span>
+          </a>
+          <a href="support-inbox.html" class="admin-nav-item" title="Support Agent Queue">
+            <i class="bi bi-inbox"></i>
+            <span>Support Inbox</span>
+          </a>
+          <a href="analytics.html" class="admin-nav-item" title="Chatbot Analytics">
+            <i class="bi bi-graph-up"></i>
+            <span>Chatbot Analytics</span>
+          </a>
+          <a href="settings.html" class="admin-nav-item" title="Chatbot Settings">
+            <i class="bi bi-sliders"></i>
+            <span>Chatbot Settings</span>
+          </a>
+        </div>
+
+        <!-- OPERATIONS -->
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Operations</div>
+          <a href="../orders.html" class="admin-nav-item"><i class="bi bi-receipt"></i><span>Orders</span></a>
+          <a href="../customers.html" class="admin-nav-item"><i class="bi bi-people"></i><span>Customers</span></a>
+          <a href="../complaints.html" class="admin-nav-item"><i class="bi bi-headset"></i><span>Complaints</span></a>
+          <a href="../returns.html" class="admin-nav-item"><i class="bi bi-arrow-return-left"></i><span>Returns</span></a>
+        </div>
+
+        <!-- CATALOGUE -->
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Catalogue</div>
+          <a href="../products.html" class="admin-nav-item"><i class="bi bi-box-seam"></i><span>Products</span></a>
+          <a href="../categories.html" class="admin-nav-item"><i class="bi bi-tags"></i><span>Categories</span></a>
+          <a href="../inventory.html" class="admin-nav-item"><i class="bi bi-boxes"></i><span>Inventory</span></a>
+        </div>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="../../index.html" style="color: #94A3B8; display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem;">
+          <i class="bi bi-arrow-left"></i>
+          <span>Storefront</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <div class="admin-main-viewport">
+      
+      <!-- Topbar -->
+      <header class="admin-topbar">
+        <div class="admin-topbar-title">
+          <i class="bi bi-robot text-royal-blue me-2"></i>
+          <span>SmartBuy AI Assistant &bull; Operations & RAG Hub</span>
+        </div>
+        <div class="admin-topbar-actions" style="display: flex; align-items: center; gap: 1rem;">
+          <a href="../../chat.html" target="_blank" class="btn btn-outline-primary btn-sm" title="Preview Customer Chat">
+            <i class="bi bi-box-arrow-up-right"></i> Open Customer Chat
+          </a>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-sync-status">
+            <i class="bi bi-arrow-repeat"></i> Refresh Status
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <main class="admin-content-area" style="padding: 2rem;">
+        
+        <!-- Live System Connectivity Banner -->
+        <div class="cb-status-banner">
+          <div class="cb-status-item">
+            <span class="cb-status-indicator" id="llm-status-dot"></span>
+            <div>
+              <div class="cb-status-label">LLM Gateway</div>
+              <div class="cb-status-value" id="llm-status-text">Checking connection...</div>
+            </div>
+          </div>
+          <div class="cb-status-item">
+            <span class="cb-status-indicator" id="rag-status-dot"></span>
+            <div>
+              <div class="cb-status-label">RAG Vector Index</div>
+              <div class="cb-status-value" id="rag-status-text">Checking status...</div>
+            </div>
+          </div>
+          <div class="cb-status-item">
+            <span class="cb-status-indicator online"></span>
+            <div>
+              <div class="cb-status-label">Frontend Chatbot Engine</div>
+              <div class="cb-status-value">Active (v2.4)</div>
+            </div>
+          </div>
+          <div class="cb-status-item">
+            <a href="knowledge-base.html" class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-journal-check"></i> Manage Documents
+            </a>
+          </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="cb-kpi-grid">
+          <div class="cb-kpi-card">
+            <div class="cb-kpi-header">
+              <span>Total Conversations</span>
+              <div class="cb-kpi-icon blue"><i class="bi bi-chat-dots"></i></div>
+            </div>
+            <div class="cb-kpi-value" id="kpi-total-convs">0</div>
+            <div class="cb-kpi-meta"><i class="bi bi-info-circle"></i> Local customer sessions</div>
+          </div>
+
+          <div class="cb-kpi-card">
+            <div class="cb-kpi-header">
+              <span>Resolution Rate</span>
+              <div class="cb-kpi-icon green"><i class="bi bi-check-circle"></i></div>
+            </div>
+            <div class="cb-kpi-value" id="kpi-resolution-rate">--</div>
+            <div class="cb-kpi-meta">Awaiting backend telemetry</div>
+          </div>
+
+          <div class="cb-kpi-card">
+            <div class="cb-kpi-header">
+              <span>Human Escalations</span>
+              <div class="cb-kpi-icon amber"><i class="bi bi-person-headset"></i></div>
+            </div>
+            <div class="cb-kpi-value" id="kpi-escalations">0</div>
+            <div class="cb-kpi-meta">Transferred to support queue</div>
+          </div>
+
+          <div class="cb-kpi-card">
+            <div class="cb-kpi-header">
+              <span>Indexed Documents</span>
+              <div class="cb-kpi-icon purple"><i class="bi bi-journal-text"></i></div>
+            </div>
+            <div class="cb-kpi-value" id="kpi-docs-count">0</div>
+            <div class="cb-kpi-meta">RAG knowledge sources</div>
+          </div>
+        </div>
+
+        <!-- Two Column Layout: Quick Actions & Recent Sessions -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+          
+          <!-- Recent Conversations Table -->
+          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+              <h3 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">Recent Customer Inquiries</h3>
+              <a href="conversations.html" class="btn btn-outline-primary btn-sm">View All</a>
+            </div>
+
+            <div id="recent-convs-container">
+              <!-- Dynamically populated or honest empty state -->
+            </div>
+          </div>
+
+          <!-- RAG Status & Quick Shortcuts -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem;">
+              <h3 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem;">RAG Knowledge Actions</h3>
+              <p style="font-size: 0.875rem; color: #64748b; line-height: 1.5; margin-bottom: 1.25rem;">
+                Keep the vector search accurate by reindexing updated product catalogs and return policies.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <button type="button" class="btn btn-primary btn-sm w-100" id="btn-trigger-reindex">
+                  <i class="bi bi-arrow-repeat"></i> Trigger Vector Re-index
+                </button>
+                <a href="knowledge-base.html" class="btn btn-outline-secondary btn-sm w-100">
+                  <i class="bi bi-file-earmark-arrow-up"></i> Upload Policy Documents
+                </a>
+                <a href="settings.html" class="btn btn-outline-secondary btn-sm w-100">
+                  <i class="bi bi-sliders"></i> Chatbot Policy Thresholds
+                </a>
+              </div>
+            </div>
+
+            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem;">
+              <h3 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem;">Escalation Inbox Status</h3>
+              <p style="font-size: 0.875rem; color: #64748b; margin-bottom: 1rem;">
+                Human support agent queue: <strong id="pending-tickets-count">0 pending handovers</strong>
+              </p>
+              <a href="support-inbox.html" class="btn btn-outline-primary btn-sm w-100">
+                <i class="bi bi-inbox"></i> Open Support Queue
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../../js/services/api-service.js"></script>
+  <script src="../../js/services/chatbot-api.js"></script>
+  <script src="../../js/services/knowledge-base-api.js"></script>
+  <script src="../../js/services/support-api.js"></script>
+  <script src="../../js/chatbot/chatbot-config.js"></script>
+  <script src="../../js/chatbot/chatbot-validation.js"></script>
+  <script src="../../js/chatbot/chatbot-history.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const llmDot = document.getElementById('llm-status-dot');
+      const llmText = document.getElementById('llm-status-text');
+      const ragDot = document.getElementById('rag-status-dot');
+      const ragText = document.getElementById('rag-status-text');
+      const kpiTotalConvs = document.getElementById('kpi-total-convs');
+      const kpiEscalations = document.getElementById('kpi-escalations');
+      const recentConvsEl = document.getElementById('recent-convs-container');
+      const btnRefresh = document.getElementById('btn-sync-status');
+      const btnReindex = document.getElementById('btn-trigger-reindex');
+
+      async function refreshAll() {
+        // 1. Read real sessions from ChatbotHistory
+        const sessions = ChatbotHistory.getAllSessions();
+        kpiTotalConvs.textContent = sessions.length;
+
+        const escalated = sessions.filter(s => s.status === 'escalated');
+        kpiEscalations.textContent = escalated.length;
+
+        // Render recent inquiries table
+        if (sessions.length === 0) {
+          recentConvsEl.innerHTML = `
+            <div class="cb-empty-state">
+              <div class="cb-empty-icon"><i class="bi bi-chat-left-dots"></i></div>
+              <div class="cb-empty-title">No conversations recorded yet</div>
+              <div class="cb-empty-desc">When customers initiate inquiries via the floating widget or dedicated support desk, transcripts will display here.</div>
+            </div>
+          `;
+        } else {
+          recentConvsEl.innerHTML = `
+            <table class="cb-kb-table">
+              <thead>
+                <tr>
+                  <th>Customer Inquiry</th>
+                  <th>Messages</th>
+                  <th>Last Active</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sessions.slice(0, 5).map(s => `
+                  <tr>
+                    <td class="fw-semibold text-truncate" style="max-width: 220px;">${ChatbotValidation.sanitizeHtml(s.title)}</td>
+                    <td>${s.messages ? s.messages.length : 0}</td>
+                    <td>${new Date(s.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
+                    <td><span class="cb-badge ${s.status}">${s.status}</span></td>
+                    <td><a href="conversations.html?id=${s.id}" class="btn btn-sm btn-link p-0">Inspect</a></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          `;
+        }
+
+        // 2. Check Backend Health
+        try {
+          const isHealthy = await ChatbotApi.checkHealth();
+          if (isHealthy) {
+            llmDot.className = 'cb-status-indicator online';
+            llmText.textContent = 'Connected (Spring/FastAPI)';
+          } else {
+            llmDot.className = 'cb-status-indicator offline';
+            llmText.textContent = 'Offline (Awaiting Backend)';
+          }
+        } catch (e) {
+          llmDot.className = 'cb-status-indicator offline';
+          llmText.textContent = 'Disconnected';
+        }
+
+        // 3. Check RAG status
+        try {
+          const ragStatus = await KnowledgeBaseApi.getStatus();
+          if (ragStatus && ragStatus.data) {
+            ragDot.className = 'cb-status-indicator online';
+            ragText.textContent = 'Vector Index Ready';
+            if (ragStatus.data.documentCount !== undefined) {
+              document.getElementById('kpi-docs-count').textContent = ragStatus.data.documentCount;
+            }
+          } else {
+            ragDot.className = 'cb-status-indicator offline';
+            ragText.textContent = 'Standby (Offline)';
+          }
+        } catch (e) {
+          ragDot.className = 'cb-status-indicator offline';
+          ragText.textContent = 'Standby (Offline)';
+        }
+      }
+
+      btnRefresh.addEventListener('click', () => refreshAll());
+
+      btnReindex.addEventListener('click', async () => {
+        btnReindex.disabled = true;
+        btnReindex.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Reindexing...';
+        try {
+          await KnowledgeBaseApi.reindex();
+          alert('Reindexing triggered successfully.');
+        } catch (e) {
+          alert('RAG Service is offline. Start the Python FastAPI service on localhost:8000.');
+        } finally {
+          btnReindex.disabled = false;
+          btnReindex.innerHTML = '<i class="bi bi-arrow-repeat"></i> Trigger Vector Re-index';
+          refreshAll();
+        }
+      });
+
+      refreshAll();
+    });
+  </script>
+</body>
+</html>

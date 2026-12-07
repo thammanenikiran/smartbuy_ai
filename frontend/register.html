@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | SmartBuy AI - Neural E-Commerce</title>
+  <meta name="description" content="Register for a SmartBuy AI account to get personalized tech recommendations and seamless order tracking.">
+  
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="smart-navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo" title="SmartBuy AI Home">
+        <img src="assets/images/logo.svg" alt="SmartBuy AI" class="brand-logo-img">
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="recommendations.html" class="nav-link">
+          <i class="bi bi-stars text-royal-blue"></i> AI Recommendations
+        </a>
+        <a href="compare.html" class="nav-link">Compare</a>
+        <a href="wishlist.html" class="nav-link">Wishlist</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn-primary" style="font-size: 0.88rem; padding: 0.5rem 1.2rem;">
+          <i class="bi bi-person"></i>
+          <span>Sign In</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Registration Main Content -->
+  <main class="auth-page-wrapper">
+    <div class="auth-container">
+      <div class="auth-card">
+        
+        <div class="auth-header">
+          <img src="assets/images/logo-mark.svg" alt="SmartBuy AI" style="width: 52px; height: 52px; margin: 0 auto 1.25rem; display: block;">
+          <h1 class="auth-title">Create Account</h1>
+          <p class="auth-subtitle">Join SmartBuy AI to unlock algorithmic recommendations & instant express checkout.</p>
+        </div>
+
+        <!-- Alert Notification Box -->
+        <div id="auth-alert" class="auth-alert-box"></div>
+
+        <!-- Registration Form -->
+        <form id="register-form" class="auth-form" novalidate>
+          
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="reg-name" class="form-label">Full Name</label>
+            <div class="input-field-wrapper">
+              <i class="bi bi-person input-icon"></i>
+              <input type="text" id="reg-name" class="auth-input" placeholder="e.g. Alex Sharma" required autocomplete="name">
+            </div>
+            <div id="reg-name-error" class="field-error-msg"></div>
+          </div>
+
+          <!-- Email Address -->
+          <div class="form-group">
+            <label for="reg-email" class="form-label">Email Address</label>
+            <div class="input-field-wrapper">
+              <i class="bi bi-envelope input-icon"></i>
+              <input type="email" id="reg-email" class="auth-input" placeholder="name@domain.com" required autocomplete="email">
+            </div>
+            <div id="reg-email-error" class="field-error-msg"></div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="form-group">
+            <label for="reg-phone" class="form-label">Mobile Number (10-digit Indian) *</label>
+            <div class="input-field-wrapper">
+              <i class="bi bi-telephone input-icon"></i>
+              <input type="tel" id="reg-phone" class="auth-input" placeholder="e.g. 9876543210" required autocomplete="tel">
+            </div>
+            <div id="reg-phone-error" class="field-error-msg"></div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="reg-password" class="form-label">Password</label>
+            <div class="input-field-wrapper">
+              <i class="bi bi-lock input-icon"></i>
+              <input type="password" id="reg-password" class="auth-input" placeholder="Minimum 8 characters" required autocomplete="new-password">
+              <button type="button" class="btn-toggle-password" data-target="reg-password" title="Toggle password visibility">
+                <i class="bi bi-eye-fill"></i>
+              </button>
+            </div>
+            <div id="reg-password-error" class="field-error-msg"></div>
+
+            <!-- Real-time Password Strength Meter -->
+            <div class="password-strength-container">
+              <div class="strength-meter-bar">
+                <div id="strength-meter-fill" class="strength-meter-fill"></div>
+              </div>
+              <div class="strength-label">
+                <span>Security Level:</span>
+                <span id="strength-text" style="font-weight: 600;">Too weak</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label for="reg-confirm-password" class="form-label">Confirm Password</label>
+            <div class="input-field-wrapper">
+              <i class="bi bi-check2-circle input-icon"></i>
+              <input type="password" id="reg-confirm-password" class="auth-input" placeholder="Repeat your password" required autocomplete="new-password">
+              <button type="button" class="btn-toggle-password" data-target="reg-confirm-password" title="Toggle password visibility">
+                <i class="bi bi-eye-fill"></i>
+              </button>
+            </div>
+            <div id="reg-confirm-password-error" class="field-error-msg"></div>
+          </div>
+
+          <!-- Terms Checkbox -->
+          <div class="form-group" style="margin-top: 0.25rem;">
+            <label class="custom-checkbox-label" style="font-size: 0.85rem; line-height: 1.4;">
+              <input type="checkbox" id="reg-terms" required>
+              <span>I agree to the <a href="#" style="color: var(--primary); font-weight: 600;">Terms of Service</a> and <a href="#" style="color: var(--primary); font-weight: 600;">Privacy Policy</a></span>
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="btn-register-submit" class="btn-auth-submit">
+            <span>Create Account</span>
+            <i class="bi bi-arrow-right"></i>
+          </button>
+        </form>
+
+        <!-- Footer Prompt -->
+        <div class="auth-footer-prompt">
+          Already have an account? <a href="login.html">Sign In Here</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="smart-footer" style="padding: 2.5rem 0 1.5rem;">
+    <div class="container footer-bottom" style="padding-top: 0; border-top: none; justify-content: center;">
+      <div>© 2026 SmartBuy AI Systems Inc. All rights reserved. • Protected by Spring Security</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config/api-config.js"></script>
+  <script src="js/services/api-service.js"></script>
+  <script src="js/ui-state.js"></script>
+  <script src="js/services/auth-service.js"></script>
+  <script src="js/pages/auth.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      AuthPage.init();
+    });
+  </script>
+</body>
+</html>

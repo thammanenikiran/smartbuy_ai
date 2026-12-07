@@ -1,0 +1,10 @@
+# Explicit Local Development Compose Override
+# Usage: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+# (Or configure SPRING_PROFILES_ACTIVE=dev in local .env for plain `docker compose up -d --build`)
+services:
+  backend:
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      AUTH_AUTO_ACTIVATE_ON_REGISTER: "true"
+      OTP_ENABLED: "false"
+      DEV_ACTIVATE_PENDING_CUSTOMERS: "true"

@@ -1,0 +1,413 @@
+/* ==========================================================================
+   SMARTBUY AI - Chatbot Message Bubbles, RAG Sources & Workflows
+   Clean 2D Flat Design | High-Contrast Typography | Responsive
+   ========================================================================== */
+
+/* Message Item Container */
+.chat-msg-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 86%;
+  animation: fadeInMsg 0.15s ease;
+}
+
+@keyframes fadeInMsg {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-msg-row.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.chat-msg-row.assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.chat-msg-row.system {
+  align-self: center;
+  max-width: 95%;
+  text-align: center;
+}
+
+/* User Message Bubble */
+.chat-bubble-user {
+  background: #2563EB;
+  color: #FFFFFF;
+  padding: 0.75rem 1rem;
+  border-radius: 14px 14px 3px 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  word-break: break-word;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Assistant Message Bubble */
+.chat-bubble-assistant {
+  background: #FFFFFF;
+  color: var(--text-primary, #111827);
+  padding: 0.85rem 1.05rem;
+  border-radius: 14px 14px 14px 3px;
+  border: 1px solid var(--border-color, #E2E8F0);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  word-break: break-word;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.chat-bubble-assistant p {
+  margin-bottom: 0.65rem;
+}
+
+.chat-bubble-assistant p:last-child {
+  margin-bottom: 0;
+}
+
+.chat-bubble-assistant ul, .chat-bubble-assistant ol {
+  margin: 0.4rem 0 0.65rem 1.25rem;
+}
+
+.chat-bubble-assistant li {
+  margin-bottom: 0.25rem;
+}
+
+.chat-bubble-assistant code {
+  background: #F1F5F9;
+  color: #2563EB;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-family: monospace;
+}
+
+/* System Message Banner */
+.chat-bubble-system {
+  background: #F1F5F9;
+  color: var(--text-secondary, #475569);
+  padding: 0.5rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.25rem 0;
+}
+
+/* Timestamp & Status Metadata */
+.chat-msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--text-muted, #94A3B8);
+  margin-top: 0.3rem;
+  padding: 0 0.25rem;
+}
+
+/* Attached Media / Documents in User Message */
+.chat-msg-attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.user-attachment-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   RAG KNOWLEDGE RETRIEVAL SOURCE CITATIONS
+   Only rendered when actual retrieved source documents are returned.
+   ========================================================================== */
+.rag-sources-container {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border-color, #E2E8F0);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.rag-sources-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted, #64748B);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.rag-source-reference {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.55rem;
+  background: #F8FAFC;
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: #2563EB;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.rag-source-reference:hover {
+  background: #EFF6FF;
+  border-color: #2563EB;
+}
+
+/* Confidence Score Badge (Visible when available in future RAG output) */
+.rag-confidence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: #ECFDF5;
+  color: #059669;
+}
+
+/* ==========================================================================
+   MESSAGE ACTION CONTROLS (FEEDBACK, COPY, RETRY, REGENERATE)
+   ========================================================================== */
+.chat-msg-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.msg-action-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted, #94A3B8);
+  font-size: 0.8rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: all 0.15s ease;
+}
+
+.msg-action-btn:hover {
+  background: #FFFFFF;
+  color: #2563EB;
+}
+
+.msg-action-btn.active-thumb {
+  color: #2563EB;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   WORKFLOW INTERACTIVE ACTION CARDS
+   (Order Lookup, Return Filing, Complaint Submit, Escalation Hand-off)
+   ========================================================================== */
+.chat-workflow-card {
+  margin-top: 0.75rem;
+  background: #F8FAFC;
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 10px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.workflow-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+}
+
+.workflow-input-field {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 6px;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.82rem;
+  color: var(--text-primary, #111827);
+}
+
+.workflow-input-field:focus {
+  border-color: #2563EB;
+  outline: none;
+}
+
+.workflow-submit-btn {
+  background: #2563EB;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background 0.15s ease;
+}
+
+.workflow-submit-btn:hover {
+  background: #1D4ED8;
+}
+
+/* Human Escalation Transfer Card */
+.chat-escalation-card {
+  background: #EFF6FF;
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  border-radius: 10px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.escalation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  background: #DBEAFE;
+  color: #1D4ED8;
+  width: fit-content;
+}
+
+/* Suggested Question Chips (Quick Prompts) */
+.suggested-chips-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+.suggested-chips-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted, #64748B);
+  letter-spacing: 0.05em;
+}
+
+.suggested-chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.suggested-chip {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 9999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #2563EB;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.15s ease;
+}
+
+.suggested-chip:hover {
+  background: #EFF6FF;
+  border-color: #2563EB;
+  color: #1D4ED8;
+}
+
+/* Real Product Card (Rendered only when genuine product data is returned) */
+.chat-product-preview-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 8px;
+  padding: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.chat-product-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.chat-product-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-product-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-product-price {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2563EB;
+  margin-top: 0.15rem;
+}
+
+/* 2D Typing Indicator */
+.chat-typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.65rem 0.85rem;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.chat-typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #94A3B8;
+  animation: typingPulse 1.2s infinite ease-in-out;
+}
+
+.chat-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.chat-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingPulse {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1.1); background: #2563EB; }
+}

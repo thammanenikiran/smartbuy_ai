@@ -1,0 +1,75 @@
+# Build & Maven / Gradle outputs
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+*.class
+*.jar
+*.war
+*.ear
+.kotlin
+
+# Secrets, environment files & private keys (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+secrets/
+
+# Logs & runtime diagnostics
+*.log
+logs/
+frontend/*.log
+
+# Database dumps, customer data exports & local backups
+*.sql.gz
+*.dump
+*.bak
+*.csv
+backups/
+data/
+uploads/
+customer-data/
+
+# Node / Playwright E2E test outputs
+node_modules/
+e2e-tests/node_modules/
+e2e-tests/playwright-report/
+e2e-tests/test-results/
+e2e-tests/.runtime.json
+e2e-tests/backend-e2e.log
+
+# IDE & OS metadata
+.idea/
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+.apt_generated
+.springBeans
+.sts4-cache
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+.DS_Store
+Thumbs.db
+tmp/
+temp/

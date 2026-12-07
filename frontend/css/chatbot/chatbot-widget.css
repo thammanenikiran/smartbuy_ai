@@ -1,0 +1,151 @@
+/* ==========================================================================
+   SMARTBUY AI - Customer Support Chatbot Launcher & Docked Widget
+   Clean 2D Flat Design | Royal Blue (#2563EB) & White
+   Strictly zero 3D effects, zero WebGL, subtle transitions only.
+   ========================================================================== */
+
+/* Floating Launcher Container (Bottom Right) */
+.smart-chatbot-launcher {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1400;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  user-select: none;
+}
+
+/* Callout Attention Pill */
+.smart-chatbot-launcher-pill {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.smart-chatbot-launcher-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  color: #2563EB;
+}
+
+.smart-chatbot-launcher-pill .pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2563EB;
+}
+
+/* Launcher Circular Button */
+.smart-chatbot-launcher-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #2563EB;
+  color: #FFFFFF;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  transition: background 0.15s ease, transform 0.15s ease;
+  position: relative;
+}
+
+.smart-chatbot-launcher-btn:hover {
+  background: #1D4ED8;
+  transform: translateY(-2px);
+}
+
+.smart-chatbot-launcher-btn:active {
+  transform: translateY(0);
+}
+
+.smart-chatbot-launcher-btn .unread-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid #FFFFFF;
+}
+
+/* Minimized Docked Bar */
+.smart-chatbot-minimized-bar {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1400;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 12px;
+  padding: 0.65rem 1rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  display: none;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 260px;
+}
+
+.smart-chatbot-minimized-bar.active {
+  display: flex;
+}
+
+.minimized-bar-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+  flex: 1;
+}
+
+.minimized-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.minimized-bar-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color, #E2E8F0);
+  background: #F8FAFC;
+  color: var(--text-secondary, #475569);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.82rem;
+  transition: all 0.15s ease;
+}
+
+.minimized-bar-btn:hover {
+  background: #EFF6FF;
+  color: #2563EB;
+  border-color: #2563EB;
+}

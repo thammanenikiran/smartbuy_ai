@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Management | SmartBuy AI Operations</title>
+  
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg"><text y='.9em' font-size='90'>ðŸ’Ž</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <div class="admin-layout-wrapper" id="admin-deliveries-view">
+    
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="dashboard.html" class="brand-logo" style="color: #fff; font-size: 1.15rem;">
+          <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <span>SmartBuy <span class="text-royal-blue">Admin</span></span>
+        </a>
+      </div>
+
+      <nav class="admin-sidebar-nav">
+        <!-- OVERVIEW -->
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Overview</div>
+          <a href="dashboard.html" class="admin-nav-item" title="Dashboard Overview">
+            <i class="bi bi-grid-1x2"></i>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <!-- CATALOGUE -->
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Catalogue</div>
+          <a href="products.html" class="admin-nav-item" title="Product Management">
+            <i class="bi bi-box-seam"></i>
+            <span>Product Management</span>
+          </a>
+          <a href="categories.html" class="admin-nav-item" title="Category Management">
+            <i class="bi bi-tags"></i>
+            <span>Category Management</span>
+          </a>
+          <a href="inventory.html" class="admin-nav-item" title="Inventory Management">
+            <i class="bi bi-boxes"></i>
+            <span>Inventory Management</span>
+          </a>
+        </div>
+
+        <!-- OPERATIONS -->
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Operations</div>
+          <a href="orders.html" class="admin-nav-item" title="Order Management">
+            <i class="bi bi-receipt"></i>
+            <span>Order Management</span>
+          </a>
+          <a href="customers.html" class="admin-nav-item" title="Customer Management">
+            <i class="bi bi-people"></i>
+            <span>Customer Management</span>
+          </a>
+          <a href="deliveries.html" class="admin-nav-item active" title="Delivery Management">
+            <i class="bi bi-truck"></i>
+            <span>Delivery Management</span>
+          </a>
+          <a href="payments.html" class="admin-nav-item" title="Payment Management">
+            <i class="bi bi-credit-card"></i>
+            <span>Payment Management</span>
+          </a>
+        </div>
+
+        <!-- CUSTOMER SUPPORT -->
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Customer Support</div>
+          <a href="complaints.html" class="admin-nav-item" title="Complaint Management">
+            <i class="bi bi-headset"></i>
+            <span>Complaint Management</span>
+          </a>
+          <a href="returns.html" class="admin-nav-item" title="Return & Refund Management">
+            <i class="bi bi-arrow-return-left"></i>
+            <span>Return & Refund</span>
+          </a>
+          <a href="reviews.html" class="admin-nav-item" title="Review Management">
+            <i class="bi bi-star-half"></i>
+            <span>Review Management</span>
+          </a>
+          <a href="notifications.html" class="admin-nav-item" title="Notification Management">
+            <i class="bi bi-bell"></i>
+            <span>Notification Mgmt</span>
+          </a>
+        </div>
+
+                <!-- CHATBOT & RAG -->
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">AI Chatbot & RAG</div>
+          <a href="chatbot/overview.html" class="admin-nav-item" title="Chatbot Overview">
+            <i class="bi bi-robot"></i>
+            <span>Chatbot Overview</span>
+          </a>
+          <a href="chatbot/conversations.html" class="admin-nav-item" title="Customer Conversations">
+            <i class="bi bi-chat-dots"></i>
+            <span>Conversations</span>
+          </a>
+          <a href="chatbot/knowledge-base.html" class="admin-nav-item" title="Knowledge Base (RAG)">
+            <i class="bi bi-journal-bookmark"></i>
+            <span>Knowledge Base</span>
+          </a>
+          <a href="chatbot/support-inbox.html" class="admin-nav-item" title="Support Inbox">
+            <i class="bi bi-inbox"></i>
+            <span>Support Inbox</span>
+          </a>
+        </div>
+
+        <!-- INTELLIGENCE -->
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Intelligence</div>
+          <a href="ai-analytics.html" class="admin-nav-item" title="AI Recommendation Analytics">
+            <i class="bi bi-cpu"></i>
+            <span>AI Analytics</span>
+          </a>
+          <a href="reports.html" class="admin-nav-item" title="Reports and Analytics">
+            <i class="bi bi-file-earmark-bar-graph"></i>
+            <span>Reports & Analytics</span>
+          </a>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="admin-sidebar-group">
+          <div class="admin-sidebar-group-title">Settings</div>
+          <a href="profile.html" class="admin-nav-item" title="Admin Profile">
+            <i class="bi bi-person-circle"></i>
+            <span>Admin Profile</span>
+          </a>
+          <a href="settings.html" class="admin-nav-item" title="Admin Settings">
+            <i class="bi bi-gear"></i>
+            <span>Admin Settings</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="../index.html" style="color: #94A3B8; display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem;">
+          <i class="bi bi-arrow-left"></i>
+          <span>Storefront</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <div class="admin-main-viewport">
+      
+      <!-- Topbar -->
+      <header class="admin-topbar">
+        <div class="admin-topbar-title">
+          <i class="bi bi-truck text-royal-blue"></i>
+          <span>Logistics & Delivery Fleet</span>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div class="backend-status-pill offline" title="Spring Boot Status">
+            <span class="status-dot"></span>
+            <span>Checking API...</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main style="padding: 2rem; flex: 1;">
+        
+        <div class="admin-card-container">
+          <div class="admin-card-header">
+            <div class="admin-card-title">
+              Consignment & Delivery Tracking
+            </div>
+            <span style="font-size: 0.82rem; color: #64748B;">Couriers & Fulfillment Schema</span>
+          </div>
+
+          <table class="admin-data-table">
+            <thead>
+              <tr>
+                <th>Consignment #</th>
+                <th>Order Ref</th>
+                <th>Carrier Partner</th>
+                <th>Destination</th>
+                <th>Estimated Arrival</th>
+                <th>Transit Status</th>
+                <th>Update Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-deliveries-table">
+              <!-- Dynamically populated via AdminDashboard.initDeliveries() -->
+            </tbody>
+          </table>
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- General Detail Drawer & Overlay -->
+  <div class="admin-drawer-overlay" id="admin-general-drawer-overlay"></div>
+  <aside class="admin-detail-drawer" id="admin-general-drawer">
+    <div class="admin-drawer-header">
+      <h3 id="drawer-title" style="font-size: 1.05rem; font-weight: 700; color: #0F172A;">Details</h3>
+      <button id="btn-close-general-drawer" style="color: #64748B; font-size: 1.1rem;"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="admin-drawer-body" id="drawer-content"></div>
+  </aside>
+
+  <!-- Scripts -->
+  <script src="../js/config/api-config.js"></script>
+  <script src="../js/services/api-service.js"></script>
+  <script src="../js/ui-state.js"></script>
+  <script src="../js/services/auth-service.js"></script>
+  <script src="../js/services/admin-service.js"></script>
+  <script src="../js/pages/admin-dashboard.js"></script>
+</body>
+</html>
+

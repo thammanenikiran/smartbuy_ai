@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <!-- Favicon Squircle Tile -->
+  <rect width="48" height="48" rx="12" fill="#2563EB"/>
+  
+  <!-- Shopping Bag Handle -->
+  <path d="M18 19 V15 C18 11.686 20.686 9 24 9 C27.314 9 30 11.686 30 15 V19" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" fill="none"/>
+  
+  <!-- Shopping Bag Body -->
+  <path d="M12.5 18.5 H35.5 L33.9 36.2 C33.72 38.3 31.95 40 29.85 40 H18.15 C16.05 40 14.28 38.3 14.1 36.2 L12.5 18.5 Z" fill="#FFFFFF"/>
+  
+  <!-- AI Sparkle Core -->
+  <path d="M24 23 C24 26.2 21.6 28.5 18.5 28.5 C21.6 28.5 24 30.8 24 34 C24 30.8 26.4 28.5 29.5 28.5 C26.4 28.5 24 26.2 24 23 Z" fill="#2563EB"/>
+  
+  <!-- Intelligent Sparkle Accent -->
+  <path d="M36 8 C36 10.5 34.2 12.2 32 12.2 C34.2 12.2 36 13.9 36 16.4 C36 13.9 37.8 12.2 40 12.2 C37.8 12.2 36 10.5 36 8 Z" fill="#93C5FD"/>
+</svg>
