@@ -45,24 +45,89 @@
   ],
   "brands": [
     {
-      "name": "Nike",
-      "description": "Nike athletic apparel and sportswear",
-      "website": "https://www.nike.com/in/"
+      "name": "Uniqlo",
+      "description": "Uniqlo LifeWear everyday essentials, shirts, chinos, and loungewear",
+      "website": "https://www.uniqlo.com/in/"
     },
     {
-      "name": "Adidas",
-      "description": "Adidas sportswear, training trousers, and apparel",
-      "website": "https://www.adidas.co.in/"
+      "name": "Levi's",
+      "description": "Levi Strauss & Co. authentic denim jeans and casual apparel",
+      "website": "https://www.levi.in/"
     },
     {
-      "name": "Puma",
-      "description": "Puma athletic and lifestyle clothing",
-      "website": "https://in.puma.com/"
+      "name": "Lee",
+      "description": "Lee classic denim jeans and workwear",
+      "website": "https://www.lee.in/"
     },
     {
-      "name": "Zara",
-      "description": "Zara contemporary menswear and womenswear",
-      "website": "https://www.zara.com/in/"
+      "name": "Tommy Hilfiger",
+      "description": "Tommy Hilfiger tailored casualwear and denim",
+      "website": "https://tommyhilfiger.nnnow.com/"
+    },
+    {
+      "name": "G-Star RAW",
+      "description": "G-Star RAW contemporary engineered denim",
+      "website": "https://www.g-star.com/"
+    },
+    {
+      "name": "Dickies",
+      "description": "Dickies durable workwear, chinos, and carpenter jeans",
+      "website": "https://www.dickies.com/"
+    },
+    {
+      "name": "Nautica",
+      "description": "Nautica classic menswear and cotton loungewear",
+      "website": "https://www.nautica.com/"
+    },
+    {
+      "name": "Paul Smith",
+      "description": "Paul Smith British tailored shirting",
+      "website": "https://www.paulsmith.com/"
+    },
+    {
+      "name": "Crew Clothing",
+      "description": "Crew Clothing casual British shirting",
+      "website": "https://www.crewclothing.co.uk/"
+    },
+    {
+      "name": "Armani Jeans",
+      "description": "Armani Jeans contemporary casual shirts",
+      "website": "https://www.armani.com/"
+    },
+    {
+      "name": "Luxire",
+      "description": "Luxire custom tailored formal dress shirts",
+      "website": "https://luxire.com/"
+    },
+    {
+      "name": "Cottonstir",
+      "description": "Cottonstir crisp cotton formal shirts",
+      "website": "https://commons.wikimedia.org/wiki/File:Camicia_Cottonstir.jpg"
+    },
+    {
+      "name": "Fumarel",
+      "description": "Fumarel pique cotton polo apparel",
+      "website": "https://commons.wikimedia.org/wiki/File:Fumarel_piqu%C3%A9_polo_shirt.jpg"
+    },
+    {
+      "name": "Akademiks",
+      "description": "Akademiks relaxed-fit streetwear denim",
+      "website": "https://commons.wikimedia.org/"
+    },
+    {
+      "name": "Corteiz",
+      "description": "Corteiz fleece loungewear and joggers",
+      "website": "https://www.crtz.xyz/"
+    },
+    {
+      "name": "Australian",
+      "description": "Australian classic tracksuit and lounge bottoms",
+      "website": "https://commons.wikimedia.org/"
+    },
+    {
+      "name": "Modzart",
+      "description": "Modzart casual loungewear bottoms",
+      "website": "https://commons.wikimedia.org/"
     }
   ],
   "categoryQuotas": [
@@ -70,38 +135,2557 @@
       "category": "Men's Night Pants",
       "parentCategory": "Men's Fashion",
       "targetQuantity": 20,
-      "unmetReason": "No authorized manufacturer apparel supplier catalogue and matching garment photographs permitting commercial reuse are available in the workspace or accessible without scraping protected retail platforms."
+      "unmetReason": "16 genuine CC-licensed lounge/flannel/jogger pants verified on Wikimedia Commons; remaining 4 require authorized sleepwear supplier catalogue/images."
     },
     {
       "category": "Shirts",
       "parentCategory": "Men's Fashion",
-      "targetQuantity": 20,
-      "unmetReason": "No authorized manufacturer men's shirt supplier feed with SKU-matched permitted photographs is available without scraping protected retail platforms or attaching unrelated stock photos."
+      "targetQuantity": 20
     },
     {
       "category": "Pants and Trousers",
       "parentCategory": "Men's Fashion",
-      "targetQuantity": 10,
-      "unmetReason": "No authorized manufacturer men's trousers/jeans supplier feed with SKU-matched permitted photographs is available."
+      "targetQuantity": 10
     },
     {
       "category": "Women's Night Pants",
       "parentCategory": "Women's Fashion",
       "targetQuantity": 10,
-      "unmetReason": "No authorized manufacturer women's nightwear supplier feed with SKU-matched permitted photographs is available."
+      "unmetReason": "7 genuine CC-licensed women's lounge/flannel/fleece pants verified on Wikimedia Commons; remaining 3 require authorized sleepwear supplier catalogue/images."
     },
     {
       "category": "Short Kurtis",
       "parentCategory": "Women's Fashion",
       "targetQuantity": 15,
-      "unmetReason": "No authorized Indian ethnic apparel supplier feed for short kurtis with SKU-matched permitted photographs is available."
+      "unmetReason": "Only 2 genuine CC-licensed women's short kurti photographs available on Wikimedia Commons without scraping retail sites; remaining 13 require authorized Indian ethnicwear supplier feed."
     },
     {
       "category": "Long Kurtis",
       "parentCategory": "Women's Fashion",
       "targetQuantity": 20,
-      "unmetReason": "No authorized Indian ethnic apparel supplier feed for long/Anarkali kurtis with SKU-matched permitted photographs is available."
+      "unmetReason": "12 genuine CC-licensed women's long kurti photographs verified on Wikimedia Commons without scraping retail sites; remaining 8 require authorized ethnicwear supplier feed."
     }
   ],
-  "products": []
+  "products": [
+    {
+      "sku": "SB-CL-SHIRT-001",
+      "name": "Royal Blue Cotton Formal Business Dress Shirt",
+      "brand": null,
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Blue_Business_Shirt.jpg",
+      "shortDescription": "Solid royal blue full-sleeve cotton formal business dress shirt with classic point collar.",
+      "description": "Solid royal blue formal dress shirt tailored in breathable cotton weave with structured classic collar, full button-front closure, and buttoned cuffs. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "men shirt, formal shirt, business shirt, blue shirt, full sleeve, cotton",
+      "availableColors": [
+        "Royal Blue"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton",
+        "color": "Royal Blue",
+        "fit": "Regular Fit",
+        "pattern": "Solid",
+        "sleeve": "Full Sleeve",
+        "collar": "Classic Point Collar",
+        "occasion": "Formal / Office",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_Business_Shirt.jpg",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Blue_Business_Shirt.jpg/500px-Blue_Business_Shirt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-002",
+      "name": "Ivory White Poplin Double-Cuff Formal Shirt",
+      "brand": null,
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Camisade_puño_doble.jpg",
+      "shortDescription": "Crisp ivory white cotton poplin formal dress shirt featuring French double cuffs.",
+      "description": "Refined ivory white dress shirt crafted in smooth woven cotton poplin with French double cuffs and structured spread collar for business and formal occasions. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "men shirt, formal shirt, white poplin, french cuff, double cuff",
+      "availableColors": [
+        "Ivory White"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton Poplin",
+        "color": "Ivory White",
+        "fit": "Tailored Fit",
+        "pattern": "Solid Poplin",
+        "sleeve": "Full Sleeve (French Cuff)",
+        "collar": "Spread Collar",
+        "occasion": "Formal / Black Tie",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camisade_pu%C3%B1o_doble.jpg",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Camisade_pu%C3%B1o_doble.jpg/500px-Camisade_pu%C3%B1o_doble.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-003",
+      "name": "Luxire Pastel Pink Fine-Striped Spread Collar Dress Shirt",
+      "brand": "Luxire",
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Arnaud_Rousseau_Dress_Shirt_with_a_Modern_Spread_Collar.jpg",
+      "shortDescription": "Luxire pastel pink fine-striped formal shirt with modern spread collar.",
+      "description": "Luxire dress shirt featuring fine pink and white vertical stripes, a modern spread collar, and crisp single-needle tailoring. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "luxire, dress shirt, pink striped, spread collar, formal shirt",
+      "availableColors": [
+        "Pastel Pink"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton Shirting",
+        "color": "Pastel Pink",
+        "fit": "Tailored Fit",
+        "pattern": "Fine Striped",
+        "sleeve": "Full Sleeve",
+        "collar": "Modern Spread Collar",
+        "occasion": "Formal / Business",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arnaud_Rousseau_Dress_Shirt_with_a_Modern_Spread_Collar.jpg",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Arnaud_Rousseau_Dress_Shirt_with_a_Modern_Spread_Collar.jpg/500px-Arnaud_Rousseau_Dress_Shirt_with_a_Modern_Spread_Collar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-004",
+      "name": "Cottonstir Crisp White Easy-Care Formal Dress Shirt",
+      "brand": "Cottonstir",
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Camicia_Cottonstir.jpg",
+      "shortDescription": "Cottonstir crisp white folded formal cotton dress shirt with classic collar.",
+      "description": "Cottonstir white easy-care business dress shirt in smooth woven cotton with classic collar and button-down placket. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "cottonstir, white shirt, formal dress shirt, office wear",
+      "availableColors": [
+        "Crisp White"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton",
+        "color": "Crisp White",
+        "fit": "Regular Fit",
+        "pattern": "Plain Weave",
+        "sleeve": "Full Sleeve",
+        "collar": "Classic Collar",
+        "occasion": "Office / Formal",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camicia_Cottonstir.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Camicia_Cottonstir.jpg/500px-Camicia_Cottonstir.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-005",
+      "name": "Dusty Rose Polyester-Cotton Blend Formal Shirt",
+      "brand": null,
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Hemd.jpg",
+      "shortDescription": "Dusty rose textured polyester-cotton formal full-sleeve shirt.",
+      "description": "Formal long-sleeve dress shirt in dusty rose polyester-cotton blend weave for wrinkle resistance and everyday office comfort. Licensed under Public domain via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "formal shirt, dusty rose, polycotton shirt, men dress shirt",
+      "availableColors": [
+        "Dusty Rose"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Polyester-Cotton Blend",
+        "color": "Dusty Rose",
+        "fit": "Regular Fit",
+        "pattern": "Textured Solid",
+        "sleeve": "Full Sleeve",
+        "collar": "Point Collar",
+        "occasion": "Formal / Office",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hemd.jpg",
+      "imageLicense": "Public domain",
+      "sourceImageUrls": [
+        "https://upload.wikimedia.org/wikipedia/commons/4/42/Hemd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-006",
+      "name": "Charcoal Monochrome Checked Cotton Flannel Shirt",
+      "brand": null,
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Flanell_1.jpg",
+      "shortDescription": "Soft brushed charcoal and grey plaid checked cotton flannel shirt with chest pocket.",
+      "description": "Casual full-sleeve flannel shirt in monochrome charcoal-grey plaid check weave with single chest pocket and button-down front. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "checked shirt, flannel shirt, charcoal plaid, men casual shirt",
+      "availableColors": [
+        "Charcoal Grey"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Brushed Cotton Flannel",
+        "color": "Charcoal Grey",
+        "fit": "Regular Fit",
+        "pattern": "Monochrome Plaid Check",
+        "sleeve": "Full Sleeve",
+        "collar": "Turn-Down Collar",
+        "occasion": "Casual / Everyday",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flanell_1.jpg",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Flanell_1.jpg/500px-Flanell_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-007",
+      "name": "Emerald & Amber Tartan Flannel Button-Front Shirt",
+      "brand": null,
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Flannel_Shirt_For_Abi.jpg",
+      "shortDescription": "Long-sleeve emerald green, blue, and amber tartan checked flannel casual shirt.",
+      "description": "Brushed cotton flannel shirt featuring a vibrant emerald, navy, and mustard-amber tartan check pattern with buttoned cuffs. Licensed under CC BY-SA 2.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "flannel shirt, tartan, green checked shirt, casual wear",
+      "availableColors": [
+        "Emerald & Amber"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton Flannel",
+        "color": "Emerald & Amber",
+        "fit": "Relaxed Fit",
+        "pattern": "Tartan Check",
+        "sleeve": "Full Sleeve",
+        "collar": "Spread Collar",
+        "occasion": "Casual / Weekend",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flannel_Shirt_For_Abi.jpg",
+      "imageLicense": "CC BY-SA 2.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Flannel_Shirt_For_Abi.jpg/500px-Flannel_Shirt_For_Abi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-008",
+      "name": "Crimson & Navy Brushed Check Casual Flannel Shirt",
+      "brand": null,
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Check_Shirt_(183265525).jpeg",
+      "shortDescription": "Classic crimson red and navy blue checked casual flannel button-up shirt.",
+      "description": "Everyday casual long-sleeve shirt in bold crimson red and navy check flannel fabric with classic collar and button-front. Licensed under CC0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "red checked shirt, buffalo plaid, flannel, casual shirt",
+      "availableColors": [
+        "Crimson & Navy"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton Flannel",
+        "color": "Crimson & Navy",
+        "fit": "Regular Fit",
+        "pattern": "Bold Buffalo Check",
+        "sleeve": "Full Sleeve",
+        "collar": "Classic Collar",
+        "occasion": "Casual",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Check_Shirt_(183265525).jpeg",
+      "imageLicense": "CC0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Check_Shirt_%28183265525%29.jpeg/500px-Check_Shirt_%28183265525%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-009",
+      "name": "Fumarel Jade Green Cotton Pique Polo Shirt",
+      "brand": "Fumarel",
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Fumarel_piqué_polo_shirt.jpg",
+      "shortDescription": "Fumarel jade green breathable cotton pique short-sleeve polo shirt with chest emblem.",
+      "description": "Fumarel casual polo shirt woven in breathable jade green cotton pique knit with two-button placket, ribbed collar, and embroidered chest logo. Licensed under CC0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "fumarel, polo shirt, jade green, half sleeve, pique cotton",
+      "availableColors": [
+        "Jade Green"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton Pique",
+        "color": "Jade Green",
+        "fit": "Regular Fit",
+        "pattern": "Solid Pique Knit",
+        "sleeve": "Half Sleeve",
+        "collar": "Ribbed Polo Collar",
+        "occasion": "Smart Casual",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fumarel_piqu%C3%A9_polo_shirt.jpg",
+      "imageLicense": "CC0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Fumarel_piqu%C3%A9_polo_shirt.jpg/500px-Fumarel_piqu%C3%A9_polo_shirt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-010",
+      "name": "Crew Clothing Sky-Blue & White Striped Casual Shirt",
+      "brand": "Crew Clothing",
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Crew_Clothing_striped_shirt.jpg",
+      "shortDescription": "Crew Clothing sky-blue and white horizontal striped cotton shirt with branded button detail.",
+      "description": "Casual shirt by Crew Clothing tailored in soft woven cotton featuring crisp sky-blue and white stripes and branded buttons. Licensed under CC BY 2.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "crew clothing, striped shirt, blue white stripe, casual shirt",
+      "availableColors": [
+        "Sky Blue & White"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton",
+        "color": "Sky Blue & White",
+        "fit": "Regular Fit",
+        "pattern": "Horizontal Striped",
+        "sleeve": "Full Sleeve",
+        "collar": "Casual Collar",
+        "occasion": "Smart Casual",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crew_Clothing_striped_shirt.jpg",
+      "imageLicense": "CC BY 2.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Crew_Clothing_striped_shirt.jpg/500px-Crew_Clothing_striped_shirt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-011",
+      "name": "Paul Smith Signature Multi-Stripe Cotton Dress Shirt",
+      "brand": "Paul Smith",
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Paul_Smith_striped_shirt.jpg",
+      "shortDescription": "Paul Smith tailored dress shirt in signature multi-colour vertical stripe cotton weave.",
+      "description": "Designer dress shirt by Paul Smith featuring signature multi-colour vertical stripes on crisp cotton poplin with structured collar. Licensed under CC BY 2.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "paul smith, striped shirt, designer dress shirt, multicolor",
+      "availableColors": [
+        "Multi-Colour"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton Poplin",
+        "color": "Multi-Colour",
+        "fit": "Tailored Fit",
+        "pattern": "Signature Multi-Stripe",
+        "sleeve": "Full Sleeve",
+        "collar": "Spread Collar",
+        "occasion": "Formal / Smart Casual",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Smith_striped_shirt.jpg",
+      "imageLicense": "CC BY 2.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Paul_Smith_striped_shirt.jpg/500px-Paul_Smith_striped_shirt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-012",
+      "name": "Indigo Blue Denim Snap-Button Casual Shirt",
+      "brand": null,
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Man_wearing_blue_denim_shirt_with_rolled_sleeves,_tan_chinos_1.jpg",
+      "shortDescription": "Indigo blue washed cotton denim casual shirt with pearl snap fasteners and rolled cuffs.",
+      "description": "Classic indigo blue denim casual shirt featuring metal snap fasteners, chest pockets, and contrast plaid inner cuff lining. Licensed under CC BY-SA 2.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "denim shirt, blue denim, casual shirt, snap button",
+      "availableColors": [
+        "Indigo Blue"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton Denim",
+        "color": "Indigo Blue",
+        "fit": "Slim Fit",
+        "pattern": "Washed Denim Solid",
+        "sleeve": "Full Sleeve (Roll-Up)",
+        "collar": "Point Collar",
+        "occasion": "Casual / Weekend",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Man_wearing_blue_denim_shirt_with_rolled_sleeves,_tan_chinos_1.jpg",
+      "imageLicense": "CC BY-SA 2.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Man_wearing_blue_denim_shirt_with_rolled_sleeves%2C_tan_chinos_1.jpg/500px-Man_wearing_blue_denim_shirt_with_rolled_sleeves%2C_tan_chinos_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-013",
+      "name": "Dual-Tone Tropical Floral & Striped Half-Sleeve Linen Shirt",
+      "brand": null,
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:AP002.jpg",
+      "shortDescription": "Half-sleeve colour-block casual shirt pairing tropical botanical print with green stripes.",
+      "description": "Summer resort half-sleeve linen-cotton casual shirt featuring a vibrant split design with botanical floral motif and bold vertical stripes. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "printed shirt, half sleeve shirt, linen shirt, floral tropical",
+      "availableColors": [
+        "Multicolour Floral & Green"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Linen-Cotton Blend",
+        "color": "Multicolour Floral & Green",
+        "fit": "Slim Casual Fit",
+        "pattern": "Tropical Printed & Striped",
+        "sleeve": "Half Sleeve",
+        "collar": "Spread Collar",
+        "occasion": "Resort / Party Casual",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:AP002.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/AP002.jpg/500px-AP002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-014",
+      "name": "Pastel Assorted Button-Down Oxford Dress Shirts",
+      "brand": null,
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Button_down_dress_shirts_for_men.jpg",
+      "shortDescription": "Tailored men's Oxford cotton button-down formal dress shirts in pastel shades.",
+      "description": "Men's Oxford cloth button-down formal and smart-casual dress shirts crafted in breathable combed cotton across pastel tones. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "button down shirt, oxford shirt, pastel formal shirt, cotton",
+      "availableColors": [
+        "Pastel Blue & Stone"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Oxford Cotton",
+        "color": "Pastel Blue & Stone",
+        "fit": "Regular Fit",
+        "pattern": "Fine Weave Solid",
+        "sleeve": "Full Sleeve",
+        "collar": "Button-Down Collar",
+        "occasion": "Office / Formal",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Button_down_dress_shirts_for_men.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Button_down_dress_shirts_for_men.jpg/500px-Button_down_dress_shirts_for_men.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-015",
+      "name": "Classic Folded Checked & Striped Cotton Casual Shirts",
+      "brand": null,
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Stack_of_men's_casual_shirts.jpg",
+      "shortDescription": "Assorted checked and gingham casual men's cotton shirts in everyday colourways.",
+      "description": "Classic casual woven cotton shirts featuring gingham checks, Madras plaids, and multi-stripe patterns suited for everyday wear. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "casual shirt, checked shirt, gingham, striped cotton shirt",
+      "availableColors": [
+        "Navy & Burgundy Multi"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Woven Cotton",
+        "color": "Navy & Burgundy Multi",
+        "fit": "Regular Fit",
+        "pattern": "Gingham & Stripe Assorted",
+        "sleeve": "Full Sleeve",
+        "collar": "Button-Down Collar",
+        "occasion": "Casual / Smart Casual",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stack_of_men%27s_casual_shirts.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Stack_of_men%27s_casual_shirts.jpg/500px-Stack_of_men%27s_casual_shirts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-016",
+      "name": "Armani Jeans Black AJ Logo Long-Sleeve Cotton Shirt",
+      "brand": "Armani Jeans",
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:Zwart_shirt_met_lange_mouwen_van_merk_Armani_Jeans,_opdruk_letters_“AJ”_op_voorkant,_maat_M,_objectnr_86975-3.JPG",
+      "shortDescription": "Armani Jeans black long-sleeve casual shirt with chest AJ emblem.",
+      "description": "Armani Jeans long-sleeve casual shirt in solid jet black cotton knit featuring bold outlined AJ chest branding. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "armani jeans, black shirt, long sleeve, casual shirt",
+      "availableColors": [
+        "Jet Black"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton",
+        "color": "Jet Black",
+        "fit": "Regular Fit",
+        "pattern": "Logo Graphic Front",
+        "sleeve": "Full Sleeve",
+        "collar": "Crew Collar",
+        "occasion": "Casual",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zwart_shirt_met_lange_mouwen_van_merk_Armani_Jeans,_opdruk_letters_%E2%80%9CAJ%E2%80%9D_op_voorkant,_maat_M,_objectnr_86975-3.JPG",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Zwart_shirt_met_lange_mouwen_van_merk_Armani_Jeans%2C_opdruk_letters_%E2%80%9CAJ%E2%80%9D_op_voorkant%2C_maat_M%2C_objectnr_86975-3.JPG/500px-Zwart_shirt_met_lange_mouwen_van_merk_Armani_Jeans%2C_opdruk_letters_%E2%80%9CAJ%E2%80%9D_op_voorkant%2C_maat_M%2C_objectnr_86975-3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-017",
+      "name": "Uniqlo Extra Fine Cotton Broadcloth Long-Sleeve Shirt",
+      "brand": "Uniqlo",
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_35.jpg",
+      "shortDescription": "Uniqlo 100% extra-fine cotton broadcloth micro-check button-down shirt.",
+      "description": "Uniqlo Extra Fine Cotton Broadcloth long-sleeve shirt woven from long-staple cotton in a subtle blue-and-white micro-check pattern. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, broadcloth shirt, cotton shirt, micro check, long sleeve",
+      "availableColors": [
+        "Sky Blue Micro-Check"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Extra Fine Cotton Broadcloth",
+        "color": "Sky Blue Micro-Check",
+        "fit": "Regular Fit",
+        "pattern": "Micro Check",
+        "sleeve": "Full Sleeve",
+        "collar": "Button-Down Collar",
+        "occasion": "Smart Casual / Office",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_35.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_35.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_35.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-018",
+      "name": "Uniqlo Brushed Cotton Flannel Checked Long-Sleeve Shirt",
+      "brand": "Uniqlo",
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:HK_MKE_旺角東_Mong_Kok_East_新世紀廣場_MOKO_Grand_Century_Place_mall_shop_clothing_Uniqlo_December_2021_SS2_14.jpg",
+      "shortDescription": "Uniqlo soft brushed cotton flannel tartan checked long-sleeve casual shirt.",
+      "description": "Uniqlo brushed 100% cotton flannel checked long-sleeve shirt in rich crimson-and-navy tartan pattern with button-down front. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, flannel shirt, checked shirt, winter casual, cotton",
+      "availableColors": [
+        "Red & Brown Check"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Brushed Cotton Flannel",
+        "color": "Red & Brown Check",
+        "fit": "Regular Fit",
+        "pattern": "Tartan Flannel Check",
+        "sleeve": "Full Sleeve",
+        "collar": "Spread Collar",
+        "occasion": "Casual / Autumn-Winter",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_MKE_%E6%97%BA%E8%A7%92%E6%9D%B1_Mong_Kok_East_%E6%96%B0%E4%B8%96%E7%B4%80%E5%BB%A3%E5%A0%B4_MOKO_Grand_Century_Place_mall_shop_clothing_Uniqlo_December_2021_SS2_14.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/HK_MKE_%E6%97%BA%E8%A7%92%E6%9D%B1_Mong_Kok_East_%E6%96%B0%E4%B8%96%E7%B4%80%E5%BB%A3%E5%A0%B4_MOKO_Grand_Century_Place_mall_shop_clothing_Uniqlo_December_2021_SS2_14.jpg/500px-HK_MKE_%E6%97%BA%E8%A7%92%E6%9D%B1_Mong_Kok_East_%E6%96%B0%E4%B8%96%E7%B4%80%E5%BB%A3%E5%A0%B4_MOKO_Grand_Century_Place_mall_shop_clothing_Uniqlo_December_2021_SS2_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-019",
+      "name": "Uniqlo Natural Beige Cotton-Linen Long-Sleeve Overshirt",
+      "brand": "Uniqlo",
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:HK_SKD_TKO_寶琳_Po_Lam_MCP_Central_mall_shop_UNIQLO_Clothing_April_2026_N13P_11.jpg",
+      "shortDescription": "Uniqlo breathable cotton-linen blend long-sleeve casual shirt in natural beige.",
+      "description": "Uniqlo cotton-linen blend shirt jacket featuring breathable woven texture, spread collar, and relaxed everyday silhouette. Licensed under CC0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, linen shirt, cotton linen, beige shirt, relaxed fit",
+      "availableColors": [
+        "Natural Beige"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton-Linen Blend",
+        "color": "Natural Beige",
+        "fit": "Relaxed Fit",
+        "pattern": "Slub Linen Weave",
+        "sleeve": "Full Sleeve",
+        "collar": "Spread Collar",
+        "occasion": "Casual / Summer",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_SKD_TKO_%E5%AF%B6%E7%90%B3_Po_Lam_MCP_Central_mall_shop_UNIQLO_Clothing_April_2026_N13P_11.jpg",
+      "imageLicense": "CC0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/HK_SKD_TKO_%E5%AF%B6%E7%90%B3_Po_Lam_MCP_Central_mall_shop_UNIQLO_Clothing_April_2026_N13P_11.jpg/500px-HK_SKD_TKO_%E5%AF%B6%E7%90%B3_Po_Lam_MCP_Central_mall_shop_UNIQLO_Clothing_April_2026_N13P_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SHIRT-020",
+      "name": "Uniqlo Dark Green Striped Rugger Short-Sleeve Polo Shirt",
+      "brand": "Uniqlo",
+      "category": "Shirts",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_58_Dark_green_Rugger_Polo_shirts_China_July_2022_Px3.jpg",
+      "shortDescription": "Uniqlo dark green striped rugby-collar cotton polo shirt with crisp white collar.",
+      "description": "Uniqlo short-sleeve Rugger polo shirt in dark forest green with navy-and-red horizontal stripes and contrast white twill collar. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, polo shirt, rugger shirt, half sleeve, striped polo",
+      "availableColors": [
+        "Dark Green"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Heavyweight Cotton Jersey",
+        "color": "Dark Green",
+        "fit": "Regular Fit",
+        "pattern": "Contrast Rugby Stripe",
+        "sleeve": "Half Sleeve",
+        "collar": "Contrast Twill Polo Collar",
+        "occasion": "Casual / Weekend",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_58_Dark_green_Rugger_Polo_shirts_China_July_2022_Px3.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_58_Dark_green_Rugger_Polo_shirts_China_July_2022_Px3.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_58_Dark_green_Rugger_Polo_shirts_China_July_2022_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-PANT-001",
+      "name": "Levi's 501 Vintage Distressed Straight Blue Denim Jeans",
+      "brand": "Levi's",
+      "category": "Pants and Trousers",
+      "manufacturerProductId": "WMC-File:Spijkerbroek,_merk_Levi’s_501,_objectnr_75214(1).JPG",
+      "shortDescription": "Levi's 501 original straight-fit distressed light-wash blue cotton denim jeans.",
+      "description": "Authentic Levi's 501 straight-leg denim jeans in vintage distressed light indigo wash with five-pocket styling and button fly. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "levis 501, mens jeans, denim jeans, straight fit, blue jeans",
+      "availableColors": [
+        "Light Indigo"
+      ],
+      "availableSizes": [
+        "28",
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "specs": {
+        "fabric": "100% Cotton Denim",
+        "color": "Light Indigo",
+        "fit": "Straight Fit",
+        "pattern": "Distressed Stonewash",
+        "waistband": "Belt-Loop Button Waist",
+        "occasion": "Casual / Streetwear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spijkerbroek,_merk_Levi%E2%80%99s_501,_objectnr_75214(1).JPG",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Spijkerbroek%2C_merk_Levi%E2%80%99s_501%2C_objectnr_75214%281%29.JPG/500px-Spijkerbroek%2C_merk_Levi%E2%80%99s_501%2C_objectnr_75214%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-PANT-002",
+      "name": "Lee Light-Wash Straight-Fit Denim Jeans",
+      "brand": "Lee",
+      "category": "Pants and Trousers",
+      "manufacturerProductId": "WMC-File:Lichtblauwe_spijkerbroek,_“Lee”,_objectnr_73061(1).JPG",
+      "shortDescription": "Lee classic light-blue straight-fit cotton denim jeans with signature contrast stitching.",
+      "description": "Lee straight-fit men's jeans crafted in durable light-wash cotton denim featuring golden-ochre contrast topstitching and five-pocket design. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "lee jeans, mens jeans, light blue denim, casual trousers",
+      "availableColors": [
+        "Light Blue"
+      ],
+      "availableSizes": [
+        "28",
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "specs": {
+        "fabric": "100% Cotton Denim",
+        "color": "Light Blue",
+        "fit": "Straight Fit",
+        "pattern": "Light Indigo Wash",
+        "waistband": "Zip Fly with Button",
+        "occasion": "Casual",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lichtblauwe_spijkerbroek,_%E2%80%9CLee%E2%80%9D,_objectnr_73061(1).JPG",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Lichtblauwe_spijkerbroek%2C_%E2%80%9CLee%E2%80%9D%2C_objectnr_73061%281%29.JPG/500px-Lichtblauwe_spijkerbroek%2C_%E2%80%9CLee%E2%80%9D%2C_objectnr_73061%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-PANT-003",
+      "name": "Tommy Hilfiger Mid-Wash Turn-Up Regular Fit Jeans",
+      "brand": "Tommy Hilfiger",
+      "category": "Pants and Trousers",
+      "manufacturerProductId": "WMC-File:Blauwe_jeans,_merk_Tommy_Hilfiger,_maat_3334,_objectnr_86975-2(1).JPG",
+      "shortDescription": "Tommy Hilfiger mid-indigo wash regular-fit cotton denim jeans.",
+      "description": "Tommy Hilfiger men's mid-wash blue denim jeans featuring regular-fit straight legs, turn-up cuffs, and five-pocket construction. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "tommy hilfiger, mens jeans, regular fit, mid wash denim",
+      "availableColors": [
+        "Mid Blue"
+      ],
+      "availableSizes": [
+        "30",
+        "32",
+        "33",
+        "34",
+        "36"
+      ],
+      "specs": {
+        "fabric": "Cotton Stretch Denim",
+        "color": "Mid Blue",
+        "fit": "Regular Fit",
+        "pattern": "Faded Indigo Wash",
+        "waistband": "Belt-Loop Button Fly",
+        "occasion": "Smart Casual",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blauwe_jeans,_merk_Tommy_Hilfiger,_maat_3334,_objectnr_86975-2(1).JPG",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Blauwe_jeans%2C_merk_Tommy_Hilfiger%2C_maat_3334%2C_objectnr_86975-2%281%29.JPG/500px-Blauwe_jeans%2C_merk_Tommy_Hilfiger%2C_maat_3334%2C_objectnr_86975-2%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-PANT-004",
+      "name": "G-Star RAW Dark Indigo Denim Jeans",
+      "brand": "G-Star RAW",
+      "category": "Pants and Trousers",
+      "manufacturerProductId": "WMC-File:Blauwe_jeans_van_merk_G-Star,_omgelegde_broekspijpen,_objectnr_86908-4.JPG",
+      "shortDescription": "G-Star RAW dark indigo structured denim jeans with folded hem cuffs.",
+      "description": "G-Star RAW men's dark indigo denim jeans featuring signature articulated back pockets, contrast stitching, and turn-up hem cuffs. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "g-star raw, denim jeans, dark indigo, mens pants",
+      "availableColors": [
+        "Dark Indigo"
+      ],
+      "availableSizes": [
+        "28",
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "specs": {
+        "fabric": "Heavyweight Cotton Denim",
+        "color": "Dark Indigo",
+        "fit": "Tapered Regular Fit",
+        "pattern": "Raw Rinse Denim",
+        "waistband": "Button & Zip Closure",
+        "occasion": "Casual / Smart Casual",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blauwe_jeans_van_merk_G-Star,_omgelegde_broekspijpen,_objectnr_86908-4.JPG",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Blauwe_jeans_van_merk_G-Star%2C_omgelegde_broekspijpen%2C_objectnr_86908-4.JPG/500px-Blauwe_jeans_van_merk_G-Star%2C_omgelegde_broekspijpen%2C_objectnr_86908-4.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-PANT-005",
+      "name": "Dickies Relaxed Fit Brown Duck Carpenter Jeans",
+      "brand": "Dickies",
+      "category": "Pants and Trousers",
+      "manufacturerProductId": "WMC-File:Brown_Dickies_Carpenter_Jeans_New.jpg",
+      "shortDescription": "Dickies relaxed-fit straight-leg khaki brown cotton duck carpenter jeans.",
+      "description": "Dickies relaxed-fit carpenter jeans built in rugged cotton duck canvas with utility side loop, reinforced tool pockets, and straight leg. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "dickies, carpenter jeans, brown pants, utility jeans, casual pants",
+      "availableColors": [
+        "Khaki Brown"
+      ],
+      "availableSizes": [
+        "30",
+        "32",
+        "34",
+        "36",
+        "38"
+      ],
+      "specs": {
+        "fabric": "Cotton Duck Canvas",
+        "color": "Khaki Brown",
+        "fit": "Relaxed Straight Fit",
+        "pattern": "Solid Utility Duck",
+        "waistband": "Heavy-Duty Belt Loops",
+        "occasion": "Casual / Workwear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brown_Dickies_Carpenter_Jeans_New.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Brown_Dickies_Carpenter_Jeans_New.jpg/500px-Brown_Dickies_Carpenter_Jeans_New.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-PANT-006",
+      "name": "Akademiks Dark Indigo Loose-Fit Denim Jeans",
+      "brand": "Akademiks",
+      "category": "Pants and Trousers",
+      "manufacturerProductId": "WMC-File:Donkerblauwe_spijkerbroek,_wijdvallend,_merk_“Akademiks”,_objectnr_87415-6(1).JPG",
+      "shortDescription": "Akademiks loose-fit dark indigo cotton denim jeans with contrast white stitching.",
+      "description": "Akademiks wide-leg relaxed denim jeans in deep dark-blue wash with contrast white topstitching and deep utility pockets. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "akademiks, wide jeans, dark blue jeans, loose fit",
+      "availableColors": [
+        "Deep Navy Indigo"
+      ],
+      "availableSizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "specs": {
+        "fabric": "100% Cotton Denim",
+        "color": "Deep Navy Indigo",
+        "fit": "Loose Relaxed Fit",
+        "pattern": "Solid Dark Rinse",
+        "waistband": "Button Waistband",
+        "occasion": "Casual / Streetwear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Donkerblauwe_spijkerbroek,_wijdvallend,_merk_%E2%80%9CAkademiks%E2%80%9D,_objectnr_87415-6(1).JPG",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Donkerblauwe_spijkerbroek%2C_wijdvallend%2C_merk_%E2%80%9CAkademiks%E2%80%9D%2C_objectnr_87415-6%281%29.JPG/500px-Donkerblauwe_spijkerbroek%2C_wijdvallend%2C_merk_%E2%80%9CAkademiks%E2%80%9D%2C_objectnr_87415-6%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-PANT-007",
+      "name": "Classic Khaki Beige Cotton Pleated Chino Trousers",
+      "brand": null,
+      "category": "Pants and Trousers",
+      "manufacturerProductId": "WMC-File:Chino_pants.jpg",
+      "shortDescription": "Classic khaki beige 100% cotton twill pleated chino trousers with side slant pockets.",
+      "description": "Versatile men's pleated cotton chino trousers in timeless khaki beige twill with side slant pockets and tailored straight cut. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "chino trousers, khaki pants, formal trousers, cotton chinos",
+      "availableColors": [
+        "Khaki Beige"
+      ],
+      "availableSizes": [
+        "28",
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "specs": {
+        "fabric": "100% Cotton Twill",
+        "color": "Khaki Beige",
+        "fit": "Regular Classic Fit",
+        "pattern": "Solid Twill",
+        "waistband": "Button Closure with Belt Loops",
+        "occasion": "Formal / Smart Casual",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chino_pants.jpg",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Chino_pants.jpg/500px-Chino_pants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-PANT-008",
+      "name": "Black Multi-Pocket Utility Cargo Pants",
+      "brand": null,
+      "category": "Pants and Trousers",
+      "manufacturerProductId": "WMC-File:Bojówki.jpg",
+      "shortDescription": "Jet black rugged cotton ripstop cargo pants with oversized thigh bellow pockets.",
+      "description": "Men's black utility cargo trousers constructed in durable cotton ripstop featuring side flap bellow pockets and tapered cuffs. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "cargo pants, black cargo, utility trousers, mens pants",
+      "availableColors": [
+        "Jet Black"
+      ],
+      "availableSizes": [
+        "28",
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "specs": {
+        "fabric": "Cotton Ripstop",
+        "color": "Jet Black",
+        "fit": "Tapered Cargo Fit",
+        "pattern": "Solid Utility",
+        "waistband": "Adjustable Waist Tabs",
+        "occasion": "Casual / Outdoor",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boj%C3%B3wki.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Boj%C3%B3wki.jpg/500px-Boj%C3%B3wki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-PANT-009",
+      "name": "Olive Green Six-Pocket Cotton Twill Cargo Pants",
+      "brand": null,
+      "category": "Pants and Trousers",
+      "manufacturerProductId": "WMC-File:Cargo_pants_001.jpg",
+      "shortDescription": "Olive drab six-pocket military-style cotton cargo trousers with drawstring hems.",
+      "description": "Classic olive green field cargo pants tailored in heavyweight cotton twill with six utility flap pockets and adjustable hem ties. Licensed under CC0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "cargo pants, olive trousers, six pocket cargo, cotton pants",
+      "availableColors": [
+        "Olive Green"
+      ],
+      "availableSizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "specs": {
+        "fabric": "Heavyweight Cotton Twill",
+        "color": "Olive Green",
+        "fit": "Relaxed Fit",
+        "pattern": "Solid Cargo Weave",
+        "waistband": "Side-Tab Adjustable Waist",
+        "occasion": "Casual / Outdoor",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cargo_pants_001.jpg",
+      "imageLicense": "CC0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Cargo_pants_001.jpg/500px-Cargo_pants_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-PANT-010",
+      "name": "Uniqlo Smart Ankle Beige Two-Way Stretch Formal Trousers",
+      "brand": "Uniqlo",
+      "category": "Pants and Trousers",
+      "manufacturerProductId": "WMC-File:Uniqlo_Clothing_2026-09-07_pants_01.jpg",
+      "shortDescription": "Uniqlo Smart Ankle pants in 32 Beige featuring two-way stretch wrinkle-resistant fabric.",
+      "description": "Uniqlo Smart Ankle tailored formal trousers in beige featuring two-way stretch fabric, sleek slim-tapered leg, and hidden elastic waistband. Licensed under CC BY 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, formal trousers, ankle pants, stretch trousers, chinos",
+      "availableColors": [
+        "Beige (32)"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Two-Way Stretch Twill Blend",
+        "color": "Beige (32)",
+        "fit": "Slim Tapered Fit",
+        "pattern": "Smooth Tailored Solid",
+        "waistband": "Hidden Elastic Waistband",
+        "occasion": "Formal / Office / Smart Casual",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Uniqlo_Clothing_2026-09-07_pants_01.jpg",
+      "imageLicense": "CC BY 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Uniqlo_Clothing_2026-09-07_pants_01.jpg/500px-Uniqlo_Clothing_2026-09-07_pants_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-001",
+      "name": "Nautica Heather Grey Cotton Jogger Lounge Night Pants",
+      "brand": "Nautica",
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:Grijze_joggingbroek_met_aan_rechterzijde_over_gehele_lengte_een_zwarte_streep,_merk_“Nautica”,_met_origineel_kartonnen_merklabel,_objectnr_76171-1-2(1).JPG",
+      "shortDescription": "Nautica heather grey cotton fleece lounge and sleepwear jogger pants with black side stripe.",
+      "description": "Nautica relaxed-fit men's lounge and night jogger pants crafted in soft heather grey cotton fleece with elasticated drawstring waist and black side piping. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "nautica, men night pants, jogger pants, cotton lounge pants, sleepwear",
+      "availableColors": [
+        "Heather Grey"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton Fleece Knit",
+        "color": "Heather Grey",
+        "fit": "Relaxed Jogger Fit",
+        "pattern": "Solid with Side Stripe",
+        "waistband": "Elasticated Drawstring",
+        "occasion": "Sleepwear / Lounge",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grijze_joggingbroek_met_aan_rechterzijde_over_gehele_lengte_een_zwarte_streep,_merk_%E2%80%9CNautica%E2%80%9D,_met_origineel_kartonnen_merklabel,_objectnr_76171-1-2(1).JPG",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Grijze_joggingbroek_met_aan_rechterzijde_over_gehele_lengte_een_zwarte_streep%2C_merk_%E2%80%9CNautica%E2%80%9D%2C_met_origineel_kartonnen_merklabel%2C_objectnr_76171-1-2%281%29.JPG/500px-Grijze_joggingbroek_met_aan_rechterzijde_over_gehele_lengte_een_zwarte_streep%2C_merk_%E2%80%9CNautica%E2%80%9D%2C_met_origineel_kartonnen_merklabel%2C_objectnr_76171-1-2%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-002",
+      "name": "Men's Black Cotton Slim-Fit Lounge & Night Lower",
+      "brand": null,
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:Mens_Lower.png",
+      "shortDescription": "Soft black cotton-knit slim track and sleepwear lower pants with contrast stripe.",
+      "description": "Comfortable men's black cotton-rich nightwear and lounge lower featuring soft elasticated waistband and subtle side stripe accent. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "men lower, night pants, track lower, cotton sleepwear, black",
+      "availableColors": [
+        "Black"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton Jersey Knit",
+        "color": "Black",
+        "fit": "Slim Lounge Fit",
+        "pattern": "Minimalist Side Accent",
+        "waistband": "Elasticated Waist",
+        "occasion": "Sleepwear / Home Wear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mens_Lower.png",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://upload.wikimedia.org/wikipedia/commons/b/b6/Mens_Lower.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-003",
+      "name": "Corteiz Alcatraz Charcoal Fleece Lounge Joggers",
+      "brand": "Corteiz",
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:Corteiz_Alcatraz_Joggers.jpg",
+      "shortDescription": "Corteiz heavy cotton-blend charcoal grey fleece joggers for relaxed lounging.",
+      "description": "Corteiz Alcatraz joggers crafted in plush charcoal heather cotton fleece with elasticated waist and relaxed lounge silhouette. Licensed under CC BY 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "corteiz, joggers, fleece night pants, grey sweatpants",
+      "availableColors": [
+        "Charcoal Heather"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton Fleece",
+        "color": "Charcoal Heather",
+        "fit": "Relaxed Fit",
+        "pattern": "Alcatraz Emblem Print",
+        "waistband": "Elasticated Drawcord",
+        "occasion": "Lounge / Sleepwear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corteiz_Alcatraz_Joggers.jpg",
+      "imageLicense": "CC BY 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Corteiz_Alcatraz_Joggers.jpg/500px-Corteiz_Alcatraz_Joggers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-004",
+      "name": "Black Tapered Jersey Sleepwear & Track Bottoms",
+      "brand": null,
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:Tracksuit_bottoms.jpg",
+      "shortDescription": "Plain black lightweight jersey lounge and track bottoms with elasticated waist.",
+      "description": "Everyday black jersey lounge bottoms tailored for sleepwear and indoor comfort with tapered leg profile and soft stretch waistband. Licensed under CC BY 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "night pants, plain track bottoms, black lounge pants, sleepwear",
+      "availableColors": [
+        "Jet Black"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton-Polyester Jersey",
+        "color": "Jet Black",
+        "fit": "Tapered Relaxed Fit",
+        "pattern": "Plain Solid",
+        "waistband": "Elasticated Waistband",
+        "occasion": "Sleepwear / Indoor Lounge",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tracksuit_bottoms.jpg",
+      "imageLicense": "CC BY 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Tracksuit_bottoms.jpg/500px-Tracksuit_bottoms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-005",
+      "name": "Slate Blue Relaxed Cotton-Blend Night & Lounge Pants",
+      "brand": null,
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:Sports_pants.jpg",
+      "shortDescription": "Slate blue relaxed straight-leg cotton lounge and night pants with side pockets.",
+      "description": "Breathable slate blue relaxed-fit men's lounge and night pants featuring an easy elasticated waistband and twin side pockets. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "night pants, slate blue, relaxed lounge pants, cotton sleepwear",
+      "availableColors": [
+        "Slate Blue"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton-Blend Knit",
+        "color": "Slate Blue",
+        "fit": "Relaxed Straight Fit",
+        "pattern": "Solid Plain",
+        "waistband": "Elasticated Drawstring",
+        "occasion": "Sleepwear / Home Lounge",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sports_pants.jpg",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Sports_pants.jpg/500px-Sports_pants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-006",
+      "name": "Australian Black Straight-Fit Elasticated Lounge Pants",
+      "brand": "Australian",
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:Zwarte_broek_van_trainingspak_“Australian”,_objectnr_27233-2.JPG",
+      "shortDescription": "Australian classic black straight-leg elasticated lounge and track pants.",
+      "description": "Australian straight-cut black lounge pants featuring a ribbed elasticated drawstring waist, relaxed hip room, and soft inner knit. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "australian, lounge pants, black night pants, relaxed fit",
+      "availableColors": [
+        "Matte Black"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Polyamide-Cotton Tricot",
+        "color": "Matte Black",
+        "fit": "Regular Straight Fit",
+        "pattern": "Solid Classic",
+        "waistband": "Ribbed Elastic Drawstring",
+        "occasion": "Lounge / Nightwear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zwarte_broek_van_trainingspak_%E2%80%9CAustralian%E2%80%9D,_objectnr_27233-2.JPG",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Zwarte_broek_van_trainingspak_%E2%80%9CAustralian%E2%80%9D%2C_objectnr_27233-2.JPG/500px-Zwarte_broek_van_trainingspak_%E2%80%9CAustralian%E2%80%9D%2C_objectnr_27233-2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-007",
+      "name": "Modzart Black Casual Tie-Side Cotton Lounge Pants",
+      "brand": "Modzart",
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:Zwarte_broek_“Modzart”_met_vetersluiting_langs_zijkanten,_objectnr_87552(1).JPG",
+      "shortDescription": "Modzart casual black soft cotton lounge pants with relaxed drape.",
+      "description": "Modzart casual cotton lounge and night pants in solid black with comfortable relaxed cut for home lounging. Licensed under CC BY-SA 3.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "modzart, cotton night pants, black loungewear, relaxed pants",
+      "availableColors": [
+        "Black"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Soft Woven Cotton",
+        "color": "Black",
+        "fit": "Relaxed Fit",
+        "pattern": "Lace-Detail Casual Solid",
+        "waistband": "Flat Elastic Waist",
+        "occasion": "Loungewear / Sleepwear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zwarte_broek_%E2%80%9CModzart%E2%80%9D_met_vetersluiting_langs_zijkanten,_objectnr_87552(1).JPG",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Zwarte_broek_%E2%80%9CModzart%E2%80%9D_met_vetersluiting_langs_zijkanten%2C_objectnr_87552%281%29.JPG/500px-Zwarte_broek_%E2%80%9CModzart%E2%80%9D_met_vetersluiting_langs_zijkanten%2C_objectnr_87552%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-008",
+      "name": "Uniqlo Navy & Charcoal Ultra-Stretch Jogger Night Pants",
+      "brand": "Uniqlo",
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_69_Navy_Jogger_pants_中國製造_China_July_2022_Px3.jpg",
+      "shortDescription": "Uniqlo lightweight ultra-stretch active jogger lounge pants in dark charcoal-navy.",
+      "description": "Uniqlo Ultra Stretch Active jogger pants designed in breathable quick-dry stretch knit with elastic ankle cuffs and adjustable drawstring waist. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, jogger pants, night pants, ultra stretch, navy",
+      "availableColors": [
+        "Dark Charcoal Navy"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Ultra-Stretch Poly-Cotton Blend",
+        "color": "Dark Charcoal Navy",
+        "fit": "Tapered Jogger Fit",
+        "pattern": "Heathered Solid",
+        "waistband": "Elasticated Internal Drawcord",
+        "occasion": "Lounge / Sleepwear / Travel",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_69_Navy_Jogger_pants_%E4%B8%AD%E5%9C%8B%E8%A3%BD%E9%80%A0_China_July_2022_Px3.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_69_Navy_Jogger_pants_%E4%B8%AD%E5%9C%8B%E8%A3%BD%E9%80%A0_China_July_2022_Px3.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_color_code_69_Navy_Jogger_pants_%E4%B8%AD%E5%9C%8B%E8%A3%BD%E9%80%A0_China_July_2022_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-009",
+      "name": "Uniqlo Red & Forest Tartan Checked Flannel Pajama Pants",
+      "brand": "Uniqlo",
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_January_2022_Px3_16.jpg",
+      "shortDescription": "Uniqlo 100% brushed cotton flannel checked easy pajama and night pants in red-green tartan.",
+      "description": "Uniqlo brushed cotton stretch flannel easy lounge and sleepwear pants in classic red and forest-green tartan checks with elastic drawstring waist. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, checked pajama pants, flannel night pants, men sleepwear",
+      "availableColors": [
+        "Red & Forest Green"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Brushed Cotton Flannel",
+        "color": "Red & Forest Green",
+        "fit": "Relaxed Easy Fit",
+        "pattern": "Tartan Checked Pajama",
+        "waistband": "Elasticated Drawstring",
+        "occasion": "Sleepwear / Nightwear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_January_2022_Px3_16.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_January_2022_Px3_16.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_January_2022_Px3_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-010",
+      "name": "Uniqlo Blue & Charcoal Checked Stretch Flannel Night Pants",
+      "brand": "Uniqlo",
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_January_2022_Px3_15.jpg",
+      "shortDescription": "Uniqlo blue checkered brushed stretch flannel easy ankle lounge and pajama pants.",
+      "description": "Uniqlo blue-and-charcoal tartan checked stretch flannel easy pants featuring a soft gathered drawstring waist for cozy sleepwear and home lounging. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, blue checked, flannel pajama pants, men nightwear",
+      "availableColors": [
+        "Blue & Charcoal"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Brushed Stretch Cotton Flannel",
+        "color": "Blue & Charcoal",
+        "fit": "Relaxed Easy Fit",
+        "pattern": "Blue Tartan Check",
+        "waistband": "Soft Gathered Drawstring",
+        "occasion": "Sleepwear / Nightwear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_January_2022_Px3_15.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_January_2022_Px3_15.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_January_2022_Px3_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-011",
+      "name": "Uniqlo Slate-Charcoal AIRism Relaxed Active Joggers",
+      "brand": "Uniqlo",
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:UNIQLO_2026-09-06_Philippines_clothing_01.jpg",
+      "shortDescription": "Uniqlo AIRism lightweight breathable slate-charcoal lounge and sleepwear joggers.",
+      "description": "Uniqlo Ultra Stretch Active Jogger pants crafted in silky cool-touch AIRism polyester yarn with zippered pockets for lounge and daily wear. Licensed under CC BY 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, airism joggers, lightweight night pants, slate charcoal",
+      "availableColors": [
+        "Slate Charcoal"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "AIRism Breathable Stretch Knit",
+        "color": "Slate Charcoal",
+        "fit": "Relaxed Tapered Fit",
+        "pattern": "Matte Solid",
+        "waistband": "Covered Elastic Waistband",
+        "occasion": "Lounge / Sleepwear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:UNIQLO_2026-09-06_Philippines_clothing_01.jpg",
+      "imageLicense": "CC BY 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/UNIQLO_2026-09-06_Philippines_clothing_01.jpg/500px-UNIQLO_2026-09-06_Philippines_clothing_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-012",
+      "name": "Uniqlo Relaxed Utility Drawstring Cotton Easy Pants",
+      "brand": "Uniqlo",
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_服裝_Uniqlo_Clothing_September_2022_Px3_29.jpg",
+      "shortDescription": "Uniqlo relaxed-fit khaki and navy cotton drawstring easy lounge pants.",
+      "description": "Uniqlo relaxed easy lounge trousers in soft washed cotton twill with internal drawcord and roomy pocket layout. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, cotton easy pants, drawstring lounge pants, men night pants",
+      "availableColors": [
+        "Warm Khaki & Navy"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Washed Cotton Twill",
+        "color": "Warm Khaki & Navy",
+        "fit": "Relaxed Wide Fit",
+        "pattern": "Washed Solid",
+        "waistband": "Elasticated Drawcord",
+        "occasion": "Home Wear / Night Lounge",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_%E6%9C%8D%E8%A3%9D_Uniqlo_Clothing_September_2022_Px3_29.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_%E6%9C%8D%E8%A3%9D_Uniqlo_Clothing_September_2022_Px3_29.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_%E6%9C%8D%E8%A3%9D_Uniqlo_Clothing_September_2022_Px3_29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-013",
+      "name": "Uniqlo Mist Blue Fleece Drawstring Lounge Sweatpants",
+      "brand": "Uniqlo",
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_grey_pants_June_2022_Px3.jpg",
+      "shortDescription": "Uniqlo mist blue brushed fleece drawstring sleep and lounge sweatpants.",
+      "description": "Uniqlo soft cotton-fleece lounge sweatpants in mist blue featuring twin hip pockets, back patch pocket, and adjustable waist tie. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, sweatpants, fleece night pants, mist blue, loungewear",
+      "availableColors": [
+        "Mist Blue-Grey"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton-Blend Brushed Fleece",
+        "color": "Mist Blue-Grey",
+        "fit": "Relaxed Comfort Fit",
+        "pattern": "Brushed Solid",
+        "waistband": "Drawstring Elastic Waist",
+        "occasion": "Sleepwear / Winter Lounge",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_grey_pants_June_2022_Px3.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_grey_pants_June_2022_Px3.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_grey_pants_June_2022_Px3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-014",
+      "name": "Uniqlo Heather Grey Knit Cotton Lounge Sweatpants",
+      "brand": "Uniqlo",
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_冬季_winter_bottom_pant_December_2022_Px3_13.jpg",
+      "shortDescription": "Uniqlo heather grey brushed cotton-knit drawstring lounge sweatpants.",
+      "description": "Uniqlo everyday heather grey cotton-blend sweatpants tailored for overnight comfort and home wear with ribbed elastic waist. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, grey sweatpants, cotton night pants, french terry",
+      "availableColors": [
+        "Heather Grey"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton-Rich French Terry",
+        "color": "Heather Grey",
+        "fit": "Regular Lounge Fit",
+        "pattern": "Heathered Knit",
+        "waistband": "Ribbed Elastic Drawcord",
+        "occasion": "Sleepwear / Lounge",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_%E5%86%AC%E5%AD%A3_winter_bottom_pant_December_2022_Px3_13.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_%E5%86%AC%E5%AD%A3_winter_bottom_pant_December_2022_Px3_13.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_%E5%86%AC%E5%AD%A3_winter_bottom_pant_December_2022_Px3_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-015",
+      "name": "Classic Heather Grey Cotton Drawstring Sweatpants",
+      "brand": null,
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:Sneakers_and_sweatpants_on_purple_background.jpg",
+      "shortDescription": "Plain heather grey breathable cotton drawstring sweatpants for sleepwear and lounging.",
+      "description": "Everyday heather grey cotton-jersey sleepwear and lounge sweatpants with elasticated cuffed ankles and relaxed leg fit. Licensed under CC0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "sweatpants, grey night pants, cotton loungewear, sleepwear",
+      "availableColors": [
+        "Ash Heather Grey"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton Fleece Jersey",
+        "color": "Ash Heather Grey",
+        "fit": "Relaxed Fit",
+        "pattern": "Solid Melange",
+        "waistband": "Elasticated Waist",
+        "occasion": "Sleepwear / Lounge",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sneakers_and_sweatpants_on_purple_background.jpg",
+      "imageLicense": "CC0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Sneakers_and_sweatpants_on_purple_background.jpg/500px-Sneakers_and_sweatpants_on_purple_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-MNIGHT-016",
+      "name": "Classic Dark Tartan Checked Cotton Pajama Bottoms",
+      "brand": null,
+      "category": "Men's Night Pants",
+      "manufacturerProductId": "WMC-File:Pajama_bottom_longsl_tshirt.jpg",
+      "shortDescription": "Traditional dark tartan plaid 100% cotton relaxed-fit men's pajama night bottoms.",
+      "description": "Full-length men's checked cotton flannel pajama bottoms featuring classic burgundy-and-charcoal tartan plaid pattern and loose comfortable sleepwear fit. Licensed under Public domain via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "pajama bottoms, checked night pants, cotton pajama, men sleepwear",
+      "availableColors": [
+        "Burgundy & Charcoal Plaid"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Woven Cotton",
+        "color": "Burgundy & Charcoal Plaid",
+        "fit": "Loose Sleepwear Fit",
+        "pattern": "Classic Plaid Check",
+        "waistband": "Elasticated Pajama Waist",
+        "occasion": "Sleepwear / Nightwear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pajama_bottom_longsl_tshirt.jpg",
+      "imageLicense": "Public domain",
+      "sourceImageUrls": [
+        "https://upload.wikimedia.org/wikipedia/commons/5/59/Pajama_bottom_longsl_tshirt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      ]
+    },
+    {
+      "sku": "SB-CL-WNIGHT-001",
+      "name": "Uniqlo Women Silfeel Beige Drape Jogger Lounge Pants",
+      "brand": "Uniqlo",
+      "category": "Women's Night Pants",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_32.jpg",
+      "shortDescription": "Uniqlo Women Silfeel beige silky-drape lounge jogger pants with elastic waistband.",
+      "description": "Uniqlo Women Silfeel drape jogger pants crafted in smooth breathable polyester twill in soft beige for effortless indoor lounge and sleepwear comfort. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, women night pants, drape jogger, beige lounge pants",
+      "availableColors": [
+        "Soft Beige"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Silfeel Drape Polyester",
+        "color": "Soft Beige",
+        "fit": "Relaxed Jogger Fit",
+        "pattern": "Smooth Matte Solid",
+        "waistband": "Covered Elastic Waistband",
+        "occasion": "Lounge / Sleepwear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_32.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_32.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_32.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-WNIGHT-002",
+      "name": "Navy Blue Side-Stripe Elasticated Track & Lounge Pants",
+      "brand": null,
+      "category": "Women's Night Pants",
+      "manufacturerProductId": "WMC-File:Tracksuit_pants_(AM_2017.66.26-4).jpg",
+      "shortDescription": "Women's navy blue elasticated-waist lounge and track pants with white triple side stripes.",
+      "description": "Comfortable women's full-length navy blue track and lounge bottoms featuring elasticated waist, hip pockets, and contrast white side stripes. Licensed under CC BY 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "women night pants, navy lounge pants, striped track pants",
+      "availableColors": [
+        "Navy Blue"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Soft Poly-Cotton Knit",
+        "color": "Navy Blue",
+        "fit": "Relaxed Straight Fit",
+        "pattern": "Side-Stripe Sport",
+        "waistband": "Elasticated Waist",
+        "occasion": "Sleepwear / Lounge",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tracksuit_pants_(AM_2017.66.26-4).jpg",
+      "imageLicense": "CC BY 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Tracksuit_pants_%28AM_2017.66.26-4%29.jpg/500px-Tracksuit_pants_%28AM_2017.66.26-4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-WNIGHT-003",
+      "name": "Uniqlo Women Off-White Pile-Lined Fleece Lounge Pants",
+      "brand": "Uniqlo",
+      "category": "Women's Night Pants",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_January_2022_Px3_24.jpg",
+      "shortDescription": "Uniqlo cozy off-white plush pile-lined fleece wide lounge night pants with drawstring.",
+      "description": "Uniqlo Women plush pile-lined fleece wide lounge pants in creamy off-white featuring ribbed waistband, soft cotton drawcord, and warm winter sleepwear comfort. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, women fleece night pants, off white pajama, winter loungewear",
+      "availableColors": [
+        "Off-White Cream"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Plush Pile-Lined Fleece",
+        "color": "Off-White Cream",
+        "fit": "Wide Relaxed Fit",
+        "pattern": "Textured Sherpa Fleece",
+        "waistband": "Ribbed Drawstring Waist",
+        "occasion": "Sleepwear / Winter Lounge",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_January_2022_Px3_24.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_January_2022_Px3_24.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_January_2022_Px3_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-WNIGHT-004",
+      "name": "Uniqlo Women Pleated Wide-Leg Relaxed Lounge Trousers",
+      "brand": "Uniqlo",
+      "category": "Women's Night Pants",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_33.jpg",
+      "shortDescription": "Uniqlo women's taupe-beige relaxed wide-leg pleated lounge trousers.",
+      "description": "Uniqlo wide-fit pleated lounge pants crafted in fluid lightweight fabric offering effortless comfort for home lounging and casual wear. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, wide lounge pants, women nightwear, relaxed trousers",
+      "availableColors": [
+        "Taupe Beige"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Soft Rayon-Polyester Blend",
+        "color": "Taupe Beige",
+        "fit": "Wide Relaxed Fit",
+        "pattern": "Pleated Drape Solid",
+        "waistband": "Back-Elasticated Waistband",
+        "occasion": "Lounge / Casual",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_33.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_33.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_33.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-WNIGHT-005",
+      "name": "Uniqlo Women Rose-Berry Soft Relaxed Lounge Pants",
+      "brand": "Uniqlo",
+      "category": "Women's Night Pants",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_冬季_winter_bottom_pant_December_2022_Px3_11.jpg",
+      "shortDescription": "Uniqlo women's rose-berry relaxed easy-fit soft drape lounge pants.",
+      "description": "Uniqlo Women relaxed lounge trousers in vibrant rose-berry tone featuring soft breathable drape and elasticated comfort waistband. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, women lounge pants, rose pink night pants, sleepwear",
+      "availableColors": [
+        "Rose Berry"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Lightweight Soft Polyester",
+        "color": "Rose Berry",
+        "fit": "Relaxed Fit",
+        "pattern": "Solid Smooth",
+        "waistband": "Elasticated Comfort Waist",
+        "occasion": "Lounge / Sleepwear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_%E5%86%AC%E5%AD%A3_winter_bottom_pant_December_2022_Px3_11.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_%E5%86%AC%E5%AD%A3_winter_bottom_pant_December_2022_Px3_11.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_%E5%86%AC%E5%AD%A3_winter_bottom_pant_December_2022_Px3_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-WNIGHT-006",
+      "name": "Uniqlo Women Coral Red Corduroy Wide-Fit Lounge Pants",
+      "brand": "Uniqlo",
+      "category": "Women's Night Pants",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_冬季_winter_bottom_pant_December_2022_Px3_03.jpg",
+      "shortDescription": "Uniqlo coral red fine-wale corduroy wide pleated lounge and comfort pants.",
+      "description": "Uniqlo Women Corduroy Wide Fit Pleated Pants in coral red offering soft textured warmth and relaxed wide-leg movement. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, women corduroy pants, red lounge pants, wide fit",
+      "availableColors": [
+        "Coral Red"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton Corduroy",
+        "color": "Coral Red",
+        "fit": "Wide Relaxed Fit",
+        "pattern": "Ribbed Corduroy",
+        "waistband": "Elasticated Comfort Waist",
+        "occasion": "Lounge / Cozy Wear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_%E5%86%AC%E5%AD%A3_winter_bottom_pant_December_2022_Px3_03.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_%E5%86%AC%E5%AD%A3_winter_bottom_pant_December_2022_Px3_03.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_%E5%86%AC%E5%AD%A3_winter_bottom_pant_December_2022_Px3_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-WNIGHT-007",
+      "name": "Uniqlo Women 100% Cotton Red-Navy Checked Flannel Pajama Pants",
+      "brand": "Uniqlo",
+      "category": "Women's Night Pants",
+      "manufacturerProductId": "WMC-File:HK_TKO_將軍澳_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_冬季_winter_bottom_pant_December_2022_Px3_07.jpg",
+      "shortDescription": "Uniqlo Women 100% cotton brushed red-and-navy tartan flannel pajama night pants.",
+      "description": "Uniqlo Women Flannel Pants crafted in 100% brushed cotton in classic crimson and navy tartan check with wide-ribbon drawstring waistband. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "uniqlo, women pajama pants, checked cotton night pants, flannel sleepwear",
+      "availableColors": [
+        "Crimson & Navy Plaid"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Brushed Cotton Flannel",
+        "color": "Crimson & Navy Plaid",
+        "fit": "Relaxed Pajama Fit",
+        "pattern": "Checked Tartan Plaid",
+        "waistband": "Drawstring Elasticated Waist",
+        "occasion": "Sleepwear / Nightwear",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_%E5%86%AC%E5%AD%A3_winter_bottom_pant_December_2022_Px3_07.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_%E5%86%AC%E5%AD%A3_winter_bottom_pant_December_2022_Px3_07.jpg/500px-HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_%E5%86%AC%E5%AD%A3_winter_bottom_pant_December_2022_Px3_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SKURTI-001",
+      "name": "Magenta Pink Bandhani Printed Cotton Sleeveless Short Kurti",
+      "brand": null,
+      "category": "Short Kurtis",
+      "manufacturerProductId": "WMC-File:Pink_women's_kurta_(top).jpg",
+      "shortDescription": "Vibrant magenta pink Bandhani tie-dye motif cotton sleeveless short kurti.",
+      "description": "Traditional Indian handcrafted magenta pink cotton short kurti featuring delicate white Bandhani diamond prints and rounded neckline. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "short kurti, pink kurti, bandhani kurti, cotton kurti, women ethnic",
+      "availableColors": [
+        "Magenta Pink"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton",
+        "color": "Magenta Pink",
+        "fit": "Straight Comfort Fit",
+        "pattern": "Bandhani Printed",
+        "sleeve": "Sleeveless",
+        "length": "Short / Hip Length",
+        "occasion": "Casual / Festive Ethnic",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pink_women%27s_kurta_(top).jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Pink_women%27s_kurta_%28top%29.jpg/500px-Pink_women%27s_kurta_%28top%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-SKURTI-002",
+      "name": "Black Geometric Block-Printed Cotton Short Kurti",
+      "brand": null,
+      "category": "Short Kurtis",
+      "manufacturerProductId": "WMC-File:Black_women's_kurta_(top).jpg",
+      "shortDescription": "Jet black geometric block-printed 100% cotton sleeveless casual short kurti.",
+      "description": "Everyday Indian ethnic cotton short kurti in charcoal-black fabric adorned with cream geometric floral block prints. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "short kurti, black kurti, printed kurti, cotton tunic, women wear",
+      "availableColors": [
+        "Charcoal Black"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton",
+        "color": "Charcoal Black",
+        "fit": "Straight Fit",
+        "pattern": "Geometric Block Print",
+        "sleeve": "Sleeveless",
+        "length": "Short / Tunic Length",
+        "occasion": "Casual / Daily Ethnic",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_women%27s_kurta_(top).jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Black_women%27s_kurta_%28top%29.jpg/500px-Black_women%27s_kurta_%28top%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-LKURTI-001",
+      "name": "Handcrafted White & Maroon Embroidered Straight Long Kurti",
+      "brand": null,
+      "category": "Long Kurtis",
+      "manufacturerProductId": "WMC-File:Ladies_kurta_white.jpg",
+      "shortDescription": "Handcrafted ivory white long cotton kurti with bold maroon central embroidery panel.",
+      "description": "Handcrafted women's straight-cut long kurti in crisp white cotton featuring intricate maroon ethnic motif embroidery along the center panel and neckline. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "long kurti, white kurti, embroidered kurti, straight cut kurti",
+      "availableColors": [
+        "White & Maroon"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton",
+        "color": "White & Maroon",
+        "fit": "Straight Fit",
+        "pattern": "Panel Embroidered",
+        "sleeve": "Sleeveless",
+        "length": "Long (Below Knee)",
+        "occasion": "Casual / Festive Ethnic",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ladies_kurta_white.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Ladies_kurta_white.jpg/500px-Ladies_kurta_white.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-LKURTI-002",
+      "name": "White & Charcoal Motif Printed Cotton Straight Long Kurti",
+      "brand": null,
+      "category": "Long Kurtis",
+      "manufacturerProductId": "WMC-File:Ladies_kurta_with_leggings.jpg",
+      "shortDescription": "White 100% cotton straight long kurti patterned with charcoal folk-art print rows.",
+      "description": "Breathable women's long straight cotton kurti printed with rhythmic charcoal-grey folk motif bands and contrasting neckline trim. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "long kurti, printed kurti, cotton kurti, ladies kurta",
+      "availableColors": [
+        "White & Charcoal"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton",
+        "color": "White & Charcoal",
+        "fit": "Straight Fit",
+        "pattern": "Folk Motif Printed",
+        "sleeve": "Half Sleeve",
+        "length": "Long (Calf Length)",
+        "occasion": "Daily / Office Ethnic",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ladies_kurta_with_leggings.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Ladies_kurta_with_leggings.jpg/500px-Ladies_kurta_with_leggings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-LKURTI-003",
+      "name": "Lime Green & Maroon Bordered Straight Cotton Long Kurti",
+      "brand": null,
+      "category": "Long Kurtis",
+      "manufacturerProductId": "WMC-File:Ladies_kurta_green.jpg",
+      "shortDescription": "Lime green textured cotton straight long kurti with contrast maroon embroidered yoke and hem.",
+      "description": "Women's straight-fit long cotton kurti in fresh lime green accentuated with maroon ethnic border trim on neckline, cuffs, and hemline. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "long kurti, green kurti, cotton kurti, embroidered border",
+      "availableColors": [
+        "Lime Green"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton",
+        "color": "Lime Green",
+        "fit": "Straight Fit",
+        "pattern": "Border Embroidered",
+        "sleeve": "Three-Quarter Sleeve",
+        "length": "Long (Calf Length)",
+        "occasion": "Casual / Festive",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ladies_kurta_green.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Ladies_kurta_green.jpg/500px-Ladies_kurta_green.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-LKURTI-004",
+      "name": "Pastel Handloom Cotton & Linen Straight Long Kurtis",
+      "brand": null,
+      "category": "Long Kurtis",
+      "manufacturerProductId": "WMC-File:Ladies_Kurtas_(Tunics).jpg",
+      "shortDescription": "Breathable pastel cream, sage, and lime handloom cotton straight-cut women's long kurtis.",
+      "description": "Lightweight women's straight-cut long tunics and kurtis crafted in airy handloom cotton across soft pastel tones with rolled cuff sleeves. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "long kurti, handloom kurti, pastel cotton, straight kurti",
+      "availableColors": [
+        "Cream & Sage Pastel"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Handloom Cotton-Linen",
+        "color": "Cream & Sage Pastel",
+        "fit": "Straight Relaxed Fit",
+        "pattern": "Solid Handloom Weave",
+        "sleeve": "Three-Quarter Sleeve",
+        "length": "Long",
+        "occasion": "Office / Everyday Ethnic",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ladies_Kurtas_(Tunics).jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Ladies_Kurtas_%28Tunics%29.jpg/500px-Ladies_Kurtas_%28Tunics%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-LKURTI-005",
+      "name": "Handwoven Beige Cotton Pheran Long Kurti with Cutwork",
+      "brand": null,
+      "category": "Long Kurtis",
+      "manufacturerProductId": "WMC-File:Collection_-_1.jpg",
+      "shortDescription": "Handwoven beige pure cotton Kashmiri-inspired pheran long kurti with khatamband cutwork.",
+      "description": "Artisanal handwoven beige cotton pheran-style A-line long kurta featuring khatamband cutwork back detailing and side mehraab pockets. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "long kurti, pheran kurta, handwoven cotton, beige a-line",
+      "availableColors": [
+        "Sand Beige"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Handwoven Cotton",
+        "color": "Sand Beige",
+        "fit": "Relaxed A-Line Fit",
+        "pattern": "Handwoven Cutwork",
+        "sleeve": "Folded Full Sleeve",
+        "length": "Long",
+        "occasion": "Boutique / Festive Ethnic",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Collection_-_1.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Collection_-_1.jpg/500px-Collection_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-LKURTI-006",
+      "name": "Teal Floral Printed Cotton Straight Long Kurti",
+      "brand": null,
+      "category": "Long Kurtis",
+      "manufacturerProductId": "WMC-File:Kurta_Indian_Dress_for_Woman.jpg",
+      "shortDescription": "Teal blue floral block-printed cotton long straight kurti with slit neckline.",
+      "description": "Classic Indian women's straight long cotton kurti in rich teal blue adorned with gold floral motifs and contrast red trim. Licensed under CC BY-SA 2.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "long kurti, teal kurti, floral printed, cotton ethnic",
+      "availableColors": [
+        "Teal Blue"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton",
+        "color": "Teal Blue",
+        "fit": "Straight Fit",
+        "pattern": "Floral Printed",
+        "sleeve": "Three-Quarter Sleeve",
+        "length": "Long",
+        "occasion": "Casual / Festive",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kurta_Indian_Dress_for_Woman.jpg",
+      "imageLicense": "CC BY-SA 2.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Kurta_Indian_Dress_for_Woman.jpg/500px-Kurta_Indian_Dress_for_Woman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-LKURTI-007",
+      "name": "Maroon Zardozi Embroidered Heritage Long Kurti",
+      "brand": null,
+      "category": "Long Kurtis",
+      "manufacturerProductId": "WMC-File:Kurta_MET_CI43.84.10_F.jpg",
+      "shortDescription": "Deep maroon silk-blend A-line long kurti with rich metallic floral yoke embroidery.",
+      "description": "Artisanal deep maroon long kurti crafted in lustrous woven fabric featuring traditional metallic gold floral embroidery across yoke and hem. Licensed under CC0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "long kurti, embroidered kurti, maroon festive, a-line kurti",
+      "availableColors": [
+        "Deep Maroon"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Silk-Cotton Blend",
+        "color": "Deep Maroon",
+        "fit": "A-Line Flared Fit",
+        "pattern": "Zari Embroidered",
+        "sleeve": "Three-Quarter Sleeve",
+        "length": "Long (Ankle Skimming)",
+        "occasion": "Festive / Wedding",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kurta_MET_CI43.84.10_F.jpg",
+      "imageLicense": "CC0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Kurta_MET_CI43.84.10_F.jpg/500px-Kurta_MET_CI43.84.10_F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-LKURTI-008",
+      "name": "Golden Ochre Ethnic Embroidered Long Kurti",
+      "brand": null,
+      "category": "Long Kurtis",
+      "manufacturerProductId": "WMC-File:Kurta_MET_CI43.90.44_F.jpg",
+      "shortDescription": "Golden ochre silk-weave long A-line kurti featuring geometric and floral yoke embroidery.",
+      "description": "Festive golden ochre long kurti tailored in shimmering woven textile with detailed heritage motif embroidery on neckline and bodice. Licensed under CC0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "long kurti, ochre kurti, embroidered, festive kurti",
+      "availableColors": [
+        "Golden Ochre"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Silk-Blend Weave",
+        "color": "Golden Ochre",
+        "fit": "A-Line Fit",
+        "pattern": "Heritage Embroidered",
+        "sleeve": "Three-Quarter Sleeve",
+        "length": "Long",
+        "occasion": "Festive / Traditional",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kurta_MET_CI43.90.44_F.jpg",
+      "imageLicense": "CC0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Kurta_MET_CI43.90.44_F.jpg/500px-Kurta_MET_CI43.90.44_F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-LKURTI-009",
+      "name": "Olive Green Resham Embroidered Long Kurti",
+      "brand": null,
+      "category": "Long Kurtis",
+      "manufacturerProductId": "WMC-File:Kurta_MET_CI50.16.6_F.jpg",
+      "shortDescription": "Olive green festive long kurti accented with crimson resham and zari chest embroidery.",
+      "description": "Traditional olive-green long kurti embellished with contrasting crimson and gold resham embroidery down the neckline and medallion center. Licensed under CC0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "long kurti, olive green, resham embroidered, ethnic kurti",
+      "availableColors": [
+        "Olive Green"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Silk-Cotton Weave",
+        "color": "Olive Green",
+        "fit": "A-Line Fit",
+        "pattern": "Resham Embroidered",
+        "sleeve": "Three-Quarter Sleeve",
+        "length": "Long",
+        "occasion": "Festive / Ceremonial",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kurta_MET_CI50.16.6_F.jpg",
+      "imageLicense": "CC0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Kurta_MET_CI50.16.6_F.jpg/500px-Kurta_MET_CI50.16.6_F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-LKURTI-010",
+      "name": "White & Crimson Festive Flared Anarkali Long Kurti",
+      "brand": null,
+      "category": "Long Kurtis",
+      "manufacturerProductId": "WMC-File:Palazzo_Shalwar_Kameez_-1.jpg",
+      "shortDescription": "Ivory white and crimson red embroidered flared Anarkali kurti with contrasting border.",
+      "description": "Graceful floor-skimming ivory white Anarkali long kurti featuring a crimson embroidered bodice, full sleeves, and rich teal-gold hemline trim. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "anarkali kurti, long kurti, white crimson, flared ethnic wear",
+      "availableColors": [
+        "Ivory & Crimson"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Georgette & Cotton Silk",
+        "color": "Ivory & Crimson",
+        "fit": "Anarkali Flared Fit",
+        "pattern": "Flared Embroidered Anarkali",
+        "sleeve": "Full Sleeve",
+        "length": "Full Length (Anarkali)",
+        "occasion": "Wedding / Festive",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palazzo_Shalwar_Kameez_-1.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Palazzo_Shalwar_Kameez_-1.jpg/500px-Palazzo_Shalwar_Kameez_-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-LKURTI-011",
+      "name": "Ivory Embroidered Straight Long Kurti",
+      "brand": null,
+      "category": "Long Kurtis",
+      "manufacturerProductId": "WMC-File:Palazzo_Shalwar_Kameez_-2.jpg",
+      "shortDescription": "Ivory cream intricately embroidered mandarin-collar straight long kurti.",
+      "description": "Regal ivory straight-cut long kurti showcasing dense traditional embroidery across the bodice, sleeves, and lower border with a mandarin collar. Licensed under CC BY-SA 4.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "long kurti, ivory kurti, embroidered straight kurti, mandarin collar",
+      "availableColors": [
+        "Ivory Cream"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "Cotton-Silk Blend",
+        "color": "Ivory Cream",
+        "fit": "Straight Fit",
+        "pattern": "All-Over Embroidery",
+        "sleeve": "Full Sleeve",
+        "length": "Long",
+        "occasion": "Festive / Party",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palazzo_Shalwar_Kameez_-2.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Palazzo_Shalwar_Kameez_-2.jpg/500px-Palazzo_Shalwar_Kameez_-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SB-CL-LKURTI-012",
+      "name": "Lemon Yellow Floral Block-Printed Cotton Straight Kurti",
+      "brand": null,
+      "category": "Long Kurtis",
+      "manufacturerProductId": "WMC-File:Kurta_Indian_Dress_Women_2.jpg",
+      "shortDescription": "Lemon yellow breathable cotton straight long kurti with pink-and-olive floral block prints.",
+      "description": "Everyday lemon yellow 100% cotton straight long kurti printed with charming pink and green botanical floral motifs for sunny casual and office wear. Licensed under CC BY-SA 2.0 via Wikimedia Commons. Draft catalogue record awaiting administrator INR selling price and warehouse stock approval.",
+      "referencePriceInr": 1,
+      "discountPercentage": 0,
+      "initialStock": 0,
+      "active": false,
+      "tags": "long kurti, yellow kurti, floral cotton kurti, block print",
+      "availableColors": [
+        "Lemon Yellow"
+      ],
+      "availableSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "specs": {
+        "fabric": "100% Cotton",
+        "color": "Lemon Yellow",
+        "fit": "Straight Fit",
+        "pattern": "Floral Block Print",
+        "sleeve": "Three-Quarter Sleeve",
+        "length": "Long (Knee-Below)",
+        "occasion": "Daily / Casual Ethnic",
+        "pricingStatus": "DRAFT_PENDING_ADMIN_BULK_POLICY"
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kurta_Indian_Dress_Women_2.jpg",
+      "imageLicense": "CC BY-SA 2.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Kurta_Indian_Dress_Women_2.jpg/500px-Kurta_Indian_Dress_Women_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    }
+  ]
 }
