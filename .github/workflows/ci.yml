@@ -162,7 +162,7 @@ jobs:
           fi
 
       - name: Trivy Secret & Misconfiguration Scan
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -195,6 +195,8 @@ jobs:
           MYSQL_ROOT_PASSWORD=ci_validate_root_pass
           JWT_SECRET=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YQ==
           FRONTEND_ALLOWED_ORIGINS=http://localhost
+          IMAGE_REGISTRY=ghcr.io/thammanenikiran
+          IMAGE_TAG=latest
           EOF
           docker compose config --quiet
           docker compose -f docker-compose.prod.yml config --quiet

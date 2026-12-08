@@ -42,7 +42,7 @@ jobs:
           fi
 
       - name: Trivy Secret & Misconfiguration Scan
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -73,6 +73,8 @@ jobs:
           OTP_ENABLED=false
           DEV_ACTIVATE_PENDING_CUSTOMERS=false
           FRONTEND_ALLOWED_ORIGINS=http://localhost
+          IMAGE_REGISTRY=ghcr.io/thammanenikiran
+          IMAGE_TAG=latest
           EOF
           docker compose config --quiet
           docker compose -f docker-compose.yml -f docker-compose.dev.yml config --quiet
@@ -108,7 +110,7 @@ jobs:
         run: npm audit --omit=dev
 
       - name: Trivy Dependency Vulnerability Scan (CRITICAL & HIGH)
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -134,7 +136,7 @@ jobs:
           docker build -t smartbuy-frontend:sec-scan ./frontend
 
       - name: Scan backend Docker image with Trivy
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: smartbuy-backend:sec-scan
           format: table
@@ -144,7 +146,7 @@ jobs:
           exit-code: '1'
 
       - name: Scan frontend Nginx Docker image with Trivy
-        uses: aquasecurity/trivy-action@0.30.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: smartbuy-frontend:sec-scan
           format: table

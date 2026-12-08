@@ -52,6 +52,8 @@ jobs:
           OTP_ENABLED=false
           DEV_ACTIVATE_PENDING_CUSTOMERS=false
           FRONTEND_ALLOWED_ORIGINS=http://localhost,http://127.0.0.1
+          IMAGE_REGISTRY=ghcr.io/thammanenikiran
+          IMAGE_TAG=latest
           EOF
           docker compose config --quiet
           docker compose -f docker-compose.prod.yml config --quiet
