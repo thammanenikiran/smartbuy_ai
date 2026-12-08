@@ -1,0 +1,73 @@
+name: Deploy SmartBuy AI Frontend to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-pages:
+    name: Build & Validate Static Frontend Artifact
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate frontend assets, syntax & references
+        run: node scripts/validate-frontend.js
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble GitHub Pages static site directory
+        env:
+          BACKEND_API_URL: ${{ vars.BACKEND_API_URL }}
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -r frontend/* _site/
+          rm -f _site/Dockerfile _site/nginx.conf _site/.dockerignore _site/.gitignore
+          touch _site/.nojekyll
+
+          if [ -n "$BACKEND_API_URL" ]; then
+            if [[ ! "$BACKEND_API_URL" =~ ^https:// ]] || [[ "$BACKEND_API_URL" =~ (localhost|127\.0\.0\.1) ]]; then
+              echo "ERROR: vars.BACKEND_API_URL must be a public HTTPS URL (never localhost)."
+              exit 1
+            fi
+            ESCAPED_URL=$(printf '%s' "$BACKEND_API_URL" | sed 's/[\\/&"]/\\&/g')
+            sed -i "s|const SMARTBUY_DEPLOYED_API_URL = \"\";|const SMARTBUY_DEPLOYED_API_URL = \"${ESCAPED_URL}\";|" _site/js/config/api-config.js
+            echo "Injected configured HTTPS backend URL into static artifact."
+          else
+            echo "No vars.BACKEND_API_URL configured; static site will show clear service-unavailable message for backend features."
+          fi
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: build-pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

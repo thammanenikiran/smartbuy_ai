@@ -14,6 +14,7 @@ class ApiError extends Error {
     this.errorCode = payload && payload.errorCode ? payload.errorCode : null;
     this.errors = payload && Array.isArray(payload.errors) ? payload.errors : [];
     this.isNetworkError = isNetworkError;
+    this.isServiceUnavailable = status === 503 || isNetworkError;
     this.isUnauthorized = status === 401;
     this.isForbidden = status === 403;
     this.isNotFound = status === 404;
@@ -40,10 +41,10 @@ const ApiService = {
   },
 
   buildUrl(endpoint, params = {}) {
-    const baseUrl = API_CONFIG.BASE_URL.replace(/\/+$/, "");
+    const baseUrl = (API_CONFIG.BASE_URL || "").replace(/\/+$/, "");
     const base = endpoint.startsWith("http://") || endpoint.startsWith("https://")
       ? endpoint
-      : `${baseUrl}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`;
+      : `${baseUrl || window.location.origin}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`;
 
     const url = new URL(base);
     if (params && typeof params === "object") {
@@ -146,6 +147,12 @@ const ApiService = {
       rawResponse = false,
       _retried = false
     } = options;
+
+    if (!API_CONFIG.IS_BACKEND_CONFIGURED && !endpoint.startsWith("http://") && !endpoint.startsWith("https://")) {
+      const unavailableError = new ApiError(API_CONFIG.UNAVAILABLE_MESSAGE, 503, null, true);
+      window.dispatchEvent(new CustomEvent("smartbuy:network-error", { detail: unavailableError }));
+      throw unavailableError;
+    }
 
     const fullUrl = this.buildUrl(endpoint, params);
     const controller = new AbortController();

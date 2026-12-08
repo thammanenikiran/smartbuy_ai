@@ -118,7 +118,8 @@ const AdminDashboard = {
   renderAccessBlocked(user) {
     const main = document.querySelector(".admin-main-viewport main") || document.querySelector("main") || document.body;
     const isLoggedIn = Boolean(user && AuthService.isAuthenticated());
-    const redirectTarget = encodeURIComponent(window.location.pathname.replace(/^\/+/, "") || "admin/dashboard.html");
+    const rawPath = window.location.pathname.replace(/^\/+/, "").replace(/^smartbuy_ai\//i, "");
+    const redirectTarget = encodeURIComponent(rawPath || "admin/dashboard.html");
     const loginHref = `../login.html?redirect=${redirectTarget}`;
 
     main.innerHTML = `

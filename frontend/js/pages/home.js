@@ -54,8 +54,11 @@ const HomePage = {
       }).join("");
 
       if (!container.innerHTML) this.renderMessage(container, "No categories available yet.");
-    } catch {
-      this.renderMessage(container, "Categories are temporarily unavailable.", "error", () => this.loadCategories());
+    } catch (err) {
+      const msg = err && (err.isServiceUnavailable || (window.API_CONFIG && !API_CONFIG.IS_BACKEND_CONFIGURED))
+        ? err.message
+        : "Categories are temporarily unavailable.";
+      this.renderMessage(container, msg, "error", () => this.loadCategories());
     }
   },
 
@@ -107,8 +110,11 @@ const HomePage = {
           }
         });
       });
-    } catch {
-      this.renderMessage(container, "Recommendations are temporarily unavailable.", "error", () => this.loadRecommendations());
+    } catch (err) {
+      const msg = err && (err.isServiceUnavailable || (window.API_CONFIG && !API_CONFIG.IS_BACKEND_CONFIGURED))
+        ? err.message
+        : "Recommendations are temporarily unavailable.";
+      this.renderMessage(container, msg, "error", () => this.loadRecommendations());
     }
   },
 

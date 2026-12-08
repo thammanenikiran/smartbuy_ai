@@ -1,6 +1,9 @@
-# SmartBuy AI — AI-Based E-Commerce Product Recommendation & Order Management System
+# SmartBuy AI — AI-Based E-Commerce Product Recommendation and Order Management System
 
-SmartBuy AI is a containerized full-stack e-commerce platform combining a responsive HTML5/CSS3/Vanilla JS customer storefront and Admin Operations Portal (`frontend/`) with a Java 21 / Spring Boot 3.5 REST API (`src/`), MySQL 8.0 persistence managed by Flyway, Nginx reverse proxy routing, JWT authentication, and an in-process Hybrid AI Recommendation Engine.
+SmartBuy AI is a containerized full-stack e-commerce platform combining a responsive HTML5/CSS3/Vanilla JS customer storefront and Admin Operations Portal (`frontend/`) with a Java 21 / Spring Boot 3.5 REST API (`src/`), MySQL 8.0 persistence managed by Flyway, Nginx reverse proxy routing, JWT authentication, an in-process Hybrid AI Recommendation Engine, and Prometheus/Grafana observability.
+
+- **GitHub Repository:** `https://github.com/thammanenikiran/smartbuy_ai`
+- **GitHub Pages Static Frontend:** `https://thammanenikiran.github.io/smartbuy_ai/` *(Static storefront preview only — GitHub Pages cannot run Java/Spring Boot, MySQL, Docker Compose, or Grafana; live catalog, auth, orders, and AI recommendations require a deployed HTTPS backend.)*
 
 ---
 
@@ -51,22 +54,27 @@ SmartBuy AI is a containerized full-stack e-commerce platform combining a respon
 | **Backend** | Java 21, Spring Boot `3.5.16`, Spring Security `6.5.11`, JJWT `0.12.6`, Spring Data JPA, Hibernate ORM `6.6.53`, HikariCP `6.3.3`, SpringDoc OpenAPI `2.8.16`, Spring Actuator + Micrometer |
 | **Database & Migrations** | MySQL `8.0.46`, Flyway `11.7.2` (H2 `2.3.232` MySQL-mode for isolated Maven tests) |
 | **Frontend & Proxy** | HTML5, CSS3, Bootstrap Icons, Vanilla ES6+ JavaScript (`Fetch API`), Chart.js, Nginx `1.27-alpine` |
-| **Containers & CI/CD** | Docker multi-stage Java 21 build (`maven:3.9-eclipse-temurin-21-alpine` -> `eclipse-temurin:21-jre-alpine`), Docker Compose, GitHub Actions |
-| **Testing** | JUnit 5, Mockito, Spring MockMvc (`71` automated backend tests), Playwright + Chromium (`7` full-stack E2E suites) |
+| **Containers & CI/CD** | Docker multi-stage Java 21 build (`maven:3.9-eclipse-temurin-21-alpine` -> `eclipse-temurin:21-jre-alpine`), Docker Compose, GitHub Actions, GitHub Container Registry (GHCR), GitHub Pages |
+| **Monitoring & Analytics** | Prometheus `v2.55.1`, Grafana `11.4.0`, cAdvisor `v0.49.1`, Spring Boot Actuator + Micrometer metrics, automated backup observability |
+| **Testing** | JUnit 5, Mockito, Spring MockMvc, Playwright + Chromium E2E suites |
 
 ---
 
-## 3. Application Modules
+## 3. Main Features & Application Modules
 
 1. **Authentication & Security (`com.smartbuy.security`, `AuthService`):**
    - Stateless JWT access tokens + SHA-256 hashed refresh token rotation (`POST /api/auth/refresh`), BCrypt password hashing, bounded brute-force `LoginRateLimiter` (`MAX_TRACKED_KEYS = 10_000`), `RequestCorrelationFilter` (`X-Correlation-ID` Slf4j MDC), and strict `CUSTOMER` vs `ADMIN` RBAC.
    - Local development (`SPRING_PROFILES_ACTIVE=dev`) enables direct customer registration and login without OTP while preserving `phoneVerified = false` and `emailVerified = false`. Production (`prod`) strictly disables registration auto-activation bypass.
-2. **Customer Storefront (`frontend/*.html`, `frontend/js/pages/`):**
-   - Product catalog search (350ms debounced), multi-facet filtering, sorting, comparison (`compare.html`), reviews, wishlist, persistent shopping cart, promotional coupons, saved delivery addresses, **Cash on Delivery (`COD`)** checkout, order cancellation, delivery tracking (`tracking.html`), return requests, complaint tickets, and rule-based support chatbot.
-3. **Admin Operations Portal (`frontend/admin/*.html`):**
-   - Protected `ROLE_ADMIN` dashboard (`dashboard.html`), product CRUD & archival, category/brand management, warehouse inventory adjustments, order status transitions, shipment tracking (`SBX-...`), customer activation/deactivation (`POST /api/admin/customers/activate-pending`, `PATCH /api/admin/customers/{id}/status`), complaint replies, analytics, and audit logs.
-4. **Database & Caching Layer (`V1`–`V3`, `@EnableCaching`):**
-   - `ConcurrentMapCacheManager` caching for categories, brands, trending products, and similar products with write-path `@CacheEvict`, `@EntityGraph`, `@BatchSize(size = 50)`, SQL aggregate counts, and 12 V2 performance indexes.
+2. **Customer Functionality (`frontend/*.html`, `frontend/js/pages/`):**
+   - Product catalog search (350ms debounced), category/brand/price/rating filtering, sorting, product comparison (`compare.html`), customer reviews, wishlist, persistent shopping cart, promotional coupons, saved delivery addresses, **Cash on Delivery (`COD`)** checkout, order history, order cancellation, delivery tracking (`tracking.html`), return requests, complaint tickets, and support chatbot.
+3. **Administrator Functionality (`frontend/admin/*.html`):**
+   - Protected `ROLE_ADMIN` dashboard (`dashboard.html`), product CRUD, image upload & archival, category/brand management, warehouse inventory adjustments, order status transitions, shipment tracking (`SBX-...`), customer activation/deactivation (`POST /api/admin/customers/activate-pending`, `PATCH /api/admin/customers/{id}/status`), complaint replies, sales/customer/delivery/AI recommendation analytics, and audit logs.
+4. **Order Management & Delivery Tracking:**
+   - Server-computed totals, coupon validation, transactional stock reservation and restoration on cancellation, state-guarded order status transitions, shipment creation with tracking numbers (`SBX-...`), delivery status timelines, and return/complaint workflows.
+5. **Monitoring & Analytics (`monitoring/`):**
+   - Optional `--profile monitoring` stack launches **Prometheus**, **Grafana**, **cAdvisor**, and **backup-metrics** bound to `127.0.0.1` by default, scraping authenticated `/actuator/prometheus` backend metrics, JVM/HikariCP/HTTP telemetry, AI recommendation counters, container CPU/memory stats, and database backup health (`backup.prom`).
+6. **Database & Caching Layer (`V1`–`V4`, `@EnableCaching`):**
+   - `ConcurrentMapCacheManager` caching for categories, brands, trending products, and similar products with write-path `@CacheEvict`, `@EntityGraph`, `@BatchSize(size = 50)`, SQL aggregate counts, and V2 performance indexes.
 
 ---
 
@@ -142,10 +150,11 @@ Schema evolution is strictly managed by **Flyway** (`classpath:db/migration`) pa
    - `V1__init_schema.sql`: Creates all 34 normalized InnoDB tables (`users`, `refresh_tokens`, `products`, `orders`, `payments`, `shipments`, `user_interactions`, `audit_logs`, etc.) with `utf8mb4` encoding, foreign keys, and baseline indexes.
    - `V2__performance_indexes.sql`: Adds 12 composite/covering indexes for catalog filtering, trending queries, image ordering, interaction matrix lookups, order history sorting, and analytics counts.
    - `V3__add_email_verified_column.sql`: Adds `email_verified BIT(1) NOT NULL DEFAULT 0` to `users` without modifying existing customer records.
+   - `V4__catalog_enrichment_fields.sql`: Adds catalog enrichment fields (`draft_status`, `source_image_url`, etc.) for idempotent catalog management.
 2. **Startup Execution Order:**
    - `spring.flyway.baseline-on-migrate=true` (`baseline-version=0`) applies pending SQL migrations automatically on backend boot before JPA `EntityManagerFactory` validates schema alignment (`ddl-auto=validate`).
    - Application fails startup immediately if a migration checksum mismatches or an entity field lacks its schema column.
-3. **Adding Future Migrations:** Create an immutable sequential file `V4__<description>.sql` (never edit previously applied `V1`–`V3` files) and verify against an isolated MySQL test instance before deployment. See [DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md).
+3. **Adding Future Migrations:** Create an immutable sequential file `V5__<description>.sql` (never edit previously applied `V1`–`V4` files) and verify against an isolated MySQL test instance before deployment. See [DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md).
 
 ---
 
@@ -173,11 +182,40 @@ mvn -B clean verify
   npx playwright test --reporter=list
   ```
 - **Isolated Docker MySQL 8.0 mode:** Set `E2E_USE_MYSQL=true`, `DB_HOST`, `DB_PORT`, `DB_NAME=smartbuy_test_db`, `DB_USERNAME`, `DB_PASSWORD`, and `JWT_SECRET` (never `smartbuy_db`), then run `npx playwright test --reporter=list`.
-- **GitHub Actions CI/CD:** [.github/workflows/ci.yml](.github/workflows/ci.yml) runs `secret-hygiene`, `backend-verify`, `e2e-mysql-playwright`, and `docker-compose-verify` automatically on push and PRs.
+- **GitHub Actions CI/CD:**
+  - [.github/workflows/ci.yml](.github/workflows/ci.yml): Frontend validation, Java 21 Maven compile/unit/integration tests, isolated MySQL Playwright E2E tests, Trivy secret/misconfig scan, and Docker image build validation.
+  - [.github/workflows/docker-build.yml](.github/workflows/docker-build.yml): Isolated Docker Compose smoke verification and publishing of `ghcr.io/thammanenikiran/smartbuy_ai-backend` and `ghcr.io/thammanenikiran/smartbuy_ai-frontend` to GitHub Container Registry.
+  - [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml): Static frontend deployment to GitHub Pages (`https://thammanenikiran.github.io/smartbuy_ai/`).
+  - [.github/workflows/security.yml](.github/workflows/security.yml): Secret hygiene, dependency CVE scanning, and container vulnerability scanning.
+  - [.github/workflows/deploy-manual.yml](.github/workflows/deploy-manual.yml): Manual SSH deployment to a cloud host using immutable GHCR image tags (`docker-compose.prod.yml`).
 
 ---
 
-## 11. Current Application Limitations & Future Integrations
+## 11. Deployment & Cloud Hosting Guide
+
+### A. Static Frontend (GitHub Pages)
+- Deployed automatically from `frontend/` via `.github/workflows/deploy-pages.yml` to `https://thammanenikiran.github.io/smartbuy_ai/`.
+- Environment-aware API configuration (`frontend/js/config/api-config.js`) preserves local development behavior while requiring a configured `https://` backend URL on GitHub Pages (via repository variable `BACKEND_API_URL` or `localStorage.setItem("smartbuy_api_base_url", "https://api.yourdomain.com")`). If no backend is deployed, pages show a clear service-unavailable message without fake data.
+
+### B. Full-Stack Backend Hosting Requirements
+GitHub Pages serves static files only and **cannot** execute Spring Boot, MySQL, Docker Compose, or Grafana. Full-stack production hosting requires a Linux VPS or cloud container host with:
+- Docker Engine v24+ and Docker Compose v2+
+- Minimum 2 vCPU / 4 GB RAM (for Spring Boot + MySQL 8.0 + Nginx + optional Prometheus/Grafana)
+- HTTPS reverse proxy / TLS termination (e.g., Caddy, Nginx + Certbot, or cloud Load Balancer) forwarding traffic to Nginx (`FRONTEND_PORT`)
+- MySQL (`3306`) and backend (`8080`) kept on the private `smartbuy-net` Docker bridge network — never exposed directly to the public internet
+- Production `.env` configured with `SPRING_PROFILES_ACTIVE=prod`, strong `DB_PASSWORD`/`MYSQL_ROOT_PASSWORD`/`JWT_SECRET`, and `FRONTEND_ALLOWED_ORIGINS` restricted to your HTTPS domain(s) (e.g., `https://thammanenikiran.github.io,https://yourdomain.com`).
+
+### C. Database & Product Image Migration Procedure
+1. Create a verified local backup outside the Git repository:
+   ```powershell
+   .\scripts\backup-smartbuy.ps1 -BackupDir "C:\Users\kk139\smartbuy_backups" -RetentionDays 7
+   ```
+2. Securely transfer the generated `smartbuy_db_*.sql.gz`, `smartbuy_images_*.tar.gz`, and `backup_manifest_*.txt` to your cloud server over SCP/SFTP (never commit backups to Git).
+3. Restore onto the cloud Docker volumes using `scripts/restore-smartbuy.sh` before starting `docker compose -f docker-compose.prod.yml up -d`.
+
+---
+
+## 12. Current Application Limitations & Future Integrations
 
 - **OTP Verification (Postponed):** `OTP_ENABLED=false`; SMS/Email OTP challenge-verification endpoints are not yet integrated. `phoneVerified` and `emailVerified` remain `false` for all accounts until OTP verification is enabled (`OTP_ENABLED=true`, `AUTH_AUTO_ACTIVATE_ON_REGISTER=false`, `SPRING_PROFILES_ACTIVE=prod`). See [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 - **Online Payments (Disabled):** Razorpay checkout and webhooks remain disabled until live API keys are configured; **Cash on Delivery (`COD`)** handles checkout, order lifecycle, cancellation, and delivery payment sync end-to-end.
@@ -186,6 +224,6 @@ mvn -B clean verify
 
 ---
 
-## 12. Engineering & Verification Reports
+## 13. Engineering & Verification Reports
 - [DOCKER_TEST_REPORT.md](DOCKER_TEST_REPORT.md) | [SECURITY_HARDENING_REPORT.md](SECURITY_HARDENING_REPORT.md) | [DATABASE_OPTIMIZATION_REPORT.md](DATABASE_OPTIMIZATION_REPORT.md)
 - [PERFORMANCE_OPTIMIZATION_REPORT.md](PERFORMANCE_OPTIMIZATION_REPORT.md) | [DEPENDENCY_SECURITY_REPORT.md](DEPENDENCY_SECURITY_REPORT.md) | [REGRESSION_TEST_REPORT.md](REGRESSION_TEST_REPORT.md) | [DEPLOYMENT_READINESS_CHECKLIST.md](DEPLOYMENT_READINESS_CHECKLIST.md)

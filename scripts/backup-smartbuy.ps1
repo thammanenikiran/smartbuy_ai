@@ -24,14 +24,22 @@ $sw = [System.Diagnostics.Stopwatch]::StartNew()
 $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
 $epochNow = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
 
-$resolvedBackupDir = [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $BackupDir))
+$resolvedBackupDir = if ([System.IO.Path]::IsPathRooted($BackupDir)) {
+    [System.IO.Path]::GetFullPath($BackupDir)
+} else {
+    [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $BackupDir))
+}
 $dbBackupDir = Join-Path $resolvedBackupDir "mysql"
 $imgBackupDir = Join-Path $resolvedBackupDir "images"
 $logFile = Join-Path $resolvedBackupDir "backup.log"
 
 New-Item -ItemType Directory -Force -Path $dbBackupDir, $imgBackupDir | Out-Null
 
-$resolvedMetrics = [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $MetricsFile))
+$resolvedMetrics = if ([System.IO.Path]::IsPathRooted($MetricsFile)) {
+    [System.IO.Path]::GetFullPath($MetricsFile)
+} else {
+    [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $MetricsFile))
+}
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $resolvedMetrics) | Out-Null
 
 function Read-ExistingMetricValues {

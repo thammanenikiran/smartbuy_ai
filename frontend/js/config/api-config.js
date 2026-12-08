@@ -1,15 +1,83 @@
 /**
  * SMARTBUY AI - Central API Configuration
  * Strictly mapped to the live Java Spring Boot backend OpenAPI specification.
+ * Supports local development, Docker Nginx reverse proxy, and static GitHub Pages hosting.
  */
 
-const API_CONFIG = Object.freeze({
-  // Configurable base URL for Java Spring Boot REST API (no trailing slash)
-  BASE_URL: (window.__SMARTBUY_CONFIG__ && window.__SMARTBUY_CONFIG__.API_BASE_URL)
-    || window.localStorage.getItem("smartbuy_api_base_url")
-    || ((window.location.port === "5500" || window.location.port === "3000")
+// Optional build-time HTTPS backend URL injected by CI/CD when deployed (never hardcode localhost or fake URLs)
+const SMARTBUY_DEPLOYED_API_URL = "";
+
+function resolveSmartBuyApiConfig() {
+  const hostname = (window.location.hostname || "").toLowerCase();
+  const isGitHubPages = hostname === "github.io" || hostname.endsWith(".github.io");
+  const isLocalHost = hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]";
+  const isHttpsPage = window.location.protocol === "https:";
+
+  const normalizeCandidate = (raw) => {
+    if (!raw || typeof raw !== "string") return "";
+    const trimmed = raw.trim().replace(/\/+$/, "");
+    if (!trimmed) return "";
+    try {
+      const parsed = new URL(trimmed);
+      const targetHost = parsed.hostname.toLowerCase();
+      const targetIsLocal = targetHost === "localhost" || targetHost === "127.0.0.1" || targetHost === "[::1]";
+      if (!isLocalHost && targetIsLocal) {
+        return "";
+      }
+      if (isHttpsPage && parsed.protocol !== "https:") {
+        return "";
+      }
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+        return "";
+      }
+      return parsed.origin + parsed.pathname.replace(/\/+$/, "");
+    } catch {
+      return "";
+    }
+  };
+
+  let storedOverride = "";
+  try {
+    storedOverride = window.localStorage.getItem("smartbuy_api_base_url") || "";
+  } catch {
+    storedOverride = "";
+  }
+
+  const configuredUrl =
+    normalizeCandidate(window.__SMARTBUY_CONFIG__ && window.__SMARTBUY_CONFIG__.API_BASE_URL)
+    || normalizeCandidate(SMARTBUY_DEPLOYED_API_URL)
+    || normalizeCandidate(storedOverride);
+
+  let baseUrl = configuredUrl;
+  if (!baseUrl && !isGitHubPages) {
+    baseUrl = (window.location.port === "5500" || window.location.port === "3000")
       ? "http://localhost:8080"
-      : window.location.origin),
+      : window.location.origin;
+  }
+
+  const basePath = isGitHubPages && window.location.pathname.toLowerCase().startsWith("/smartbuy_ai")
+    ? "/smartbuy_ai"
+    : "";
+
+  return {
+    baseUrl,
+    isGitHubPages,
+    isBackendConfigured: Boolean(baseUrl),
+    basePath,
+    unavailableMessage:
+      "Backend service is unavailable. This GitHub Pages site serves the static storefront only; configure a live HTTPS SmartBuy AI Spring Boot backend URL to enable live catalog, authentication, cart, orders, and AI recommendations."
+  };
+}
+
+const _resolvedApiEnv = resolveSmartBuyApiConfig();
+
+const API_CONFIG = Object.freeze({
+  // Configurable base URL for Java Spring Boot REST API (no trailing slash; empty on GitHub Pages until backend URL is configured)
+  BASE_URL: _resolvedApiEnv.baseUrl,
+  IS_STATIC_HOSTING: _resolvedApiEnv.isGitHubPages,
+  IS_BACKEND_CONFIGURED: _resolvedApiEnv.isBackendConfigured,
+  BASE_PATH: _resolvedApiEnv.basePath,
+  UNAVAILABLE_MESSAGE: _resolvedApiEnv.unavailableMessage,
 
   // Default network request timeout in milliseconds
   TIMEOUT_MS: 15000,

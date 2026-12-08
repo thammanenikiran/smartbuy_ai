@@ -35,7 +35,7 @@ services:
       start_period: 25s
 
   backend:
-    image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY e.g. ghcr.io/org}/smartbuy-backend:${IMAGE_TAG:?Set immutable IMAGE_TAG}
+    image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY e.g. ghcr.io/org}/smartbuy_ai-backend:${IMAGE_TAG:?Set immutable IMAGE_TAG}
     container_name: smartbuy-backend
     restart: unless-stopped
     depends_on:
@@ -89,7 +89,7 @@ services:
       start_period: 45s
 
   frontend:
-    image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY e.g. ghcr.io/org}/smartbuy-frontend:${IMAGE_TAG:?Set immutable IMAGE_TAG}
+    image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY e.g. ghcr.io/org}/smartbuy_ai-frontend:${IMAGE_TAG:?Set immutable IMAGE_TAG}
     container_name: smartbuy-frontend
     restart: unless-stopped
     depends_on:
@@ -146,6 +146,7 @@ services:
       - "9090"
     volumes:
       - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/targets:/etc/prometheus/targets:ro
       - prometheus_data:/prometheus
     networks:
       - smartbuy-net

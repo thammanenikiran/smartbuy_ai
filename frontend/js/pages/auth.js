@@ -10,6 +10,12 @@ const AuthPage = {
     this.initLoginForm();
     this.initRegisterForm();
     this.initStrengthMeter();
+    if (window.API_CONFIG && !API_CONFIG.IS_BACKEND_CONFIGURED) {
+      const alertBox = document.getElementById("auth-alert");
+      if (alertBox) {
+        this.showAlert(alertBox, "error", API_CONFIG.UNAVAILABLE_MESSAGE);
+      }
+    }
   },
 
   initPasswordToggles() {
@@ -33,7 +39,7 @@ const AuthPage = {
   _safeRedirectUrl(rawRedirect, role) {
     const defaultTarget = String(role || "").toUpperCase() === "ADMIN" ? "admin/dashboard.html" : "index.html";
     if (!rawRedirect || typeof rawRedirect !== "string") return defaultTarget;
-    const trimmed = rawRedirect.trim();
+    const trimmed = rawRedirect.trim().replace(/^\/+/, "").replace(/^smartbuy_ai\//i, "");
     // Prevent open redirect: allow only relative .html pages within the same site
     if (/^[a-zA-Z0-9_\-/]+\.html(\?.*)?$/.test(trimmed) && !trimmed.startsWith("//")) {
       return trimmed;
@@ -92,8 +98,11 @@ const AuthPage = {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
 
-        if (err.isNetworkError) {
-          this.showAlert(alertBox, "error", "Cannot connect to authentication service. Ensure Spring Boot backend is running on port 8080.");
+        if (err.isNetworkError || err.isServiceUnavailable) {
+          const offlineMsg = (window.API_CONFIG && !API_CONFIG.IS_BACKEND_CONFIGURED)
+            ? API_CONFIG.UNAVAILABLE_MESSAGE
+            : "Cannot connect to authentication service. Ensure the SmartBuy AI backend is running.";
+          this.showAlert(alertBox, "error", offlineMsg);
         } else if (err.status === 403) {
           this.showAlert(
             alertBox,
@@ -210,8 +219,11 @@ const AuthPage = {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
 
-        if (err.isNetworkError) {
-          this.showAlert(alertBox, "error", "Backend service offline. Ensure Spring Boot is running on port 8080.");
+        if (err.isNetworkError || err.isServiceUnavailable) {
+          const offlineMsg = (window.API_CONFIG && !API_CONFIG.IS_BACKEND_CONFIGURED)
+            ? API_CONFIG.UNAVAILABLE_MESSAGE
+            : "Backend service offline. Ensure the SmartBuy AI backend is running.";
+          this.showAlert(alertBox, "error", offlineMsg);
         } else if (err.status === 409) {
           this.showAlert(alertBox, "error", err.message || "Email or phone number is already registered.");
         } else {

@@ -19,6 +19,9 @@ const UIState = {
     if (!url || typeof url !== "string") return fallback;
     const trimmed = url.trim();
     if (!trimmed) return fallback;
+    if (/^\/uploads\//i.test(trimmed) && window.API_CONFIG && API_CONFIG.BASE_URL && API_CONFIG.BASE_URL !== window.location.origin) {
+      return `${API_CONFIG.BASE_URL.replace(/\/+$/, "")}${trimmed}`;
+    }
     if (/^(https?:\/\/|\/|\.\.?\/|assets\/)/i.test(trimmed)) {
       return trimmed;
     }
@@ -132,13 +135,20 @@ const UIState = {
   } = {}) {
     if (!container) return;
 
-    const isNetwork = error ? Boolean(error.isNetworkError) : false;
+    const isBackendUnconfigured = window.API_CONFIG && !API_CONFIG.IS_BACKEND_CONFIGURED;
+    const isNetwork = error ? Boolean(error.isNetworkError || error.isServiceUnavailable) : isBackendUnconfigured;
     const finalTitle = title || (isNetwork ? "Backend Service Unavailable" : "Unable to Load Data");
-    const finalMessage = message || (isNetwork
-      ? `Cannot connect to the backend server at ${API_CONFIG.BASE_URL}. Please ensure your Java Spring Boot service is running.`
-      : (error ? error.message : "An unexpected API error occurred while retrieving information."));
+    const finalMessage = message || (isBackendUnconfigured
+      ? API_CONFIG.UNAVAILABLE_MESSAGE
+      : (isNetwork
+        ? `Cannot connect to the backend server at ${API_CONFIG.BASE_URL}. Please ensure your Java Spring Boot service is running.`
+        : (error ? error.message : "An unexpected API error occurred while retrieving information.")));
     const iconClass = isNetwork ? "bi-wifi-off" : "bi-exclamation-triangle-fill";
     const stateType = isNetwork ? "offline" : "error";
+    const statusLabel = isBackendUnconfigured
+      ? "Static GitHub Pages Frontend (Backend Not Configured)"
+      : (error && error.status ? `HTTP ${this.escapeHTML(error.status)}` : (isNetwork ? "Connection Refused / Offline" : "Client Error"));
+    const targetLabel = API_CONFIG.BASE_URL || "Not configured";
 
     container.innerHTML = `
       <div class="ui-state-container">
@@ -149,7 +159,7 @@ const UIState = {
           <h3 class="ui-state-title">${this.escapeHTML(finalTitle)}</h3>
           <p class="ui-state-desc">${this.escapeHTML(finalMessage)}</p>
           <div class="ui-state-meta-box">
-            Status: ${error && error.status ? `HTTP ${this.escapeHTML(error.status)}` : (isNetwork ? "Connection Refused / Offline" : "Client Error")} • Target: ${this.escapeHTML(API_CONFIG.BASE_URL)}
+            Status: ${statusLabel} • Target: ${this.escapeHTML(targetLabel)}
           </div>
           ${retryCallback ? `
             <button class="btn-retry" id="btn-state-retry" type="button">

@@ -22,22 +22,33 @@ build/
 *.pfx
 *.jks
 *.keystore
+*.crt
+*.cer
+*.der
 secrets/
+certs/
 
 # Logs & runtime diagnostics
 *.log
 logs/
 frontend/*.log
 
-# Database dumps, customer data exports & local backups
+# Database dumps, customer data exports, Docker DB storage & local backups
+*.sql
+!src/main/resources/db/migration/**/*.sql
+!src/test/resources/**/*.sql
 *.sql.gz
 *.dump
 *.bak
 *.csv
 backups/
 data/
+mysql-data/
+db-data/
+volumes/
 uploads/
 customer-data/
+exports/
 
 # Node / Playwright E2E test outputs
 node_modules/

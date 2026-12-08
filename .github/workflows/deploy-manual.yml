@@ -80,6 +80,7 @@ jobs:
           ssh-keyscan -p "$DEPLOY_PORT" -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts
 
           scp -P "$DEPLOY_PORT" -i ~/.ssh/deploy_key docker-compose.prod.yml "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_APP_DIR/docker-compose.prod.yml"
+          scp -r -P "$DEPLOY_PORT" -i ~/.ssh/deploy_key monitoring "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_APP_DIR/"
 
           ssh -p "$DEPLOY_PORT" -i ~/.ssh/deploy_key "$DEPLOY_USER@$DEPLOY_HOST" bash -s << REMOTE
             set -euo pipefail

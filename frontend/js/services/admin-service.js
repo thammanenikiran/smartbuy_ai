@@ -56,9 +56,14 @@ const AdminService = {
   },
 
   async uploadImage(file) {
+    if (!API_CONFIG.IS_BACKEND_CONFIGURED) {
+      throw new Error(API_CONFIG.UNAVAILABLE_MESSAGE);
+    }
     const formData = new FormData();
     formData.append("file", file);
-    const token = localStorage.getItem(API_CONFIG.STORAGE_KEYS.ACCESS_TOKEN);
+    const token = window.AuthService && typeof AuthService.getAccessToken === "function"
+      ? AuthService.getAccessToken()
+      : null;
     const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.ADMIN.UPLOAD_IMAGE}`, {
       method: "POST",
       headers: token ? { Authorization: `Bearer ${token}` } : {},

@@ -27,6 +27,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // 3. Initialize Shared UI Components
+  initStaticHostingNotice();
   initNavbar();
   syncGlobalAuthHeader();
   initNotificationDropdown();
@@ -43,6 +44,28 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   window.dispatchEvent(new CustomEvent("smartbuy:app-ready"));
 });
+
+function initStaticHostingNotice() {
+  if (!window.API_CONFIG || API_CONFIG.IS_BACKEND_CONFIGURED) return;
+  if (document.getElementById("smartbuy-static-notice")) return;
+
+  const banner = document.createElement("div");
+  banner.id = "smartbuy-static-notice";
+  banner.setAttribute("role", "status");
+  banner.style.cssText =
+    "background:#FFFBEB;border-bottom:1px solid #FDE68A;color:#92400E;padding:0.65rem 1rem;font-size:0.875rem;display:flex;align-items:center;justify-content:center;gap:0.6rem;flex-wrap:wrap;text-align:center;z-index:950;position:relative;";
+  banner.innerHTML = `
+    <i class="bi bi-cloud-slash" aria-hidden="true"></i>
+    <span><strong>Static Preview Mode:</strong> ${UIState.escapeHTML(API_CONFIG.UNAVAILABLE_MESSAGE)}</span>
+  `;
+
+  const header = document.querySelector("header.smart-navbar");
+  if (header && header.parentNode) {
+    header.parentNode.insertBefore(banner, header.nextSibling);
+  } else if (document.body) {
+    document.body.insertBefore(banner, document.body.firstChild);
+  }
+}
 
 function initGlobalSecurityEvents() {
   window.addEventListener("smartbuy:auth-changed", () => {
