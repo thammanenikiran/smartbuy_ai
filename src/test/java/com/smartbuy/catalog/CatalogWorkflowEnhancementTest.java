@@ -108,4 +108,26 @@ class CatalogWorkflowEnhancementTest {
         dupNameReq.setActive(false);
         assertThrows(DuplicateResourceException.class, () -> productService.createProduct(dupNameReq));
     }
+
+    @Test
+    void filteringByParentCategoryIncludesChildSubcategoryProducts() {
+        Category parent = categoryRepository.save(new Category("Fashion Parent", "fashion-parent-test", "parent", null));
+        Category child = categoryRepository.save(new Category("Shirts Subcat", "shirts-subcat-test", "child", parent));
+        Brand brand = brandRepository.save(new Brand("TestShirtBrand", "test-shirt-brand", "desc", null));
+
+        ProductCreateRequest req = new ProductCreateRequest();
+        req.setSku("PARENT-VIS-001");
+        req.setName("Cotton Formal Shirt");
+        req.setCategoryId(child.getId());
+        req.setBrandId(brand.getId());
+        req.setPrice(new BigDecimal("1499.00"));
+        req.setInitialStock(10);
+        req.setActive(true);
+        productService.createProduct(req);
+
+        Page<ProductResponse> parentFiltered = productService.filterProducts(
+                parent.getId(), null, null, null, null, false, PageRequest.of(0, 20)
+        );
+        assertTrue(parentFiltered.getContent().stream().anyMatch(p -> "PARENT-VIS-001".equals(p.sku())));
+    }
 }

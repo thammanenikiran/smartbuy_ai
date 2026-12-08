@@ -50,7 +50,7 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
     @Query("""
         SELECT p FROM Product p
         WHERE p.archived = false AND p.active = true
-        AND (:categoryId IS NULL OR p.category.id = :categoryId)
+        AND (:categoryId IS NULL OR p.category.id = :categoryId OR p.category.id IN (SELECT c.id FROM Category c WHERE c.parentCategory.id = :categoryId))
         AND (:brandId IS NULL OR p.brand.id = :brandId)
         AND (:minPrice IS NULL OR p.price >= :minPrice)
         AND (:maxPrice IS NULL OR p.price <= :maxPrice)
