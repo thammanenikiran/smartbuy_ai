@@ -1,0 +1,107 @@
+{
+  "retrievalDate": "2026-12-08",
+  "targetTotalRequested": 95,
+  "categories": [
+    {
+      "name": "Men's Fashion",
+      "description": "Men's and boys' everyday apparel, bottoms, and loungewear",
+      "parent": null
+    },
+    {
+      "name": "Men's Night Pants",
+      "description": "Men's cotton, checked, printed, plain, and relaxed-fit lounge and night pants",
+      "parent": "Men's Fashion"
+    },
+    {
+      "name": "Shirts",
+      "description": "Men's formal, casual, checked, striped, solid, denim, printed, and linen shirts",
+      "parent": "Men's Fashion"
+    },
+    {
+      "name": "Pants and Trousers",
+      "description": "Men's jeans, chinos, formal trousers, cargo pants, casual trousers, and joggers",
+      "parent": "Men's Fashion"
+    },
+    {
+      "name": "Women's Fashion",
+      "description": "Women's ethnic wear and comfortable loungewear",
+      "parent": null
+    },
+    {
+      "name": "Women's Night Pants",
+      "description": "Women's floral, cotton, printed, relaxed-fit, and plain night pants",
+      "parent": "Women's Fashion"
+    },
+    {
+      "name": "Short Kurtis",
+      "description": "Women's cotton, floral printed, embroidered, straight-cut, and A-line short kurtis",
+      "parent": "Women's Fashion"
+    },
+    {
+      "name": "Long Kurtis",
+      "description": "Women's Anarkali, straight-cut, A-line, cotton, printed, and embroidered long ethnic kurtis",
+      "parent": "Women's Fashion"
+    }
+  ],
+  "brands": [
+    {
+      "name": "Nike",
+      "description": "Nike athletic apparel and sportswear",
+      "website": "https://www.nike.com/in/"
+    },
+    {
+      "name": "Adidas",
+      "description": "Adidas sportswear, training trousers, and apparel",
+      "website": "https://www.adidas.co.in/"
+    },
+    {
+      "name": "Puma",
+      "description": "Puma athletic and lifestyle clothing",
+      "website": "https://in.puma.com/"
+    },
+    {
+      "name": "Zara",
+      "description": "Zara contemporary menswear and womenswear",
+      "website": "https://www.zara.com/in/"
+    }
+  ],
+  "categoryQuotas": [
+    {
+      "category": "Men's Night Pants",
+      "parentCategory": "Men's Fashion",
+      "targetQuantity": 20,
+      "unmetReason": "No authorized manufacturer apparel supplier catalogue and matching garment photographs permitting commercial reuse are available in the workspace or accessible without scraping protected retail platforms."
+    },
+    {
+      "category": "Shirts",
+      "parentCategory": "Men's Fashion",
+      "targetQuantity": 20,
+      "unmetReason": "No authorized manufacturer men's shirt supplier feed with SKU-matched permitted photographs is available without scraping protected retail platforms or attaching unrelated stock photos."
+    },
+    {
+      "category": "Pants and Trousers",
+      "parentCategory": "Men's Fashion",
+      "targetQuantity": 10,
+      "unmetReason": "No authorized manufacturer men's trousers/jeans supplier feed with SKU-matched permitted photographs is available."
+    },
+    {
+      "category": "Women's Night Pants",
+      "parentCategory": "Women's Fashion",
+      "targetQuantity": 10,
+      "unmetReason": "No authorized manufacturer women's nightwear supplier feed with SKU-matched permitted photographs is available."
+    },
+    {
+      "category": "Short Kurtis",
+      "parentCategory": "Women's Fashion",
+      "targetQuantity": 15,
+      "unmetReason": "No authorized Indian ethnic apparel supplier feed for short kurtis with SKU-matched permitted photographs is available."
+    },
+    {
+      "category": "Long Kurtis",
+      "parentCategory": "Women's Fashion",
+      "targetQuantity": 20,
+      "unmetReason": "No authorized Indian ethnic apparel supplier feed for long/Anarkali kurtis with SKU-matched permitted photographs is available."
+    }
+  ],
+  "products": []
+}

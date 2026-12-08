@@ -154,6 +154,16 @@ async function uploadImageToBackend(token, downloaded, filenameHint) {
   return { ok: true, ...data };
 }
 
+function normalizeName(s) {
+  return String(s || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\b(xs|s|m|l|xl|xxl|xxxl|2xl|3xl|small|medium|large|free\s*size)\b/gi, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 async function fetchAllAdminProducts(token) {
   const all = [];
   let page = 0;
@@ -354,14 +364,62 @@ async function main() {
     }
   }
 
-  // 3. Load existing products (active + draft/inactive) for strict duplicate prevention
+  // 3. Load existing products (active + inactive + draft + out-of-stock) & inspect metadata for multi-key duplicate prevention
   const existingProducts = await fetchAllAdminProducts(token);
   const existingSkus = new Set(existingProducts.map((p) => String(p.sku || "").trim().toUpperCase()));
+  const existingNamesGlobal = new Set(existingProducts.map((p) => normalizeName(p.name)));
   const existingNameBrand = new Set(
-    existingProducts.map((p) => `${String(p.name || "").trim().toLowerCase()}::${p.brandId || 0}`)
+    existingProducts.map((p) => `${normalizeName(p.name)}::${p.brandId || 0}`)
   );
+  const existingMfgIds = new Set();
+  const existingSourceUrls = new Set();
+  const existingColorDesign = new Set();
+  const existingImageKeys = new Set();
+  const existingCountByCategory = new Map();
 
-  // 4. Import verified products with authorized downloaded images & draft (active=false, stock=0) safety
+  for (const p of existingProducts) {
+    const cKey = String(p.categoryName || "").trim().toLowerCase();
+    existingCountByCategory.set(cKey, (existingCountByCategory.get(cKey) || 0) + 1);
+    if (p.primaryImageUrl) existingImageKeys.add(String(p.primaryImageUrl).trim());
+    const detRes = await apiFetch(`/api/products/${p.id}`, { headers: authHeaders });
+    if (detRes.ok) {
+      const det = unwrap(detRes.json);
+      for (const u of det?.imageUrls || []) {
+        if (u) existingImageKeys.add(String(u).trim());
+      }
+      if (det?.attributesJson) {
+        try {
+          const attrs = JSON.parse(det.attributesJson);
+          if (attrs.manufacturerProductId) existingMfgIds.add(String(attrs.manufacturerProductId).trim().toLowerCase());
+          if (attrs.sourceUrl) existingSourceUrls.add(String(attrs.sourceUrl).trim().toLowerCase());
+          const col = String(attrs.color || (Array.isArray(attrs.availableColors) ? attrs.availableColors[0] : "") || "").trim().toLowerCase();
+          const pat = String(attrs.pattern || attrs.design || "").trim().toLowerCase();
+          if (col && pat) existingColorDesign.add(`${p.brandId || 0}::${p.categoryId || 0}::${col}::${pat}`);
+        } catch { }
+      }
+    }
+  }
+
+  const quotaByCatLower = new Map();
+  for (const q of manifest.categoryQuotas || []) {
+    const k = String(q.category || "").trim().toLowerCase();
+    const ex = existingCountByCategory.get(k) || 0;
+    const miss = Math.max(0, Number(q.targetQuantity || 0) - ex);
+    quotaByCatLower.set(k, {
+      category: q.category,
+      parentCategory: q.parentCategory || null,
+      targetQuantity: Number(q.targetQuantity || 0),
+      existingBefore: ex,
+      missingQuantity: miss,
+      newlyAdded: 0,
+      skippedDuplicates: 0,
+      failedImports: 0,
+      validatedImages: 0,
+      unmetReason: q.unmetReason || null,
+    });
+  }
+
+  // 4. Import verified products respecting missing-quantity caps, multi-key duplicate checks & draft safety
   for (const item of manifest.products || []) {
     const sku = String(item.sku || "").trim().toUpperCase();
     const cat = catByNameLower.get(String(item.category || "").trim().toLowerCase()) || catBySlug.get(slugify(item.category));
@@ -373,17 +431,41 @@ async function main() {
       report.failedImports.push({ sku, name: item.name, reason: `Missing category: ${item.category}` });
       continue;
     }
+    const qEntry = quotaByCatLower.get(cat.name.trim().toLowerCase());
+    if (qEntry && qEntry.newlyAdded >= qEntry.missingQuantity) {
+      qEntry.skippedDuplicates++;
+      report.skippedDuplicates.push({ sku, name: item.name, reason: `Category quota already satisfied (${qEntry.existingBefore}/${qEntry.targetQuantity})` });
+      continue;
+    }
+
+    const normName = normalizeName(item.name);
+    const mfgId = item.manufacturerProductId ? String(item.manufacturerProductId).trim().toLowerCase() : "";
+    const srcUrl = item.sourceUrl ? String(item.sourceUrl).trim().toLowerCase() : "";
+    const itemColor = String(item.specs?.color || (Array.isArray(item.availableColors) ? item.availableColors[0] : "") || "").trim().toLowerCase();
+    const itemPattern = String(item.specs?.pattern || item.specs?.design || "").trim().toLowerCase();
+    const colorDesignKey = (itemColor && itemPattern) ? `${brand?.id || 0}::${cat.id}::${itemColor}::${itemPattern}` : "";
+
     if (RESUME && state.completedSkus.includes(sku)) {
+      if (qEntry) qEntry.skippedDuplicates++;
       report.skippedDuplicates.push({ sku, name: item.name, reason: "Resumed (already in import-state)" });
       continue;
     }
-    if (existingSkus.has(sku) || existingNameBrand.has(`${item.name.trim().toLowerCase()}::${brand?.id || 0}`)) {
-      report.skippedDuplicates.push({ sku, name: item.name, reason: "Duplicate SKU or Name+Brand exists in MySQL" });
+    if (
+      existingSkus.has(sku) ||
+      existingNameBrand.has(`${normName}::${brand?.id || 0}`) ||
+      existingNamesGlobal.has(normName) ||
+      (mfgId && existingMfgIds.has(mfgId)) ||
+      (srcUrl && existingSourceUrls.has(srcUrl)) ||
+      (colorDesignKey && existingColorDesign.has(colorDesignKey))
+    ) {
+      if (qEntry) qEntry.skippedDuplicates++;
+      report.skippedDuplicates.push({ sku, name: item.name, reason: "Duplicate SKU, normalized name, brand+category, manufacturerId, sourceUrl, or color+design in MySQL" });
       if (!state.completedSkus.includes(sku)) state.completedSkus.push(sku);
       continue;
     }
 
     if (!Array.isArray(item.sourceImageUrls) || item.sourceImageUrls.length === 0) {
+      if (qEntry) qEntry.failedImports++;
       report.failedImports.push({ sku, name: item.name, reason: "Incomplete: no authorized product image URL" });
       continue;
     }
@@ -391,8 +473,8 @@ async function main() {
     const uploadedUrls = [];
     if (!DRY_RUN) {
       for (let idx = 0; idx < item.sourceImageUrls.length; idx++) {
-        const srcUrl = item.sourceImageUrls[idx];
-        const dl = await downloadAndValidateImage(srcUrl);
+        const imgUrl = item.sourceImageUrls[idx];
+        const dl = await downloadAndValidateImage(imgUrl);
         if (!dl.ok) {
           console.warn(`Image download failed for ${sku}[${idx}]: ${dl.error}`);
           continue;
@@ -402,7 +484,12 @@ async function main() {
           console.warn(`Image upload failed for ${sku}[${idx}]: ${up.error}`);
           continue;
         }
+        if (existingImageKeys.has(up.url)) {
+          console.warn(`Image similarity/hash collision detected for ${sku}: ${up.url}`);
+        }
         uploadedUrls.push(up.url);
+        existingImageKeys.add(up.url);
+        if (qEntry) qEntry.validatedImages++;
         report.imagesUploaded.push({
           target: `product:${sku}`,
           url: up.url,
@@ -413,6 +500,7 @@ async function main() {
         });
       }
       if (uploadedUrls.length === 0) {
+        if (qEntry) qEntry.failedImports++;
         state.failedSkus[sku] = "No valid product image downloaded/uploaded";
         report.failedImports.push({ sku, name: item.name, reason: "Image download/upload validation failed" });
         continue;
@@ -421,25 +509,26 @@ async function main() {
 
     const attributesObj = {
       ...(item.specs || {}),
+      manufacturerProductId: item.manufacturerProductId || null,
       availableColors: item.availableColors || [],
       availableSizes: item.availableSizes || [],
       referencePriceInr: item.referencePriceInr,
       sourceUrl: item.sourceUrl,
       imageLicense: item.imageLicense,
       retrievalDate: item.retrievalDate || manifest.retrievalDate,
-      approvalStatus: "PENDING_ADMIN_APPROVAL",
+      approvalStatus: item.active === true ? "APPROVED" : "PENDING_ADMIN_APPROVAL",
     };
 
     const payload = {
       sku,
       name: item.name,
-      description: `${item.shortDescription} ${item.description}`.trim(),
+      description: `${item.shortDescription || ""} ${item.description || ""}`.trim(),
       categoryId: cat.id,
       brandId: brand ? brand.id : null,
       price: Number(item.referencePriceInr),
-      discountPercentage: 0,
-      initialStock: 0,
-      active: false,
+      discountPercentage: item.discountPercentage ? Number(item.discountPercentage) : 0,
+      initialStock: item.initialStock ? Number(item.initialStock) : 0,
+      active: item.active === true,
       tags: item.tags || "",
       attributesJson: JSON.stringify(attributesObj),
       imageUrls: uploadedUrls,
@@ -458,7 +547,12 @@ async function main() {
     if (prodRes.ok) {
       const created = unwrap(prodRes.json);
       existingSkus.add(sku);
-      existingNameBrand.add(`${item.name.trim().toLowerCase()}::${brand?.id || 0}`);
+      existingNamesGlobal.add(normName);
+      existingNameBrand.add(`${normName}::${brand?.id || 0}`);
+      if (mfgId) existingMfgIds.add(mfgId);
+      if (srcUrl) existingSourceUrls.add(srcUrl);
+      if (colorDesignKey) existingColorDesign.add(colorDesignKey);
+      if (qEntry) qEntry.newlyAdded++;
       state.completedSkus.push(sku);
       delete state.failedSkus[sku];
       fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true });
@@ -476,16 +570,30 @@ async function main() {
         imageUrls: created.imageUrls,
       });
     } else if (prodRes.status === 409) {
+      if (qEntry) qEntry.skippedDuplicates++;
       report.skippedDuplicates.push({ sku, name: item.name, reason: prodRes.json?.message || "HTTP 409 Duplicate" });
     } else {
+      if (qEntry) qEntry.failedImports++;
       state.failedSkus[sku] = prodRes.json?.message || `HTTP ${prodRes.status}`;
       report.failedImports.push({ sku, name: item.name, reason: prodRes.json?.message || `HTTP ${prodRes.status}` });
     }
   }
 
-  // 5. Post-import DB verification via admin API
+  // 5. Post-import DB verification & quota calculation via admin API
   const postProducts = DRY_RUN ? existingProducts : await fetchAllAdminProducts(token);
+  const quotaSummary = [];
+  for (const [, q] of quotaByCatLower) {
+    const inCat = postProducts.filter((p) => String(p.categoryName || "").trim().toLowerCase() === q.category.trim().toLowerCase());
+    quotaSummary.push({
+      ...q,
+      finalQuantity: inCat.length,
+      activeAndSellable: inCat.filter((p) => p.active && p.availableStock > 0).length,
+      draftProducts: inCat.filter((p) => !p.active).length,
+    });
+  }
+
   report.finishedAt = new Date().toISOString();
+  report.categoryQuotaSummary = quotaSummary;
   report.totalProductsInCatalogAfter = postProducts.length;
   report.totalActiveSellable = postProducts.filter((p) => p.active && p.availableStock > 0).length;
   report.totalDraftPendingApproval = postProducts.filter((p) => !p.active).length;
@@ -510,6 +618,7 @@ async function main() {
         totalCatalogProducts: report.totalProductsInCatalogAfter,
         totalDraftPendingApproval: report.totalDraftPendingApproval,
         totalActiveSellable: report.totalActiveSellable,
+        categoryQuotaSummary: quotaSummary,
       },
       null,
       2
