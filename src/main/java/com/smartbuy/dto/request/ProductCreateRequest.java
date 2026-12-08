@@ -32,6 +32,8 @@ public class ProductCreateRequest {
     @Min(value = 0, message = "Initial stock cannot be negative")
     private int initialStock = 0;
 
+    private Boolean active;
+
     private String tags;
 
     private String attributesJson;
@@ -100,6 +102,14 @@ public class ProductCreateRequest {
 
     public void setInitialStock(int initialStock) {
         this.initialStock = initialStock;
+    }
+
+    public Boolean getActive() {
+        return active;
+    }
+
+    public void setActive(Boolean active) {
+        this.active = active;
     }
 
     public String getTags() {

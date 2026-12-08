@@ -13,6 +13,9 @@ public class BrandRequest {
 
     private String logoUrl;
 
+    @Size(max = 255)
+    private String website;
+
     public String getName() {
         return name;
     }
@@ -35,5 +38,13 @@ public class BrandRequest {
 
     public void setLogoUrl(String logoUrl) {
         this.logoUrl = logoUrl;
+    }
+
+    public String getWebsite() {
+        return website;
+    }
+
+    public void setWebsite(String website) {
+        this.website = website;
     }
 }

@@ -71,6 +71,14 @@ public class ProductServiceImpl implements ProductService {
             throw new DuplicateResourceException("Product with SKU already exists: " + sku);
         }
 
+        String normalizedName = request.getName().trim();
+        boolean duplicateName = request.getBrandId() != null
+                ? productRepository.existsByNameIgnoreCaseAndBrandIdAndArchivedFalse(normalizedName, request.getBrandId())
+                : productRepository.existsByNameIgnoreCaseAndBrandIsNullAndArchivedFalse(normalizedName);
+        if (duplicateName) {
+            throw new DuplicateResourceException("Product already exists for brand with name: " + normalizedName);
+        }
+
         Category category = categoryRepository.findById(request.getCategoryId())
                 .orElseThrow(() -> new ResourceNotFoundException("Category not found with ID: " + request.getCategoryId()));
 
@@ -82,7 +90,7 @@ public class ProductServiceImpl implements ProductService {
 
         Product product = new Product();
         product.setSku(sku);
-        product.setName(request.getName().trim());
+        product.setName(normalizedName);
         product.setDescription(request.getDescription() != null ? request.getDescription().trim() : null);
         product.setCategory(category);
         product.setBrand(brand);
@@ -90,7 +98,7 @@ public class ProductServiceImpl implements ProductService {
         product.setDiscountPercentage(request.getDiscountPercentage() != null ? request.getDiscountPercentage() : BigDecimal.ZERO);
         product.setStockQuantity(request.getInitialStock());
         product.setReservedStock(0);
-        product.setActive(true);
+        product.setActive(request.getActive() == null || Boolean.TRUE.equals(request.getActive()));
         product.setArchived(false);
         product.setTags(request.getTags());
         product.setAttributesJson(request.getAttributesJson());
@@ -242,6 +250,20 @@ public class ProductServiceImpl implements ProductService {
             return filterProducts(null, null, null, null, null, false, pageable);
         }
         return productRepository.searchProducts(query.trim(), pageable)
+                .map(ProductResponse::fromEntity);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<ProductResponse> getAdminProducts(
+            Boolean archived,
+            Boolean active,
+            Long categoryId,
+            Long brandId,
+            String query,
+            Pageable pageable) {
+        String normalizedQuery = (query == null || query.isBlank()) ? null : query.trim();
+        return productRepository.findAdminProducts(archived, active, categoryId, brandId, normalizedQuery, pageable)
                 .map(ProductResponse::fromEntity);
     }
 

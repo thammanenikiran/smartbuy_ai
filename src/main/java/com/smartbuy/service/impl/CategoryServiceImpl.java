@@ -34,9 +34,10 @@ public class CategoryServiceImpl implements CategoryService {
     @Transactional
     @CacheEvict(value = {"categories", "trendingProducts", "similarProducts"}, allEntries = true)
     public CategoryResponse createCategory(CategoryRequest request) {
-        String slug = generateSlug(request.getName());
-        if (categoryRepository.existsBySlug(slug)) {
-            throw new DuplicateResourceException("Category already exists with slug: " + slug);
+        String normalizedName = request.getName().trim();
+        String slug = generateSlug(normalizedName);
+        if (categoryRepository.existsBySlug(slug) || categoryRepository.existsByNameIgnoreCase(normalizedName)) {
+            throw new DuplicateResourceException("Category already exists: " + normalizedName);
         }
 
         Category parent = null;
@@ -45,7 +46,10 @@ public class CategoryServiceImpl implements CategoryService {
                     .orElseThrow(() -> new ResourceNotFoundException("Parent category not found with ID: " + request.getParentCategoryId()));
         }
 
-        Category category = new Category(request.getName().trim(), slug, request.getDescription(), parent);
+        Category category = new Category(normalizedName, slug, request.getDescription(), parent);
+        if (request.getImageUrl() != null && !request.getImageUrl().isBlank()) {
+            category.setImageUrl(request.getImageUrl().trim());
+        }
         return CategoryResponse.fromEntity(categoryRepository.save(category));
     }
 
@@ -65,6 +69,9 @@ public class CategoryServiceImpl implements CategoryService {
         category.setName(request.getName().trim());
         category.setDescription(request.getDescription());
         category.setParentCategory(parent);
+        if (request.getImageUrl() != null) {
+            category.setImageUrl(request.getImageUrl().isBlank() ? null : request.getImageUrl().trim());
+        }
 
         return CategoryResponse.fromEntity(categoryRepository.save(category));
     }

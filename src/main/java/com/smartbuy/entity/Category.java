@@ -26,6 +26,9 @@ public class Category {
     @JoinColumn(name = "parent_id")
     private Category parentCategory;
 
+    @Column(length = 500)
+    private String imageUrl;
+
     @Column(nullable = false)
     private boolean active = true;
 
@@ -86,6 +89,14 @@ public class Category {
 
     public void setParentCategory(Category parentCategory) {
         this.parentCategory = parentCategory;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
     public boolean isActive() {

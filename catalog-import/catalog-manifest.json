@@ -1,0 +1,907 @@
+{
+  "retrievalDate": "2026-12-08",
+  "targetTotalRequested": 150,
+  "categories": [
+    {
+      "name": "Electronics",
+      "description": "Consumer electronics, personal computing, mobile devices, audio hardware, wearables, and genuine accessories",
+      "parent": null,
+      "sourceImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Apple_iPhone_15_Pro.jpg/960px-Apple_iPhone_15_Pro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageLicense": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Smartphones",
+      "description": "5G flagship and everyday unlocked smartphones",
+      "parent": "Electronics",
+      "sourceImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Samsung_Galaxy_S24_%28webtekno%29_008.png/960px-Samsung_Galaxy_S24_%28webtekno%29_008.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageLicense": "CC BY 3.0"
+    },
+    {
+      "name": "Laptops",
+      "description": "Ultrabooks, workstation laptops, and portable computing systems",
+      "parent": "Electronics",
+      "sourceImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/M3_Macbook_Pro_14_inch_Space_Grey_model.jpg/960px-M3_Macbook_Pro_14_inch_Space_Grey_model.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageLicense": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Headphones & Earbuds",
+      "description": "Active noise cancelling headphones, studio monitors, and wireless earbuds",
+      "parent": "Electronics",
+      "sourceImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.4.jpg/960px-Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageLicense": "CC BY 4.0"
+    },
+    {
+      "name": "Smartwatches",
+      "description": "GPS fitness wearables, LTE smartwatches, and health trackers",
+      "parent": "Electronics",
+      "sourceImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Apple_Watch_SE_2_%28GPS_%2B_Cellular%2C_40mm%2C_Midnight%29_with_Anchor_Blue_Sport_Loop.jpg/960px-Apple_Watch_SE_2_%28GPS_%2B_Cellular%2C_40mm%2C_Midnight%29_with_Anchor_Blue_Sport_Loop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageLicense": "CC0"
+    },
+    {
+      "name": "Accessories",
+      "description": "Storage SSDs, USB-C hubs, power banks, keyboards, mice, and hardware accessories",
+      "parent": "Electronics",
+      "sourceImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_RIGHT_SIDE.jpg/960px-SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_RIGHT_SIDE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "imageLicense": "CC BY-SA 4.0"
+    },
+    {
+      "name": "Men's Fashion",
+      "description": "Men's and boys' everyday apparel, bottoms, and loungewear",
+      "parent": null
+    },
+    {
+      "name": "Shirts",
+      "description": "Men's and boys' casual, formal, and oxford shirts",
+      "parent": "Men's Fashion"
+    },
+    {
+      "name": "Pants and Trousers",
+      "description": "Men's chinos, formal trousers, and everyday pants",
+      "parent": "Men's Fashion"
+    },
+    {
+      "name": "Shorts",
+      "description": "Men's chino, cotton, and athletic shorts",
+      "parent": "Men's Fashion"
+    },
+    {
+      "name": "Men's Night Pants",
+      "description": "Men's cotton lounge and pyjama night pants",
+      "parent": "Men's Fashion"
+    },
+    {
+      "name": "Women's Fashion",
+      "description": "Women's ethnic wear and comfortable loungewear",
+      "parent": null
+    },
+    {
+      "name": "Short Kurtis",
+      "description": "Women's cotton, rayon, and embroidered short kurtis",
+      "parent": "Women's Fashion"
+    },
+    {
+      "name": "Women's Night Pants",
+      "description": "Women's relaxed-fit cotton and knit night pants",
+      "parent": "Women's Fashion"
+    }
+  ],
+  "brands": [
+    {
+      "name": "Apple",
+      "description": "Apple Inc. consumer hardware and silicon ecosystem",
+      "website": "https://www.apple.com/in/",
+      "logoUrl": "https://cdn.simpleicons.org/apple"
+    },
+    {
+      "name": "Samsung",
+      "description": "Samsung Electronics mobile, computing, storage, and wearable devices",
+      "website": "https://www.samsung.com/in/",
+      "logoUrl": "https://cdn.simpleicons.org/samsung"
+    },
+    {
+      "name": "Google",
+      "description": "Google Pixel smartphones and Google TV streaming hardware",
+      "website": "https://store.google.com/in/",
+      "logoUrl": "https://cdn.simpleicons.org/google"
+    },
+    {
+      "name": "OnePlus",
+      "description": "OnePlus Technology flagship smartphones and audio hardware",
+      "website": "https://www.oneplus.in/",
+      "logoUrl": "https://cdn.simpleicons.org/oneplus"
+    },
+    {
+      "name": "Sony",
+      "description": "Sony audio, noise-cancelling headphones, and PlayStation gaming hardware",
+      "website": "https://www.sony.co.in/",
+      "logoUrl": "https://cdn.simpleicons.org/sony"
+    },
+    {
+      "name": "Dell",
+      "description": "Dell Technologies XPS ultrabooks and computing systems",
+      "website": "https://www.dell.com/en-in",
+      "logoUrl": "https://cdn.simpleicons.org/dell"
+    },
+    {
+      "name": "HP",
+      "description": "HP Inc. Spectre and convertible premium notebooks",
+      "website": "https://www.hp.com/in-en/",
+      "logoUrl": "https://cdn.simpleicons.org/hp"
+    },
+    {
+      "name": "Lenovo",
+      "description": "Lenovo ThinkPad business and enterprise ultrabooks",
+      "website": "https://www.lenovo.com/in/en/",
+      "logoUrl": "https://cdn.simpleicons.org/lenovo"
+    },
+    {
+      "name": "ASUS",
+      "description": "ASUS Zenbook ultrabooks and precision displays",
+      "website": "https://www.asus.com/in/",
+      "logoUrl": "https://cdn.simpleicons.org/asus"
+    },
+    {
+      "name": "Bose",
+      "description": "Bose Corporation acoustic noise-cancelling headphones",
+      "website": "https://www.boseindia.com/",
+      "logoUrl": "https://cdn.simpleicons.org/bose"
+    },
+    {
+      "name": "JBL",
+      "description": "JBL wireless consumer audio headphones and speakers",
+      "website": "https://in.jbl.com/",
+      "logoUrl": "https://cdn.simpleicons.org/jbl"
+    },
+    {
+      "name": "Garmin",
+      "description": "Garmin Ltd. multisport GPS watches and navigation wearables",
+      "website": "https://www.garmin.co.in/",
+      "logoUrl": "https://cdn.simpleicons.org/garmin"
+    },
+    {
+      "name": "Fitbit",
+      "description": "Fitbit fitness smartwatches and activity wearables by Google",
+      "website": "https://www.fitbit.com/",
+      "logoUrl": "https://cdn.simpleicons.org/fitbit"
+    },
+    {
+      "name": "Xiaomi",
+      "description": "Xiaomi Mi smartwatches, mobile hardware, and connected accessories",
+      "website": "https://www.mi.com/in/",
+      "logoUrl": "https://cdn.simpleicons.org/xiaomi"
+    },
+    {
+      "name": "Logitech",
+      "description": "Logitech ergonomic mice and wireless productivity peripherals",
+      "website": "https://www.logitech.com/en-in",
+      "logoUrl": "https://cdn.simpleicons.org/logitech"
+    },
+    {
+      "name": "Anker",
+      "description": "Anker Innovations USB-C hubs and portable power banks",
+      "website": "https://www.anker.com/",
+      "logoUrl": "https://cdn.simpleicons.org/anker"
+    },
+    {
+      "name": "SanDisk",
+      "description": "SanDisk portable SSDs and flash memory storage",
+      "website": "https://www.westerndigital.com/en-in/brand/sandisk",
+      "logoUrl": "https://cdn.simpleicons.org/sandisk"
+    },
+    {
+      "name": "Western Digital",
+      "description": "Western Digital My Passport external hard drives and storage",
+      "website": "https://www.westerndigital.com/en-in",
+      "logoUrl": "https://cdn.simpleicons.org/westerndigital"
+    }
+  ],
+  "products": [
+    {
+      "sku": "APP-IP15P-128",
+      "name": "Apple iPhone 15 Pro (128GB)",
+      "brand": "Apple",
+      "category": "Smartphones",
+      "shortDescription": "Grade 5 titanium 6.1-inch Super Retina XDR smartphone powered by A17 Pro.",
+      "description": "Apple iPhone 15 Pro featuring aerospace-grade titanium design, A17 Pro chip, 48MP Main Pro camera system, USB-C with USB 3 speeds, and customizable Action button. Reference INR price sourced 2026-12-08; imported as draft awaiting SmartBuy inventory verification.",
+      "referencePriceInr": 134900,
+      "availableColors": ["Natural Titanium", "Blue Titanium", "White Titanium", "Black Titanium"],
+      "availableSizes": ["128GB", "256GB", "512GB"],
+      "specs": {
+        "chipset": "Apple A17 Pro (3nm)",
+        "display": "6.1-inch LTPO Super Retina XDR OLED 120Hz",
+        "camera": "48MP Main + 12MP Ultra Wide + 12MP 3x Telephoto",
+        "chassis": "Grade 5 Titanium",
+        "connectivity": "USB-C USB 3, 5G, Wi-Fi 6E"
+      },
+      "tags": "smartphone,iphone,apple,a17pro,5g,titanium",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apple_iPhone_15_Pro.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Apple_iPhone_15_Pro.jpg/960px-Apple_iPhone_15_Pro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "APP-IP14P-128",
+      "name": "Apple iPhone 14 Pro (128GB)",
+      "brand": "Apple",
+      "category": "Smartphones",
+      "shortDescription": "6.1-inch Dynamic Island Super Retina XDR smartphone with A16 Bionic.",
+      "description": "Apple iPhone 14 Pro with Dynamic Island, 48MP Main camera, surgical-grade stainless steel frame, and ProMotion Always-On display. Reference INR price sourced 2026-12-08; draft catalogue entry with zero inventory.",
+      "referencePriceInr": 119900,
+      "availableColors": ["Deep Purple", "Gold", "Silver", "Space Black"],
+      "availableSizes": ["128GB", "256GB"],
+      "specs": {
+        "chipset": "Apple A16 Bionic",
+        "display": "6.1-inch OLED 120Hz Dynamic Island",
+        "camera": "48MP Pro Camera System",
+        "chassis": "Stainless Steel & Ceramic Shield"
+      },
+      "tags": "smartphone,iphone,apple,a16,5g",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Back_of_the_iPhone_14_Pro.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Back_of_the_iPhone_14_Pro.jpg/960px-Back_of_the_iPhone_14_Pro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/IPhone_14_Pro_cameras.jpg/960px-IPhone_14_Pro_cameras.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "GOO-PX8P-128",
+      "name": "Google Pixel 8 Pro (128GB)",
+      "brand": "Google",
+      "category": "Smartphones",
+      "shortDescription": "Google Tensor G3 flagship with 6.7-inch Super Actua LTPO OLED display.",
+      "description": "Google Pixel 8 Pro engineered with Google Tensor G3, 50MP Octa PD main sensor, 48MP 5x telephoto camera, temperature sensor, and 7 years of OS & security updates. Reference INR price sourced 2026-12-08; draft record.",
+      "referencePriceInr": 106999,
+      "availableColors": ["Obsidian", "Porcelain", "Bay"],
+      "availableSizes": ["128GB", "256GB"],
+      "specs": {
+        "chipset": "Google Tensor G3 + Titan M2",
+        "display": "6.7-inch Super Actua LTPO OLED 120Hz",
+        "ram": "12GB LPDDR5X",
+        "camera": "50MP Wide + 48MP Ultrawide + 48MP 5x Telephoto"
+      },
+      "tags": "smartphone,google,pixel,tensor,android,5g",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Google_Pixel_8_Pro_and_Google_Pixel_7_Pro.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Google_Pixel_8_Pro_and_Google_Pixel_7_Pro.jpg/960px-Google_Pixel_8_Pro_and_Google_Pixel_7_Pro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SAM-GS24-128",
+      "name": "Samsung Galaxy S24 5G (128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "shortDescription": "Compact 6.2-inch Dynamic AMOLED 2X flagship with Galaxy AI features.",
+      "description": "Samsung Galaxy S24 featuring Armor Aluminum 2 frame, 1-120Hz Dynamic AMOLED 2X display, triple rear cameras with 3x optical zoom, and IP68 water resistance. Reference INR launch price sourced 2026-12-08; pending approval.",
+      "referencePriceInr": 79999,
+      "availableColors": ["Onyx Black", "Marble Gray", "Cobalt Violet", "Amber Yellow"],
+      "availableSizes": ["128GB", "256GB"],
+      "specs": {
+        "display": "6.2-inch FHD+ Dynamic AMOLED 2X 120Hz",
+        "ram": "8GB",
+        "battery": "4000mAh",
+        "protection": "Corning Gorilla Glass Victus 2, IP68"
+      },
+      "tags": "smartphone,samsung,galaxy,s24,5g,amoled",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S24_(webtekno)_008.png",
+      "imageLicense": "CC BY 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Samsung_Galaxy_S24_%28webtekno%29_008.png/960px-Samsung_Galaxy_S24_%28webtekno%29_008.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SAM-GS23-128",
+      "name": "Samsung Galaxy S23 5G (128GB)",
+      "brand": "Samsung",
+      "category": "Smartphones",
+      "shortDescription": "Snapdragon 8 Gen 2 compact 6.1-inch Dynamic AMOLED 2X smartphone.",
+      "description": "Samsung Galaxy S23 powered by Snapdragon 8 Gen 2 for Galaxy, 50MP wide camera with Nightography, Gorilla Glass Victus 2 front and back, and IP68 rating. Reference INR price sourced 2026-12-08; draft status.",
+      "referencePriceInr": 74999,
+      "availableColors": ["Phantom Black", "Cream", "Green", "Lavender"],
+      "availableSizes": ["128GB", "256GB"],
+      "specs": {
+        "chipset": "Snapdragon 8 Gen 2 Mobile Platform",
+        "display": "6.1-inch Dynamic AMOLED 2X 120Hz",
+        "ram": "8GB",
+        "camera": "50MP Wide + 12MP Ultrawide + 10MP 3x Telephoto"
+      },
+      "tags": "smartphone,samsung,galaxy,s23,snapdragon,5g",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_S23_SERIES.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/SAMSUNG_Galaxy_S23_SERIES.jpg/960px-SAMSUNG_Galaxy_S23_SERIES.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "APP-MBP14-M3",
+      "name": "Apple MacBook Pro 14-inch (M3)",
+      "brand": "Apple",
+      "category": "Laptops",
+      "shortDescription": "14.2-inch Liquid Retina XDR pro notebook powered by Apple M3 silicon.",
+      "description": "Apple MacBook Pro 14-inch with M3 8-core CPU and 10-core GPU, Liquid Retina XDR mini-LED ProMotion display, MagSafe 3 charging, HDMI, SDXC slot, and up to 22 hours battery life. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 149900,
+      "availableColors": ["Space Gray", "Silver"],
+      "availableSizes": ["8GB/512GB", "16GB/512GB", "16GB/1TB"],
+      "specs": {
+        "processor": "Apple M3 (8-Core CPU, 10-Core GPU)",
+        "display": "14.2-inch Liquid Retina XDR 120Hz",
+        "memory": "8GB Unified Memory",
+        "storage": "512GB NVMe SSD"
+      },
+      "tags": "laptop,macbook,apple,m3,pro,xdr",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:M3_Macbook_Pro_14_inch_Space_Grey_model.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/M3_Macbook_Pro_14_inch_Space_Grey_model.jpg/960px-M3_Macbook_Pro_14_inch_Space_Grey_model.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "HP-SPEC-X360-14",
+      "name": "HP Spectre x360 14 OLED 2-in-1 Laptop",
+      "brand": "HP",
+      "category": "Laptops",
+      "shortDescription": "Convertible 14-inch 2.8K OLED touchscreen ultrabook with 360-degree hinge.",
+      "description": "HP Spectre x360 14 convertible laptop crafted in CNC-machined aluminum featuring a 2.8K OLED touch display, Thunderbolt 4 ports, 9MP camera, and stylus support. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 164999,
+      "availableColors": ["Nightfall Black", "Slate Blue"],
+      "availableSizes": ["16GB/1TB", "32GB/1TB"],
+      "specs": {
+        "display": "14-inch 2.8K OLED 120Hz Touch",
+        "formFactor": "360-degree Convertible",
+        "ports": "2x Thunderbolt 4 USB-C, USB-A",
+        "material": "CNC Aluminum"
+      },
+      "tags": "laptop,hp,spectre,x360,oled,convertible",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hp_Spectre_x360.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Hp_Spectre_x360.jpg/960px-Hp_Spectre_x360.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "DEL-XPS13-ULT",
+      "name": "Dell XPS 13 InfinityEdge Ultrabook",
+      "brand": "Dell",
+      "category": "Laptops",
+      "shortDescription": "Precision CNC aluminum 13.4-inch InfinityEdge compact laptop.",
+      "description": "Dell XPS 13 featuring ultra-thin InfinityEdge bezels, CNC-machined aluminum chassis, Thunderbolt connectivity, and ultra-portable chassis engineered for mobile productivity. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 79990,
+      "availableColors": ["Platinum Silver", "Graphite"],
+      "availableSizes": ["16GB/512GB", "16GB/1TB"],
+      "specs": {
+        "display": "13.4-inch InfinityEdge Anti-Glare",
+        "material": "Machined Aluminum & Carbon Fiber Palm Rest",
+        "connectivity": "Thunderbolt USB-C, Wi-Fi 6E"
+      },
+      "tags": "laptop,dell,xps,ultrabook,compact",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:DELL_XPS_13_and_15_(37080596413).jpg",
+      "imageLicense": "CC0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/DELL_XPS_13_and_15_%2837080596413%29.jpg/960px-DELL_XPS_13_and_15_%2837080596413%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "LEN-TPX1C-ENT",
+      "name": "Lenovo ThinkPad X1 Carbon Business Ultrabook",
+      "brand": "Lenovo",
+      "category": "Laptops",
+      "shortDescription": "MIL-STD-810H carbon-fiber enterprise laptop with spill-resistant TrackPoint keyboard.",
+      "description": "Lenovo ThinkPad X1 Carbon engineered with ultralight carbon-fiber reinforced weave lid, legendary tactile ThinkPad keyboard with TrackPoint, discrete TPM security, and enterprise durability. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 150000,
+      "availableColors": ["Deep Black"],
+      "availableSizes": ["16GB/512GB", "32GB/1TB"],
+      "specs": {
+        "chassis": "Carbon Fiber Reinforced Polymer",
+        "durability": "MIL-STD-810H Tested",
+        "input": "Backlit Spill-Resistant Keyboard + TrackPoint"
+      },
+      "tags": "laptop,lenovo,thinkpad,x1carbon,enterprise",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lenovo_ThinkPad_X1_Carbon_(first_gen)_(10773963714).jpg",
+      "imageLicense": "CC BY-SA 2.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Lenovo_ThinkPad_X1_Carbon_%28first_gen%29_%2810773963714%29.jpg/960px-Lenovo_ThinkPad_X1_Carbon_%28first_gen%29_%2810773963714%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "ASU-ZENBOOK-14",
+      "name": "ASUS Zenbook Series 14-inch Ultrabook",
+      "brand": "ASUS",
+      "category": "Laptops",
+      "shortDescription": "Slim brushed-aluminum Zenbook ultrabook built for everyday portability.",
+      "description": "ASUS Zenbook ultrabook combining a sleek spun-metal aluminum chassis, chiclet precision keyboard, and lightweight travel profile for students and professionals. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 99990,
+      "availableColors": ["Silver Aluminum", "Ponder Blue"],
+      "availableSizes": ["16GB/512GB", "16GB/1TB"],
+      "specs": {
+        "chassis": "Spun-Metal Aluminum Unibody",
+        "display": "14-inch Thin-Bezel Display",
+        "connectivity": "USB-C, HDMI, Wi-Fi"
+      },
+      "tags": "laptop,asus,zenbook,ultrabook,aluminum",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asus_Zenbook_UX32V-8997.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Asus_Zenbook_UX32V-8997.jpg/960px-Asus_Zenbook_UX32V-8997.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SON-WH1000XM3-BLK",
+      "name": "Sony WH-1000XM3 Wireless ANC Headphones",
+      "brand": "Sony",
+      "category": "Headphones & Earbuds",
+      "shortDescription": "Over-ear Bluetooth noise-cancelling headphones powered by QN1 HD processor.",
+      "description": "Sony WH-1000XM3 wireless over-ear headphones featuring Sony QN1 HD Noise Cancelling Processor, LDAC Hi-Res Wireless audio, USB-C fast charging, and up to 30 hours battery life. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 18990,
+      "availableColors": ["Black", "Silver"],
+      "specs": {
+        "driver": "40mm Liquid Crystal Polymer Dome",
+        "ancProcessor": "Sony HD QN1",
+        "battery": "Up to 30 Hours with ANC",
+        "codec": "LDAC, aptX HD, AAC, SBC"
+      },
+      "tags": "headphones,sony,anc,wireless,wh1000xm3,bluetooth",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.4.jpg",
+      "imageLicense": "CC BY 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.4.jpg/960px-Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SON-MDR7506-STU",
+      "name": "Sony MDR-7506 Studio Monitor Headphones",
+      "brand": "Sony",
+      "category": "Headphones & Earbuds",
+      "shortDescription": "Closed-back 40mm neodymium studio reference headphones for monitoring.",
+      "description": "Sony MDR-7506 closed-ear dynamic headphones built with 40mm neodymium drivers, coiled oxygen-free copper cable, gold-plated UniMatch stereo plug, and foldable headband for mixing and broadcast. Reference INR price estimate ~8990.",
+      "referencePriceInr": 8990,
+      "availableColors": ["Black"],
+      "specs": {
+        "driver": "40mm Neodymium Dynamic",
+        "impedance": "63 Ohm",
+        "frequencyResponse": "10Hz - 20kHz",
+        "connector": "3.5mm + 6.3mm Gold Adapter"
+      },
+      "tags": "headphones,sony,studio,wired,monitoring",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sony_MDR-7506_20100706.jpg",
+      "imageLicense": "Public domain",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Sony_MDR-7506_20100706.jpg/960px-Sony_MDR-7506_20100706.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "APP-AIRPODS-GEN2",
+      "name": "Apple AirPods (2nd Generation) Wireless Earbuds",
+      "brand": "Apple",
+      "category": "Headphones & Earbuds",
+      "shortDescription": "H1-powered true wireless earbuds with instant iCloud pairing and Lightning case.",
+      "description": "Apple AirPods (2nd Generation) equipped with the Apple H1 headphone chip for low-latency wireless audio, Hey Siri voice activation, optical sensors, and over 24 hours of listening time with the charging case. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 12990,
+      "availableColors": ["White"],
+      "specs": {
+        "chip": "Apple H1",
+        "battery": "5h Single Charge / 24h+ with Case",
+        "connectivity": "Bluetooth 5.0, Lightning Charging"
+      },
+      "tags": "earbuds,airpods,apple,wireless,bluetooth",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:AirPods_(cropped).jpg",
+      "imageLicense": "CC BY 2.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/AirPods_%28cropped%29.jpg/960px-AirPods_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SAM-BUDS2-TWS",
+      "name": "Samsung Galaxy Buds2 True Wireless Earbuds",
+      "brand": "Samsung",
+      "category": "Headphones & Earbuds",
+      "shortDescription": "Lightweight ANC TWS earbuds with dynamic two-way speakers and Ambient Sound.",
+      "description": "Samsung Galaxy Buds2 featuring two-way dynamic woofer + tweeter drivers, Active Noise Cancellation, 3-microphone call clarity, and Qi wireless charging case. Reference INR Buds series benchmark sourced 2026-12-08.",
+      "referencePriceInr": 6999,
+      "availableColors": ["Graphite", "White", "Olive", "Lavender"],
+      "specs": {
+        "drivers": "Dynamic 2-Way (Woofer + Tweeter)",
+        "anc": "Active Noise Cancellation + 3-Level Ambient",
+        "battery": "Up to 20h Total (ANC On)"
+      },
+      "tags": "earbuds,samsung,galaxy-buds,anc,tws",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Buds2.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Samsung_Galaxy_Buds2.jpg/960px-Samsung_Galaxy_Buds2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "BOS-QC25-ANC",
+      "name": "Bose QuietComfort 25 Acoustic Noise Cancelling Headphones",
+      "brand": "Bose",
+      "category": "Headphones & Earbuds",
+      "shortDescription": "Lightweight TriPort acoustic ANC over-ear headphones with inline mic.",
+      "description": "Bose QuietComfort 25 Acoustic Noise Cancelling headphones designed for travel and focused listening with Active EQ, plush protein-leather earcups, and folding earcups in a compact carry case. Reference INR QC series price sourced 2026-12-08.",
+      "referencePriceInr": 21900,
+      "availableColors": ["Black", "White"],
+      "specs": {
+        "noiseCancellation": "Bose Acoustic Noise Cancelling",
+        "design": "Around-Ear Closed-Back Folding",
+        "battery": "Up to 35 Hours (1x AAA)"
+      },
+      "tags": "headphones,bose,quietcomfort,anc,travel",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones.jpg",
+      "imageLicense": "CC BY-SA 3.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones.jpg/960px-Bose_QuietComfort_25_Acoustic_Noise_Cancelling_Headphones.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "APP-AW-ULTRA-49",
+      "name": "Apple Watch Ultra (49mm Titanium)",
+      "brand": "Apple",
+      "category": "Smartwatches",
+      "shortDescription": "Rugged 49mm aerospace titanium GPS + Cellular smartwatch with dual-frequency GPS.",
+      "description": "Apple Watch Ultra engineered with a 49mm corrosion-resistant titanium case, flat sapphire front crystal, precision dual-frequency GPS, 100m water resistance, and 86-decibel emergency siren. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 89900,
+      "availableColors": ["Natural Titanium"],
+      "availableSizes": ["49mm S/M", "49mm M/L"],
+      "specs": {
+        "case": "49mm Aerospace-Grade Titanium",
+        "crystal": "Flat Sapphire Crystal",
+        "waterResistance": "100m / EN13319 Dive Certified",
+        "gps": "Dual-Frequency L1 + L5 Precision GPS"
+      },
+      "tags": "smartwatch,apple,watch-ultra,titanium,gps",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apple_Watch_Ultra_-_2.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://upload.wikimedia.org/wikipedia/commons/9/91/Apple_Watch_Ultra_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      ]
+    },
+    {
+      "sku": "APP-AW-SE2-40",
+      "name": "Apple Watch SE (2nd Gen, 40mm Midnight)",
+      "brand": "Apple",
+      "category": "Smartwatches",
+      "shortDescription": "40mm aluminum Retina smartwatch with Crash Detection and swimproof rating.",
+      "description": "Apple Watch SE (2nd Generation) with S8 dual-core SiP, heart-rate notifications, sleep stage tracking, Fall & Crash Detection, and 50m swimproof aluminum enclosure. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 27900,
+      "availableColors": ["Midnight", "Starlight", "Silver"],
+      "availableSizes": ["40mm", "44mm"],
+      "specs": {
+        "case": "40mm Recycled Aluminum",
+        "waterResistance": "50m Swimproof",
+        "sensors": "Optical Heart Rate, Altimeter, Accelerometer"
+      },
+      "tags": "smartwatch,apple,watch-se,fitness,midnight",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apple_Watch_SE_2_(GPS_%2B_Cellular,_40mm,_Midnight)_with_Anchor_Blue_Sport_Loop.jpg",
+      "imageLicense": "CC0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Apple_Watch_SE_2_%28GPS_%2B_Cellular%2C_40mm%2C_Midnight%29_with_Anchor_Blue_Sport_Loop.jpg/960px-Apple_Watch_SE_2_%28GPS_%2B_Cellular%2C_40mm%2C_Midnight%29_with_Anchor_Blue_Sport_Loop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SAM-GW-5PRO",
+      "name": "Samsung Galaxy Watch Classic Rotating Bezel",
+      "brand": "Samsung",
+      "category": "Smartwatches",
+      "shortDescription": "Super AMOLED Wear OS smartwatch with BioActive body composition sensor.",
+      "description": "Samsung Galaxy Watch featuring Super AMOLED display, 3-in-1 Samsung BioActive Sensor (heart rate, ECG, BIA body composition), Wear OS Google apps, and 5ATM + IP68 durability. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 24999,
+      "availableColors": ["Black", "Silver"],
+      "availableSizes": ["40mm", "44mm"],
+      "specs": {
+        "os": "Wear OS Powered by Samsung",
+        "sensors": "BioActive Optical HR + BIA",
+        "durability": "5ATM + IP68 + MIL-STD-810H"
+      },
+      "tags": "smartwatch,samsung,galaxy-watch,wearos,fitness",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_Watch_(5).jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/SAMSUNG_Galaxy_Watch_%285%29.jpg/960px-SAMSUNG_Galaxy_Watch_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "GAR-FENIX6X-SOL",
+      "name": "Garmin Fenix 6X Pro Solar Multisport GPS Watch",
+      "brand": "Garmin",
+      "category": "Smartwatches",
+      "shortDescription": "51mm solar-charging multisport GPS watch with TOPO maps and Pulse Ox.",
+      "description": "Garmin Fenix 6X Pro Solar rugged expedition smartwatch featuring Power Glass solar charging lens, 1.4-inch sunlight-readable display, preloaded TOPO & ski maps, PacePro, and 10ATM water rating. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 74990,
+      "availableColors": ["Carbon Gray Titanium", "Black"],
+      "availableSizes": ["51mm"],
+      "specs": {
+        "lens": "Power Glass Solar Charging",
+        "display": "1.4-inch Sunlight-Visible Transflective MIP",
+        "waterRating": "10 ATM",
+        "navigation": "GPS, GLONASS, Galileo + 32GB Maps"
+      },
+      "tags": "smartwatch,garmin,fenix6x,solar,gps,multisport",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garmin_Fenix_6x_Pro_Solar.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Garmin_Fenix_6x_Pro_Solar.jpg/960px-Garmin_Fenix_6x_Pro_Solar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "XIA-MIWATCH-BLK",
+      "name": "Xiaomi Mi Watch 1.39-inch AMOLED GPS Smartwatch",
+      "brand": "Xiaomi",
+      "category": "Smartwatches",
+      "shortDescription": "Lightweight 32g AMOLED GPS fitness watch with 117 workout modes.",
+      "description": "Xiaomi Mi Watch equipped with a 1.39-inch 454x454 AMOLED high-res display, 12nm high-end Airoha GPS chip, SpO2 blood oxygen tracking, 5ATM waterproofing, and up to 16-day typical battery life. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 8400,
+      "availableColors": ["Black", "Navy Blue", "Beige"],
+      "availableSizes": ["46mm"],
+      "specs": {
+        "display": "1.39-inch AMOLED 454x454",
+        "weight": "32g Watch Body",
+        "waterResistance": "5 ATM",
+        "battery": "420mAh (Up to 16 Days)"
+      },
+      "tags": "smartwatch,xiaomi,miwatch,amoled,gps",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xiaomi_Mi_Watch_Black.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Xiaomi_Mi_Watch_Black.jpg/960px-Xiaomi_Mi_Watch_Black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "LOG-MXMASTER-BLK",
+      "name": "Logitech MX Master Wireless Precision Mouse",
+      "brand": "Logitech",
+      "category": "Accessories",
+      "shortDescription": "Sculpted ergonomic wireless productivity mouse with speed-adaptive scroll wheel.",
+      "description": "Logitech MX Master wireless mouse featuring Darkfield laser tracking that tracks on glass, dual thumb-wheel and speed-adaptive scroll wheel, Easy-Switch multi-device pairing across 3 systems, and rechargeable Li-Po battery. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 10890,
+      "availableColors": ["Graphite Black"],
+      "specs": {
+        "sensor": "Darkfield High Precision",
+        "connectivity": "Bluetooth Smart + Unifying Receiver",
+        "battery": "Rechargeable 500mAh Li-Po"
+      },
+      "tags": "accessory,mouse,logitech,mx-master,wireless,ergonomic",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_Mysz_komputerowa_Logitech_MX_Master.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/2017_Mysz_komputerowa_Logitech_MX_Master.jpg/960px-2017_Mysz_komputerowa_Logitech_MX_Master.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SAM-T7SHIELD-4TB",
+      "name": "Samsung T7 Shield Rugged Portable SSD (USB 3.2 Gen 2)",
+      "brand": "Samsung",
+      "category": "Accessories",
+      "shortDescription": "IP65 water/dust resistant external NVMe SSD with 1,050 MB/s read speed.",
+      "description": "Samsung Portable SSD T7 Shield featuring USB 3.2 Gen 2 (10Gbps) up to 1,050 MB/s transfer speed, rubberized IP65-rated shock/drop resistance (up to 3m), AES 256-bit hardware encryption, and USB-C compatibility. Reference INR base price sourced 2026-12-08.",
+      "referencePriceInr": 18699,
+      "availableColors": ["Black", "Beige", "Blue"],
+      "availableSizes": ["1TB", "2TB", "4TB"],
+      "specs": {
+        "interface": "USB 3.2 Gen 2 (10Gbps)",
+        "speed": "Up to 1050 MB/s Read / 1000 MB/s Write",
+        "durability": "IP65 Water/Dust & 3m Drop Resistant"
+      },
+      "tags": "accessory,ssd,samsung,t7-shield,storage,usb-c",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_RIGHT_SIDE.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_RIGHT_SIDE.jpg/960px-SAMSUNG_PROTABLE_SSD_T7_SHIELD_4TB_RIGHT_SIDE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SAN-EXTSSD-1TB",
+      "name": "SanDisk Extreme Portable NVMe SSD (1TB)",
+      "brand": "SanDisk",
+      "category": "Accessories",
+      "shortDescription": "IP65 rugged carabiner-loop NVMe external SSD with USB-C cable.",
+      "description": "SanDisk Extreme Portable SSD engineered with NVMe solid-state performance (1050 MB/s read / 1000 MB/s write), IP65 water and dust resistance, 3-meter drop protection, and durable silicon shell with carabiner loop. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 15000,
+      "availableColors": ["Black / Orange", "Monterey", "Sky Blue"],
+      "availableSizes": ["1TB", "2TB", "4TB"],
+      "specs": {
+        "interface": "USB 3.2 Gen 2 Type-C",
+        "speed": "1050 MB/s Read",
+        "protection": "IP65 + 256-bit AES Encryption"
+      },
+      "tags": "accessory,ssd,sandisk,extreme,storage,usb-c",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SanDisk_Extreme_Portable_SSD_1_TB_-_front_view_with_cable.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/SanDisk_Extreme_Portable_SSD_1_TB_-_front_view_with_cable.jpg/960px-SanDisk_Extreme_Portable_SSD_1_TB_-_front_view_with_cable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "WD-MYPASS-1TB",
+      "name": "WD My Passport Ultra 1TB Portable External Drive",
+      "brand": "Western Digital",
+      "category": "Accessories",
+      "shortDescription": "Anodized metal-finish portable external HDD with USB 3.0 and hardware backup.",
+      "description": "Western Digital My Passport Ultra portable external drive with metallic finish, USB 3.0 high-speed data transfers, password protection with 256-bit AES hardware encryption, and automatic backup compatibility. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 6500,
+      "availableColors": ["Silver", "Blue", "Black"],
+      "availableSizes": ["1TB", "2TB", "4TB"],
+      "specs": {
+        "interface": "USB 3.0 / USB-C Ready",
+        "capacity": "1TB",
+        "security": "256-bit AES Hardware Encryption"
+      },
+      "tags": "accessory,hdd,wd,my-passport,storage,backup",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:WD_My_Passport_Ultra_1TB_external_hard_drive_USB_3.0.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/WD_My_Passport_Ultra_1TB_external_hard_drive_USB_3.0.jpg/960px-WD_My_Passport_Ultra_1TB_external_hard_drive_USB_3.0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "ANK-PWRHUB-8IN1",
+      "name": "Anker PowerExpand 8-in-1 USB-C PD Media Hub",
+      "brand": "Anker",
+      "category": "Accessories",
+      "shortDescription": "Aluminum 8-in-1 USB-C hub with 4K HDMI, 100W PD pass-through, and Ethernet.",
+      "description": "Anker PowerExpand 8-in-1 USB-C Hub expanding a single USB-C laptop port into Dual 4K HDMI, 10Gbps USB-C & USB-A data ports, SD/microSD card readers, 1Gbps Ethernet, and up to 85W pass-through Power Delivery. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 5999,
+      "availableColors": ["Space Gray"],
+      "specs": {
+        "ports": "8-in-1 (HDMI, USB-C 10Gbps, 2x USB-A, RJ45, SD, microSD, PD)",
+        "powerDelivery": "100W Input / 85W Laptop Pass-Through",
+        "chassis": "CNC Anodized Aluminum"
+      },
+      "tags": "accessory,anker,usb-c,hub,dock,hdmi,pd",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anker_PowerExpand_8-in-1-2186.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Anker_PowerExpand_8-in-1-2186.jpg/960px-Anker_PowerExpand_8-in-1-2186.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "ANK-PWRCORE-10K",
+      "name": "Anker PowerCore Portable Power Bank",
+      "brand": "Anker",
+      "category": "Accessories",
+      "shortDescription": "High-speed portable battery charger with PowerIQ fast-charging USB output.",
+      "description": "Anker PowerCore compact portable power bank featuring Anker PowerIQ and VoltageBoost high-speed device charging, MultiProtect temperature/surge safety system, and durable matte travel shell. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 3499,
+      "availableColors": ["Black", "White"],
+      "specs": {
+        "technology": "PowerIQ + MultiProtect Safety",
+        "interface": "USB-C / USB-A Fast Charge",
+        "portability": "Airline-Approved Travel Capacity"
+      },
+      "tags": "accessory,anker,powerbank,charger,portable",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anker_power_bank_and_cable.jpg",
+      "imageLicense": "CC BY 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Anker_power_bank_and_cable.jpg/960px-Anker_power_bank_and_cable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "APP-MAGIC-MOUSE",
+      "name": "Apple Magic Mouse Wireless Multi-Touch Mouse",
+      "brand": "Apple",
+      "category": "Accessories",
+      "shortDescription": "Rechargeable Bluetooth Multi-Touch surface mouse for macOS gestures.",
+      "description": "Apple Magic Mouse featuring a seamless Multi-Touch surface for intuitive swiping, scrolling, and desktop gestures, paired with an internal rechargeable battery and low-friction glide base. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 7500,
+      "availableColors": ["White", "Black"],
+      "specs": {
+        "surface": "Multi-Touch Capacitive Top",
+        "connectivity": "Bluetooth Wireless",
+        "compatibility": "macOS / iPadOS"
+      },
+      "tags": "accessory,apple,magic-mouse,mouse,bluetooth",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Magic_Mouse.jpg",
+      "imageLicense": "CC BY 2.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Magic_Mouse.jpg/960px-Magic_Mouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "APP-MAGIC-KB-US",
+      "name": "Apple Magic Keyboard Wireless Scissor-Switch Keyboard",
+      "brand": "Apple",
+      "category": "Accessories",
+      "shortDescription": "Ultra-slim anodized aluminum Bluetooth keyboard with precision scissor mechanism.",
+      "description": "Apple Magic Keyboard delivering a stable scissor mechanism beneath every key, optimized key travel, compact wireless desktop footprint, and long-lasting rechargeable internal battery. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 9500,
+      "availableColors": ["Silver / White"],
+      "specs": {
+        "switches": "Low-Profile Scissor Mechanism",
+        "chassis": "Anodized Aluminum Wedge",
+        "connectivity": "Bluetooth + USB-C/Lightning Pairing"
+      },
+      "tags": "accessory,apple,magic-keyboard,keyboard,wireless",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apple_Magic_Keyboard_-_US.jpg",
+      "imageLicense": "CC BY 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Apple_Magic_Keyboard_-_US.jpg/960px-Apple_Magic_Keyboard_-_US.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "GOO-CCAST-GTV",
+      "name": "Google Chromecast with Google TV 4K Streaming Stick",
+      "brand": "Google",
+      "category": "Accessories",
+      "shortDescription": "4K HDR Dolby Vision HDMI streaming media player with voice remote.",
+      "description": "Chromecast with Google TV streaming up to 4K HDR at 60fps with Dolby Vision, HDR10+, Dolby Atmos pass-through, unified Google TV watchlist UI, and dedicated Google Assistant voice remote. Reference INR price sourced 2026-12-08.",
+      "referencePriceInr": 6399,
+      "availableColors": ["Snow", "Sunrise", "Sky"],
+      "specs": {
+        "resolution": "Up to 4K HDR 60fps (Dolby Vision, HDR10+)",
+        "audio": "Dolby Digital, Dolby Atmos Pass-through",
+        "connectivity": "HDMI, Wi-Fi 802.11ac, Bluetooth, USB-C Power"
+      },
+      "tags": "accessory,google,chromecast,4k,streaming,tv",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chromecast-with-Google-TV-snow-color-on-wood-table.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Chromecast-with-Google-TV-snow-color-on-wood-table.jpg/960px-Chromecast-with-Google-TV-snow-color-on-wood-table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    },
+    {
+      "sku": "SAM-EVO64-SDXC",
+      "name": "Samsung EVO Plus 64GB UHS-I microSDXC Memory Card",
+      "brand": "Samsung",
+      "category": "Accessories",
+      "shortDescription": "Class 10 U3 high-speed microSDXC storage card with full-size SD adapter.",
+      "description": "Samsung EVO Plus 64GB microSDXC memory card rated UHS-I U3 / Class 10 for 4K UHD video recording, smartphones, action cameras, and tablets, built with 4-proof water, temperature, X-ray, and magnet protection. Reference INR price estimate.",
+      "referencePriceInr": 699,
+      "availableColors": ["Red / White"],
+      "availableSizes": ["64GB", "128GB", "256GB"],
+      "specs": {
+        "capacity": "64GB microSDXC",
+        "speedClass": "UHS-I U3 / V30 / A2",
+        "protection": "Water, Temperature, X-Ray, Magnetic Proof"
+      },
+      "tags": "accessory,samsung,microsd,memory-card,storage",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samsung_EVO_Plus_64,_Winschoten_(2019)_01.jpg",
+      "imageLicense": "CC BY-SA 4.0",
+      "sourceImageUrls": [
+        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Samsung_EVO_Plus_64%2C_Winschoten_%282019%29_01.jpg/960px-Samsung_EVO_Plus_64%2C_Winschoten_%282019%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      ]
+    }
+  ],
+  "incompleteQuotas": [
+    {
+      "category": "Shirts",
+      "parentCategory": "Men's Fashion",
+      "requestedCount": 20,
+      "importedCount": 0,
+      "reason": "Authorized supplier apparel catalogue and SKU-matched permitted product images were unavailable without scraping protected retail platforms or using unrelated generic stock photographs."
+    },
+    {
+      "category": "Pants and Trousers",
+      "parentCategory": "Men's Fashion",
+      "requestedCount": 20,
+      "importedCount": 0,
+      "reason": "Authorized supplier apparel catalogue and SKU-matched permitted product images were unavailable."
+    },
+    {
+      "category": "Short Kurtis",
+      "parentCategory": "Women's Fashion",
+      "requestedCount": 30,
+      "importedCount": 0,
+      "reason": "Authorized supplier apparel catalogue and SKU-matched permitted product images were unavailable."
+    },
+    {
+      "category": "Shorts",
+      "parentCategory": "Men's Fashion",
+      "requestedCount": 10,
+      "importedCount": 0,
+      "reason": "Authorized supplier apparel catalogue and SKU-matched permitted product images were unavailable."
+    },
+    {
+      "category": "Men's Night Pants",
+      "parentCategory": "Men's Fashion",
+      "requestedCount": 20,
+      "importedCount": 0,
+      "reason": "Authorized supplier loungewear catalogue and SKU-matched permitted product images were unavailable."
+    },
+    {
+      "category": "Women's Night Pants",
+      "parentCategory": "Women's Fashion",
+      "requestedCount": 20,
+      "importedCount": 0,
+      "reason": "Authorized supplier loungewear catalogue and SKU-matched permitted product images were unavailable."
+    }
+  ]
+}

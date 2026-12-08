@@ -1,0 +1,74 @@
+{
+  "uid": "smartbuy-perf-k6",
+  "title": "SmartBuy AI — k6 Load & Stress Correlation",
+  "tags": ["smartbuy", "k6", "performance", "benchmark"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Perf Target Up",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "up{job=\"smartbuy-perf-backend\"} or vector(0)", "legendFormat": "perf-backend" }]
+    },
+    {
+      "id": 2,
+      "title": "Perf HTTP Throughput (RPS)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 10, "x": 4, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "sum by (status) (rate(http_server_requests_seconds_count{job=\"smartbuy-perf-backend\"}[15s]))", "legendFormat": "{{status}}" }]
+    },
+    {
+      "id": 3,
+      "title": "Perf HTTP Latency p50 / p95 / p99 (s)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 10, "x": 14, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"smartbuy-perf-backend\"}[30s])))", "legendFormat": "p50" },
+        { "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"smartbuy-perf-backend\"}[30s])))", "legendFormat": "p95" },
+        { "expr": "histogram_quantile(0.99, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"smartbuy-perf-backend\"}[30s])))", "legendFormat": "p99" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Perf JVM Heap & CPU",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "sum(jvm_memory_used_bytes{job=\"smartbuy-perf-backend\",area=\"heap\"}) / 1048576", "legendFormat": "Heap MB" },
+        { "expr": "process_cpu_usage{job=\"smartbuy-perf-backend\"} * 100", "legendFormat": "CPU %" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Perf HikariCP Pool Connections",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "hikaricp_connections_active{job=\"smartbuy-perf-backend\"}", "legendFormat": "Active" },
+        { "expr": "hikaricp_connections_idle{job=\"smartbuy-perf-backend\"}", "legendFormat": "Idle" },
+        { "expr": "hikaricp_connections_pending{job=\"smartbuy-perf-backend\"}", "legendFormat": "Pending" },
+        { "expr": "hikaricp_connections_max{job=\"smartbuy-perf-backend\"}", "legendFormat": "Max" }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Perf AI Recommendation Latency p95 & Container Memory",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, sum by (le, endpoint) (rate(smartbuy_recommendations_duration_seconds_bucket{job=\"smartbuy-perf-backend\"}[30s]))) * 1000", "legendFormat": "AI p95 ms {{endpoint}}" },
+        { "expr": "container_memory_working_set_bytes{name=~\"smartbuy-perf.*\"} / 1048576", "legendFormat": "Mem MB {{name}}" }
+      ]
+    }
+  ]
+}

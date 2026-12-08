@@ -124,6 +124,8 @@ const API_CONFIG = Object.freeze({
       ANALYTICS_RECOMMENDATIONS_OFFLINE: "/api/admin/analytics/recommendations/offline",
       AUDIT_LOGS: "/api/admin/audit-logs",
 
+      PRODUCTS: "/api/admin/products",
+      UPLOAD_IMAGE: "/api/admin/images/upload",
       CREATE_PRODUCT: "/api/admin/products",
       UPDATE_PRODUCT: (id) => `/api/admin/products/${encodeURIComponent(id)}`,
       ARCHIVE_PRODUCT: (id) => `/api/admin/products/${encodeURIComponent(id)}`,

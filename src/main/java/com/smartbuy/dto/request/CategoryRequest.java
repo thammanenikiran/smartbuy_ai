@@ -13,6 +13,9 @@ public class CategoryRequest {
 
     private Long parentCategoryId;
 
+    @Size(max = 500)
+    private String imageUrl;
+
     public String getName() {
         return name;
     }
@@ -35,5 +38,13 @@ public class CategoryRequest {
 
     public void setParentCategoryId(Long parentCategoryId) {
         this.parentCategoryId = parentCategoryId;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }

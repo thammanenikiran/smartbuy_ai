@@ -4,17 +4,22 @@ import com.smartbuy.dto.request.*;
 import com.smartbuy.dto.response.*;
 import com.smartbuy.service.BrandService;
 import com.smartbuy.service.CategoryService;
+import com.smartbuy.service.ProductImageStorageService;
 import com.smartbuy.service.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -28,6 +33,9 @@ public class AdminProductController {
     private final CategoryService categoryService;
     private final BrandService brandService;
 
+    @Autowired(required = false)
+    private ProductImageStorageService imageStorageService;
+
     public AdminProductController(
             ProductService productService,
             CategoryService categoryService,
@@ -35,6 +43,33 @@ public class AdminProductController {
         this.productService = productService;
         this.categoryService = categoryService;
         this.brandService = brandService;
+    }
+
+    @GetMapping("/products")
+    @Operation(summary = "List all catalog products including drafts and archived items")
+    public ResponseEntity<ApiResponse<Page<ProductResponse>>> getAdminProducts(
+            @RequestParam(required = false) Boolean archived,
+            @RequestParam(required = false) Boolean active,
+            @RequestParam(required = false) Long categoryId,
+            @RequestParam(required = false) Long brandId,
+            @RequestParam(required = false) String query,
+            @PageableDefault(size = 20, sort = "createdAt") Pageable pageable) {
+        return ResponseEntity.ok(ApiResponse.ok(
+                productService.getAdminProducts(archived, active, categoryId, brandId, query, pageable)
+        ));
+    }
+
+    @PostMapping(value = "/images/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Operation(summary = "Upload verified product or category image to persistent storage")
+    public ResponseEntity<ApiResponse<ProductImageStorageService.StoredImageResult>> uploadProductImage(
+            @RequestParam("file") MultipartFile file) {
+        if (imageStorageService == null) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                    .body(new ApiResponse<>(false, "Image storage service is unavailable", null));
+        }
+        ProductImageStorageService.StoredImageResult stored = imageStorageService.storeProductImage(file);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.created("Image uploaded successfully", stored));
     }
 
     @PostMapping("/products")

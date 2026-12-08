@@ -432,14 +432,44 @@ const ProductsPage = {
       .map(u => UIState.safeUrl(u))
       .filter(Boolean);
 
+    const rawColors = product.specs?.colors || product.specs?.availableColors || product.specs?.Colors;
+    const rawSizes = product.specs?.sizes || product.specs?.availableSizes || product.specs?.Sizes;
+    const colorOptions = Array.isArray(rawColors)
+      ? rawColors
+      : (typeof rawColors === "string" ? rawColors.split(",").map(s => s.trim()).filter(Boolean) : []);
+    const sizeOptions = Array.isArray(rawSizes)
+      ? rawSizes
+      : (typeof rawSizes === "string" ? rawSizes.split(",").map(s => s.trim()).filter(Boolean) : []);
+
     const specsHtml = product.specs && Object.keys(product.specs).length > 0
       ? Object.entries(product.specs).map(([k, v]) => `
         <div class="spec-line">
           <span class="spec-key">${UIState.escapeHTML(k)}</span>
-          <span class="spec-val">${UIState.escapeHTML(v)}</span>
+          <span class="spec-val">${UIState.escapeHTML(Array.isArray(v) ? v.join(", ") : v)}</span>
         </div>
       `).join("")
       : '<div style="font-size: 0.85rem; color: #94A3B8;">No structured specifications recorded.</div>';
+
+    const variantSelectorsHtml = (colorOptions.length > 0 || sizeOptions.length > 0) ? `
+      <div style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.15rem;">
+        ${colorOptions.length > 0 ? `
+          <div>
+            <div style="font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.35rem;">Available Colours</div>
+            <div class="variant-pill-row" id="detail-color-selector" style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+              ${colorOptions.map((c, i) => `<button type="button" class="variant-choice-pill ${i === 0 ? "active" : ""}" data-variant-type="color" data-variant-val="${UIState.escapeHTML(c)}" style="padding:0.32rem 0.7rem; border:1px solid ${i === 0 ? "#2563EB" : "#CBD5E1"}; background:${i === 0 ? "#EFF6FF" : "#FFFFFF"}; color:${i === 0 ? "#1D4ED8" : "#334155"}; border-radius:999px; font-size:0.78rem; font-weight:600; cursor:pointer;">${UIState.escapeHTML(c)}</button>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+        ${sizeOptions.length > 0 ? `
+          <div>
+            <div style="font-size:0.8rem; font-weight:600; color:#475569; margin-bottom:0.35rem;">Available Sizes</div>
+            <div class="variant-pill-row" id="detail-size-selector" style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+              ${sizeOptions.map((s, i) => `<button type="button" class="variant-choice-pill ${i === 0 ? "active" : ""}" data-variant-type="size" data-variant-val="${UIState.escapeHTML(s)}" style="padding:0.32rem 0.75rem; border:1px solid ${i === 0 ? "#2563EB" : "#CBD5E1"}; background:${i === 0 ? "#EFF6FF" : "#FFFFFF"}; color:${i === 0 ? "#1D4ED8" : "#334155"}; border-radius:6px; font-size:0.78rem; font-weight:600; cursor:pointer;">${UIState.escapeHTML(s)}</button>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+      </div>
+    ` : "";
 
     const inStock = product.inStock !== false && product.availableStock > 0;
 
@@ -502,6 +532,8 @@ const ProductsPage = {
             <div class="specs-grid">${specsHtml}</div>
           </div>
 
+          ${variantSelectorsHtml}
+
           <div class="details-actions-row">
             <div class="details-qty-picker">
               <button class="qty-picker-btn" type="button" id="btn-qty-dec"><i class="bi bi-dash"></i></button>
@@ -551,6 +583,24 @@ const ProductsPage = {
         container.querySelectorAll(".thumbnail-tile").forEach(t => t.classList.remove("active"));
         tile.classList.add("active");
         if (mainImg) mainImg.src = tile.getAttribute("data-src");
+      });
+    });
+
+    container.querySelectorAll(".variant-choice-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        const group = pill.parentElement;
+        if (group) {
+          group.querySelectorAll(".variant-choice-pill").forEach(btn => {
+            btn.classList.remove("active");
+            btn.style.borderColor = "#CBD5E1";
+            btn.style.background = "#FFFFFF";
+            btn.style.color = "#334155";
+          });
+        }
+        pill.classList.add("active");
+        pill.style.borderColor = "#2563EB";
+        pill.style.background = "#EFF6FF";
+        pill.style.color = "#1D4ED8";
       });
     });
 

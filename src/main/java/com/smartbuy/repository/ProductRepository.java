@@ -30,6 +30,10 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
 
     boolean existsBySku(String sku);
 
+    boolean existsByNameIgnoreCaseAndBrandIdAndArchivedFalse(String name, Long brandId);
+
+    boolean existsByNameIgnoreCaseAndBrandIsNullAndArchivedFalse(String name);
+
     @Override
     @EntityGraph(attributePaths = {"category", "brand"})
     Optional<Product> findById(Long id);
@@ -76,6 +80,24 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
         )
     """)
     Page<Product> searchProducts(@Param("query") String query, Pageable pageable);
+
+    @EntityGraph(attributePaths = {"category", "brand"})
+    @Query("""
+        SELECT p FROM Product p
+        WHERE (:archived IS NULL OR p.archived = :archived)
+        AND (:active IS NULL OR p.active = :active)
+        AND (:categoryId IS NULL OR p.category.id = :categoryId)
+        AND (:brandId IS NULL OR p.brand.id = :brandId)
+        AND (:query IS NULL OR :query = '' OR LOWER(p.name) LIKE LOWER(CONCAT('%', :query, '%')) OR LOWER(p.sku) LIKE LOWER(CONCAT('%', :query, '%')))
+    """)
+    Page<Product> findAdminProducts(
+            @Param("archived") Boolean archived,
+            @Param("active") Boolean active,
+            @Param("categoryId") Long categoryId,
+            @Param("brandId") Long brandId,
+            @Param("query") String query,
+            Pageable pageable
+    );
 
     @EntityGraph(attributePaths = {"category", "brand"})
     @Query("SELECT p FROM Product p WHERE p.archived = false AND p.active = true AND (p.stockQuantity - p.reservedStock) > 0 ORDER BY p.reviewCount DESC, p.averageRating DESC")

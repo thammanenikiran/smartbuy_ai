@@ -41,15 +41,34 @@ const AdminService = {
 
   // 2. PRODUCTS, CATEGORIES, BRANDS & INVENTORY
   async getProducts(params = {}) {
-    return await ProductService.getProducts({
+    const queryParams = {
       page: params.page ?? 0,
-      size: params.size ?? 50,
-      search: params.query || params.search || "",
-      categoryId: params.categoryId || undefined,
-      brandId: params.brandId || undefined,
-      inStockOnly: params.inStockOnly ?? false,
-      sort: params.sort || "newest"
+      size: params.size ?? 100,
+      archived: params.archived ?? false,
+      sort: "createdAt,desc"
+    };
+    if (params.active !== undefined && params.active !== null) queryParams.active = params.active;
+    if (params.categoryId) queryParams.categoryId = params.categoryId;
+    if (params.brandId) queryParams.brandId = params.brandId;
+    if (params.query || params.search) queryParams.query = params.query || params.search;
+    const raw = await ApiService.get(API_CONFIG.ENDPOINTS.ADMIN.PRODUCTS, queryParams);
+    return ApiService.normalizePage(raw);
+  },
+
+  async uploadImage(file) {
+    const formData = new FormData();
+    formData.append("file", file);
+    const token = localStorage.getItem(API_CONFIG.STORAGE_KEYS.ACCESS_TOKEN);
+    const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.ADMIN.UPLOAD_IMAGE}`, {
+      method: "POST",
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: formData
     });
+    const json = await response.json().catch(() => ({}));
+    if (!response.ok || json.success === false) {
+      throw new Error(json.message || "Image upload failed");
+    }
+    return ApiService.unwrap(json);
   },
 
   async getProductById(id) {

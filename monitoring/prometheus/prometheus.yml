@@ -18,6 +18,17 @@ scrape_configs:
         labels:
           service: smartbuy-backend
 
+  - job_name: smartbuy-perf-backend
+    metrics_path: /actuator/prometheus
+    scrape_interval: 5s
+    authorization:
+      type: Bearer
+      credentials_file: /tmp/prom-scrape-token
+    file_sd_configs:
+      - files:
+          - /etc/prometheus/targets/perf-targets.json
+        refresh_interval: 5s
+
   - job_name: cadvisor
     scrape_interval: 15s
     static_configs:

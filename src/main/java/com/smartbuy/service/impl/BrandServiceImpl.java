@@ -34,12 +34,16 @@ public class BrandServiceImpl implements BrandService {
     @Transactional
     @CacheEvict(value = {"brands", "trendingProducts", "similarProducts"}, allEntries = true)
     public BrandResponse createBrand(BrandRequest request) {
-        String slug = generateSlug(request.getName());
-        if (brandRepository.existsBySlug(slug)) {
-            throw new DuplicateResourceException("Brand already exists with slug: " + slug);
+        String normalizedName = request.getName().trim();
+        String slug = generateSlug(normalizedName);
+        if (brandRepository.existsBySlug(slug) || brandRepository.existsByNameIgnoreCase(normalizedName)) {
+            throw new DuplicateResourceException("Brand already exists: " + normalizedName);
         }
 
-        Brand brand = new Brand(request.getName().trim(), slug, request.getDescription(), request.getLogoUrl());
+        Brand brand = new Brand(normalizedName, slug, request.getDescription(), request.getLogoUrl());
+        if (request.getWebsite() != null && !request.getWebsite().isBlank()) {
+            brand.setWebsite(request.getWebsite().trim());
+        }
         return BrandResponse.fromEntity(brandRepository.save(brand));
     }
 

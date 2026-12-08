@@ -35,6 +35,8 @@ public interface ProductService {
 
     Page<ProductResponse> searchProducts(String query, Pageable pageable);
 
+    Page<ProductResponse> getAdminProducts(Boolean archived, Boolean active, Long categoryId, Long brandId, String query, Pageable pageable);
+
     List<ProductResponse> getTrendingProducts(int limit);
 
     List<ProductResponse> getRelatedProducts(Long productId, int limit);

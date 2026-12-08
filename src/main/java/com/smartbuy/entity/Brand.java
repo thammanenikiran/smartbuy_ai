@@ -25,6 +25,9 @@ public class Brand {
     @Column(length = 255)
     private String logoUrl;
 
+    @Column(length = 255)
+    private String website;
+
     @Column(nullable = false)
     private boolean active = true;
 
@@ -81,6 +84,14 @@ public class Brand {
 
     public void setLogoUrl(String logoUrl) {
         this.logoUrl = logoUrl;
+    }
+
+    public String getWebsite() {
+        return website;
+    }
+
+    public void setWebsite(String website) {
+        this.website = website;
     }
 
     public boolean isActive() {

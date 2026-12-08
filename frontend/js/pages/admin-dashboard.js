@@ -395,6 +395,26 @@ const AdminDashboard = {
         await this.handleSaveProduct();
       });
     }
+
+    const imgFileInput = document.getElementById("prod-image-file");
+    if (imgFileInput) {
+      imgFileInput.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const uploaded = await AdminService.uploadImage(file);
+          const imgField = document.getElementById("prod-image");
+          if (imgField && uploaded?.url) {
+            imgField.value = uploaded.url;
+          }
+          UIState.showToast("Image uploaded to persistent storage.", "success");
+        } catch (err) {
+          UIState.showToast(err.message || "Image upload failed.", "error");
+        } finally {
+          imgFileInput.value = "";
+        }
+      });
+    }
   },
 
   async loadTaxonomyOptions() {
@@ -438,8 +458,8 @@ const AdminDashboard = {
     tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:2rem; color:#64748B;">Loading products...</td></tr>`;
     try {
       const [pageRes, lowStockList] = await Promise.all([
-        AdminService.getProducts({ page: 0, size: 100, sort: "newest" }),
-        AdminService.getLowStockInventory(10000, 0, 100).catch(() => [])
+        AdminService.getProducts({ page: 0, size: 200, sort: "newest" }),
+        AdminService.getLowStockInventory(10000, 0, 200).catch(() => [])
       ]);
       const byId = new Map();
       (pageRes.content || []).forEach(p => byId.set(p.id, p));
@@ -495,7 +515,7 @@ const AdminDashboard = {
           <td><strong>${this.esc(p.availableStock ?? 0)}</strong> units</td>
           <td>
             ${!p.active
-              ? `<span class="stock-badge out-stock">ARCHIVED</span>`
+              ? `<span class="stock-badge low-stock" style="background:#FEF3C7; color:#92400E;">DRAFT / INACTIVE</span>`
               : isAvail
                 ? `<span class="stock-badge in-stock">IN STOCK</span>`
                 : `<span class="stock-badge low-stock">OUT OF STOCK</span>`}
@@ -504,7 +524,7 @@ const AdminDashboard = {
             <button class="btn-secondary btn-edit-prod" data-id="${this.esc(p.id)}" style="font-size:0.78rem; padding:0.3rem 0.6rem; margin-right:0.35rem;">Edit</button>
             ${p.active
               ? `<button class="btn-secondary btn-archive-prod" data-id="${this.esc(p.id)}" style="font-size:0.78rem; padding:0.3rem 0.6rem; color:#DC2626; border-color:#FECACA;">Archive</button>`
-              : `<button class="btn-secondary btn-restore-prod" data-id="${this.esc(p.id)}" style="font-size:0.78rem; padding:0.3rem 0.6rem; color:#059669; border-color:#A7F3D0;">Restore</button>`}
+              : `<button class="btn-secondary btn-restore-prod" data-id="${this.esc(p.id)}" style="font-size:0.78rem; padding:0.3rem 0.6rem; color:#059669; border-color:#A7F3D0;">Approve &amp; Activate</button>`}
           </td>
         </tr>
       `;
@@ -654,6 +674,7 @@ const AdminDashboard = {
           price,
           discountPercentage,
           initialStock: stockVal,
+          active,
           tags,
           attributesJson,
           imageUrls: imageUrl ? [imageUrl] : []

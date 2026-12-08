@@ -14,5 +14,7 @@ public interface BrandRepository extends JpaRepository<Brand, Long> {
 
     boolean existsBySlug(String slug);
 
+    boolean existsByNameIgnoreCase(String name);
+
     List<Brand> findByActiveTrue();
 }

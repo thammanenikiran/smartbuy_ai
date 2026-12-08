@@ -47,6 +47,14 @@ e2e-tests/test-results/
 e2e-tests/.runtime.json
 e2e-tests/backend-e2e.log
 
+# k6 performance raw JSON dumps & reports cache (keep reusable scripts + markdown reports)
+performance-tests/results/
+performance-tests/.seed-cache.json
+
+# Catalogue importer runtime state (keep curated manifest tracked)
+catalog-import/import-state.json
+catalog-import/last-import-summary.json
+
 # IDE & OS metadata
 .idea/
 .idea/modules.xml
